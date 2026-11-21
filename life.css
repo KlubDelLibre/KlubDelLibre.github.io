@@ -1,9 +1,24 @@
 .life-page {
-  --life-panel: min(10rem, calc(100% - 1.7rem));
+  --life-panel: min(11.25rem, calc(100% - 1.7rem));
   --life-control: 1.95rem;
   --life-fade-length: 12rem;
   --life-fade-tail: 14rem;
   --life-ui: var(--ink);
+  /* panel flotante: vidrio esmerilado, sombra suave, sin borde negro y esquinas a 90° como el resto de la web */
+  --life-glass: rgb(255 255 255 / 74%);
+  --life-glass-strong: rgb(255 255 255 / 90%);
+  --life-hairline: rgb(0 0 0 / 9%);
+  --life-fill: rgb(118 118 128 / 12%);
+  --life-fill-hover: rgb(118 118 128 / 20%);
+  --life-accent: #0000ff;
+  --life-switch-on: var(--ink);
+  --life-radius: 0;
+  --life-radius-small: 0;
+  --life-shadow:
+    0 0 0 0.5px rgb(0 0 0 / 7%),
+    0 2px 6px rgb(0 0 0 / 7%),
+    0 12px 32px rgb(0 0 0 / 14%);
+  --life-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .life-page .hero {
@@ -18,7 +33,7 @@
 .life-stage {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: auto;
   overflow: visible;
   background: var(--paper);
 }
@@ -58,38 +73,54 @@
   );
 }
 
+/* ---------- panel ---------- */
 .life-toolbar {
   width: var(--life-panel);
   position: absolute;
   top: 0.85rem;
   right: 0.85rem;
   left: auto;
-  z-index: 4;
+  z-index: 12;
   margin: 0;
-  border: 1px solid var(--life-ui);
-  background: var(--paper);
+  border: 0;
+  border-radius: var(--life-radius);
+  background: var(--life-glass);
+  -webkit-backdrop-filter: blur(22px) saturate(1.8);
+  backdrop-filter: blur(22px) saturate(1.8);
+  box-shadow: var(--life-shadow);
   color: var(--life-ui);
   font-family: "Fira Code", Consolas, monospace;
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   line-height: 1.2;
   letter-spacing: 0;
+  transition: box-shadow 200ms var(--life-ease);
+}
+
+.life-toolbar button,
+.life-toolbar select,
+.life-toolbar input {
+  -webkit-tap-highlight-color: transparent;
 }
 
 .life-toolbar-title {
-  min-height: 1.75rem;
+  min-height: 2rem;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0;
-  background: var(--life-ui);
-  color: var(--paper);
+  padding: 0 0.4rem;
+  border-bottom: 0.5px solid var(--life-hairline);
+  border-radius: var(--life-radius) var(--life-radius) 0 0;
+  background: transparent;
+  color: var(--life-ui);
   cursor: grab;
   touch-action: none;
   user-select: none;
 }
 
 .life-toolbar.is-dragging {
-  box-shadow: 0 0 0 2px var(--life-ui);
+  box-shadow:
+    0 0 0 0.5px rgb(0 0 0 / 8%),
+    0 4px 12px rgb(0 0 0 / 10%),
+    0 22px 48px rgb(0 0 0 / 20%);
 }
 
 .life-toolbar.is-dragging .life-toolbar-title {
@@ -98,7 +129,7 @@
 
 .life-toolbar-title-actions {
   width: 100%;
-  min-height: 1.75rem;
+  min-height: 2rem;
   display: flex;
   flex: 0 0 auto;
   align-items: center;
@@ -107,48 +138,64 @@
 
 .life-title-button,
 .life-title-icon-button {
-  height: 1.75rem;
+  height: 1.3rem;
   margin: 0;
   padding: 0;
   border: 0;
-  border-left: 1px solid rgb(255 255 255 / 55%);
   border-radius: 0;
-  background: var(--life-ui);
-  color: var(--paper);
+  background: var(--life-fill);
+  color: var(--life-ui);
   font: inherit;
+  font-size: 0.65rem;
   cursor: pointer;
+  transition:
+    background-color 160ms var(--life-ease),
+    color 160ms var(--life-ease),
+    transform 120ms var(--life-ease);
 }
 
 .life-title-button {
-  padding: 0 0.45rem;
-  border-left: 0;
+  padding: 0 0.6rem;
 }
 
 .life-title-icon-button {
-  width: 1.6rem;
+  width: 1.3rem;
+  display: grid;
+  place-items: center;
   font-size: 0.85rem;
   line-height: 1;
 }
 
 .life-title-button:hover,
 .life-title-button:focus-visible,
-.life-title-button[aria-expanded="true"],
 .life-title-icon-button:hover,
 .life-title-icon-button:focus-visible {
-  background: var(--ink);
-  color: #7ee29a;
+  background: var(--life-fill-hover);
+  color: var(--life-ui);
+}
+
+.life-title-button[aria-expanded="true"] {
+  background: var(--life-ui);
+  color: var(--paper);
+}
+
+.life-title-button:active,
+.life-title-icon-button:active,
+.life-icon-button:active:not(:disabled) {
+  transform: scale(0.94);
 }
 
 .life-info-panel {
   width: 100%;
   height: var(--life-toolbar-body-height, 39rem);
   overflow: auto;
-  padding: 0.5rem;
-  background: var(--paper);
+  padding: 0.6rem 0.7rem 0.7rem;
+  border-radius: 0 0 var(--life-radius) var(--life-radius);
+  background: transparent;
   color: var(--life-ui);
   font-family: "Fira Code", Consolas, monospace;
-  font-size: 0.78rem;
-  line-height: 1.3;
+  font-size: 0.74rem;
+  line-height: 1.35;
   letter-spacing: 0;
   overscroll-behavior: contain;
 }
@@ -166,37 +213,52 @@
   margin-bottom: 0;
 }
 
-.life-toolbar.is-minimized {
+.life-toolbar.is-minimized .life-toolbar-title {
+  border-bottom-color: transparent;
+  border-radius: var(--life-radius);
+}
+
+.life-toolbar-body {
+  padding: 0 0.45rem 0.45rem;
+}
+
+/* ---------- herramientas: control segmentado + color ---------- */
+.life-tool-row {
+  min-height: 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-bottom: 0.5px solid var(--life-hairline);
+}
+
+.life-segmented {
+  display: flex;
+  flex: 1 1 auto;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 0;
+  background: var(--life-fill);
+}
+
+.life-segmented .life-icon-button {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  height: 1.55rem;
+  border-radius: 0;
   background: transparent;
 }
 
-.life-tool-row,
-.life-action-row {
-  min-height: var(--life-control);
-  display: flex;
-  align-items: stretch;
-  border-bottom: 1px solid var(--life-ui);
+.life-segmented .life-icon-button:hover,
+.life-segmented .life-icon-button:focus-visible {
+  background: rgb(255 255 255 / 45%);
 }
 
-.life-action-row {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--life-ui);
-  border-bottom: 0;
-}
-
-.life-action-row .life-icon-button {
-  width: 100%;
-  min-width: 0;
-  border-bottom: 1px solid var(--life-ui);
-}
-
-.life-action-row .life-icon-button:nth-child(3n) {
-  border-right: 0;
-}
-
-.life-action-row .life-icon-button:nth-child(n + 4) {
-  border-bottom: 0;
+.life-segmented .life-icon-button.is-active {
+  background: var(--life-glass-strong);
+  box-shadow:
+    0 0 0 0.5px rgb(0 0 0 / 4%),
+    0 1px 3px rgb(0 0 0 / 14%);
 }
 
 .life-icon-button {
@@ -207,15 +269,15 @@
   place-items: center;
   padding: 0;
   border: 0;
-  border-right: 1px solid var(--life-ui);
-  border-radius: 0;
-  background: var(--paper);
+  border-radius: var(--life-radius-small);
+  background: var(--life-fill);
   color: var(--life-ui);
   cursor: pointer;
-}
-
-.life-icon-button:last-child {
-  border-right: 0;
+  transition:
+    background-color 160ms var(--life-ease),
+    box-shadow 160ms var(--life-ease),
+    transform 120ms var(--life-ease),
+    opacity 160ms var(--life-ease);
 }
 
 .life-icon-button img {
@@ -226,58 +288,78 @@
 }
 
 .life-icon-button:hover,
-.life-icon-button:focus-visible,
-.life-icon-button.is-active {
-  background: #dff6e5;
+.life-icon-button:focus-visible {
+  background: var(--life-fill-hover);
 }
 
-.life-icon-button.is-active,
-.life-primary-action {
-  box-shadow: inset 0 0 0 2px var(--active);
+.life-icon-button:focus-visible,
+.life-title-button:focus-visible,
+.life-title-icon-button:focus-visible,
+.life-color-trigger:focus-visible,
+.life-field select:focus-visible,
+.life-field input:focus-visible,
+.life-toggle input:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 3px rgb(0 0 255 / 28%);
 }
 
 .life-icon-button:disabled {
-  opacity: 0.36;
+  opacity: 0.32;
   cursor: default;
 }
 
 .life-color-trigger {
-  width: 1.7rem;
-  height: 1.7rem;
-  align-self: center;
-  margin-left: auto;
-  margin-right: 0.35rem;
+  width: 1.55rem;
+  height: 1.55rem;
+  flex: 0 0 auto;
+  margin: 0 0.1rem 0 0;
   padding: 0;
-  border: 1px solid var(--life-ui);
+  border: 0;
   border-radius: 0;
-  background: var(--paper);
+  background: transparent;
   cursor: pointer;
+  transition: transform 160ms var(--life-ease);
 }
 
 .life-color-trigger span {
   display: block;
   width: 100%;
   height: 100%;
-  border: 0.2rem solid var(--paper);
+  border: 0;
+  border-radius: 0;
   background: var(--life-selected-color, #0000ff);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 12%);
 }
 
 .life-color-trigger:hover,
-.life-color-trigger:focus-visible,
 .life-color-trigger[aria-expanded="true"] {
-  box-shadow: inset 0 0 0 2px var(--active);
+  transform: scale(1.08);
 }
 
+/* ---------- selector de color (popover) ---------- */
 .life-color-picker {
   --life-picker-hue: 0;
   position: absolute;
-  top: calc(1.95rem + var(--life-control) - 1px);
-  left: -1px;
+  top: 4.75rem;
+  left: 0.45rem;
+  right: 0.45rem;
   z-index: 8;
-  width: calc(100% + 2px);
-  padding: 0.5rem;
-  border: 1px solid var(--life-ui);
-  background: var(--paper);
+  width: auto;
+  padding: 0.55rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--life-glass-strong);
+  -webkit-backdrop-filter: blur(22px) saturate(1.8);
+  backdrop-filter: blur(22px) saturate(1.8);
+  box-shadow: var(--life-shadow);
+  animation: life-pop 180ms var(--life-ease);
+}
+
+@keyframes life-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
 }
 
 .life-color-picker[hidden] {
@@ -288,10 +370,12 @@
   position: relative;
   width: 100%;
   height: 5.5rem;
-  border: 1px solid var(--life-ui);
+  border: 0;
+  border-radius: var(--life-radius-small);
   background:
     linear-gradient(to top, #000, transparent),
     linear-gradient(to right, #fff, hsl(var(--life-picker-hue) 100% 50%));
+  box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 12%);
   cursor: crosshair;
   touch-action: none;
 }
@@ -300,10 +384,13 @@
   position: absolute;
   left: 0;
   top: 93.3%;
-  width: 1.1rem;
-  height: 1.1rem;
-  border: 2px solid #fff;
-  box-shadow: 0 0 0 1px #000;
+  width: 1rem;
+  height: 1rem;
+  border: 2.5px solid #fff;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 0.5px rgb(0 0 0 / 25%),
+    0 1px 4px rgb(0 0 0 / 30%);
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
@@ -320,35 +407,44 @@
 
 .life-hue-control input {
   width: 100%;
-  height: 1.2rem;
+  height: 0.6rem;
   margin: 0;
   appearance: none;
-  border: 1px solid var(--life-ui);
+  border: 0;
   border-radius: 0;
   background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+  box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 12%);
   cursor: ew-resize;
 }
 
 .life-hue-control input::-webkit-slider-thumb {
-  width: 0.72rem;
-  height: 1.55rem;
+  width: 1.05rem;
+  height: 1.05rem;
   appearance: none;
-  border: 1px solid var(--life-ui);
+  border: 0;
+  width: 0.7rem;
   border-radius: 0;
-  background: rgb(255 255 255 / 82%);
+  background: #ffffff;
+  box-shadow:
+    0 0 0 0.5px rgb(0 0 0 / 10%),
+    0 2px 5px rgb(0 0 0 / 25%);
 }
 
 .life-hue-control input::-moz-range-thumb {
-  width: 0.72rem;
-  height: 1.55rem;
-  border: 1px solid var(--life-ui);
+  width: 1.05rem;
+  height: 1.05rem;
+  border: 0;
+  width: 0.7rem;
   border-radius: 0;
-  background: rgb(255 255 255 / 82%);
+  background: #ffffff;
+  box-shadow:
+    0 0 0 0.5px rgb(0 0 0 / 10%),
+    0 2px 5px rgb(0 0 0 / 25%);
 }
 
 .life-color-value {
   min-height: 1.6rem;
-  border-top: 1px solid var(--life-ui);
+  border-top: 0.5px solid var(--life-hairline);
 }
 
 .life-color-value output {
@@ -356,14 +452,15 @@
   text-align: right;
 }
 
+/* ---------- ajustes: filas finas como en Ajustes de iOS ---------- */
 .life-field {
-  min-height: 2.25rem;
+  min-height: 2.2rem;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 6rem;
+  grid-template-columns: minmax(0, 1fr) 5.6rem;
   align-items: center;
   gap: 0.25rem;
-  padding: 0.2rem 0.4rem;
-  border-bottom: 1px solid var(--life-ui);
+  padding: 0.2rem 0.1rem 0.2rem 0.2rem;
+  border-bottom: 0.5px solid var(--life-hairline);
 }
 
 .life-field > span,
@@ -381,20 +478,36 @@
 }
 
 .life-select-field {
-  grid-template-columns: minmax(0, 1fr) 6rem;
+  grid-template-columns: minmax(0, 1fr) 6.4rem;
 }
 
 .life-field select,
 .life-field input[type="number"] {
   width: 100%;
   min-width: 0;
-  height: 1.5rem;
-  padding: 0 0.3rem;
-  border: 1px solid var(--life-ui);
+  height: 1.55rem;
+  padding: 0 0.45rem;
+  border: 0;
   border-radius: 0;
-  background: var(--paper);
+  background-color: var(--life-fill);
   color: var(--life-ui);
   font: inherit;
+  transition: background-color 160ms var(--life-ease), box-shadow 160ms var(--life-ease);
+}
+
+.life-field select {
+  appearance: none;
+  padding-right: 1.3rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='12' viewBox='0 0 10 12'%3E%3Cpath d='M2 4.5 5 1.5 8 4.5M2 7.5 5 10.5 8 7.5' fill='none' stroke='%23111' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.4rem center;
+  background-size: 0.55rem auto;
+  cursor: pointer;
+}
+
+.life-field select:hover,
+.life-field input[type="number"]:hover {
+  background-color: var(--life-fill-hover);
 }
 
 .life-field input[type="number"] {
@@ -408,33 +521,57 @@
   appearance: none;
 }
 
+/* interruptores tipo iOS (como el del modo neón) */
 .life-toggle-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
 }
 
 .life-toggle {
-  min-height: 1.9rem;
+  min-height: 2.2rem;
   display: flex;
+  flex-direction: row-reverse;
   align-items: center;
-  gap: 0.25rem;
-  padding: 0.25rem 0.4rem;
-  border-right: 1px solid var(--life-ui);
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.2rem 0.1rem 0.2rem 0.2rem;
+  border-bottom: 0.5px solid var(--life-hairline);
   cursor: pointer;
 }
 
-.life-toggle:last-child {
-  border-right: 0;
-}
-
 .life-toggle input {
-  width: 0.7rem;
-  height: 0.7rem;
+  flex: 0 0 auto;
   margin: 0;
-  border-radius: 0;
-  accent-color: var(--life-ui);
+  appearance: none;
 }
 
+/* ---------- reproducir, pausar… ---------- */
+.life-action-row {
+  min-height: var(--life-control);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.3rem;
+  padding-top: 0.45rem;
+}
+
+.life-action-row .life-icon-button {
+  width: 100%;
+  min-width: 0;
+}
+
+.life-action-row .life-primary-action:not(:disabled) {
+  background: var(--life-accent);
+}
+
+.life-action-row .life-primary-action:not(:disabled) img {
+  filter: invert(1);
+}
+
+.life-action-row .life-primary-action:not(:disabled):hover {
+  background: #2626ff;
+}
+
+/* ---------- lectura de generación y población ---------- */
 .life-readout {
   position: absolute;
   right: 0.85rem;
@@ -442,59 +579,62 @@
   z-index: 4;
   display: flex;
   gap: 0.8rem;
-  padding: 0.24rem 0.4rem;
-  border-top: 1px solid rgb(0 0 255 / 35%);
-  border-bottom: 1px solid rgb(0 0 255 / 35%);
-  background: rgb(255 255 255 / 90%);
-  color: rgb(0 0 255 / 55%);
+  padding: 0.28rem 0.65rem;
+  border: 0;
+  border-radius: 0;
+  background: rgb(255 255 255 / 70%);
+  -webkit-backdrop-filter: blur(16px) saturate(1.8);
+  backdrop-filter: blur(16px) saturate(1.8);
+  box-shadow: 0 0 0 0.5px rgb(0 0 0 / 7%), 0 2px 8px rgb(0 0 0 / 8%);
+  color: rgb(0 0 255 / 62%);
   font-family: "Fira Code", Consolas, monospace;
   font-size: 0.55rem;
   line-height: 1.25;
   letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
 }
 
 .life-readout output {
   font: inherit;
 }
 
-.neon-toggle {
+.neon-toggle,
+.life-toggle input {
   width: 1.45rem;
   min-width: 0;
   height: 0.72rem;
-  position: absolute;
-  right: 0.7rem;
-  bottom: 2.55rem;
-  z-index: 5;
   padding: 0;
   border: 1px solid rgb(0 0 0 / 14%);
   border-radius: 999px;
-  background: #d8d8dc;
+  background-color: #d8d8dc;
+  background-image:
+    radial-gradient(circle closest-side, #ffffff 0 calc(100% - 1.1px), transparent calc(100% - 0.4px)),
+    radial-gradient(circle closest-side, rgb(0 0 0 / 20%) 0 calc(100% - 0.5px), transparent 100%);
+  background-repeat: no-repeat;
+  background-size: calc(0.72rem - 2px) 100%;
+  background-position: 0 50%;
   opacity: 1;
   cursor: pointer;
   box-shadow: inset 0 1px 1px rgb(0 0 0 / 8%);
   transition:
     background-color 140ms linear,
-    border-color 140ms linear;
+    border-color 140ms linear,
+    background-position 140ms ease;
 }
 
-.neon-toggle::before {
-  content: "";
-  width: 0.5rem;
-  height: 0.5rem;
+.neon-toggle {
   position: absolute;
-  top: 50%;
-  left: 0.1rem;
-  transform: translateY(-50%);
-  border-radius: 50%;
-  background: #ffffff;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 20%);
-  transition: left 140ms ease;
+  right: 0.7rem;
+  bottom: 2.55rem;
+  z-index: 5;
 }
 
 .neon-toggle:hover,
-.neon-toggle:focus-visible {
+.neon-toggle:focus-visible,
+.life-toggle:hover input,
+.life-toggle input:focus-visible {
   border-color: rgb(0 0 0 / 24%);
-  background: #cbcbcf;
+  background-color: #cbcbcf;
 }
 
 .neon-toggle:focus-visible {
@@ -502,13 +642,17 @@
   outline-offset: 2px;
 }
 
-.neon-toggle[aria-pressed="true"] {
+.neon-toggle[aria-pressed="true"],
+.life-toggle input:checked {
   border-color: #85858a;
-  background: #85858a;
+  background-color: #85858a;
+  background-position: 100% 50%;
 }
 
-.neon-toggle[aria-pressed="true"]::before {
-  left: calc(100% - 0.6rem);
+/* TORO y RASTRO encendidos: el azul eléctrico de la web (en neón, el verde) */
+.life-toggle input:checked {
+  border-color: var(--life-accent);
+  background-color: var(--life-accent);
 }
 
 .life-page .hero-inner {
@@ -521,11 +665,6 @@
 }
 
 @media (max-width: 920px) {
-  .life-page {
-    --life-panel: min(10rem, calc(100% - 1.7rem));
-    --life-control: 1.95rem;
-  }
-
   .life-page .hero {
     width: 100%;
     margin-left: 0;
@@ -547,18 +686,15 @@
   }
 }
 
+/* móvil: una tira flotante con color + reproducir/pausar + aleatorio + vaciar */
 @media (max-width: 560px) {
-  .life-page {
-    --life-panel: calc(var(--life-control) * 4);
-    --life-control: 1.95rem;
-  }
-
   .life-toolbar {
-    width: var(--life-panel);
+    width: auto;
     top: 0.65rem;
     right: auto;
     left: 50%;
     transform: translateX(-50%);
+    border-radius: 0;
     font-size: 0.7rem;
   }
 
@@ -570,17 +706,20 @@
   .life-toolbar-body {
     min-height: var(--life-control);
     display: flex;
-    align-items: stretch;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem;
   }
 
   .life-tool-row,
   .life-action-row {
     display: contents;
     min-height: 0;
+    padding: 0;
     border: 0;
   }
 
-  .life-tool-row [data-life-tool],
+  .life-segmented,
   .life-action-row [data-life-action="step"],
   .life-action-row [data-life-action="reset"],
   .life-action-row [data-life-action="play"]:disabled,
@@ -592,33 +731,22 @@
 
   .life-color-trigger {
     width: var(--life-control);
-    min-width: var(--life-control);
     height: var(--life-control);
-    align-self: stretch;
     margin: 0;
-    border: 0;
-    border-right: 1px solid var(--life-ui);
   }
 
   .life-toolbar-body .life-action-row .life-icon-button {
     width: var(--life-control);
     min-width: var(--life-control);
     height: var(--life-control);
-    border-right: 1px solid var(--life-ui);
-    border-bottom: 0;
-  }
-
-  .life-toolbar-body .life-action-row [data-life-action="clear"] {
-    border-right: 0;
-  }
-
-  .life-action-row [data-life-action="pause"] {
-    box-shadow: inset 0 0 0 2px var(--life-ui);
+    border-radius: 0;
   }
 
   .life-color-picker {
-    top: calc(var(--life-control) + 0.35rem);
+    position: absolute;
+    top: calc(var(--life-control) + 0.85rem);
     left: 50%;
+    right: auto;
     width: min(17rem, calc(100vw - 2rem));
     transform: translateX(-50%);
   }
@@ -643,36 +771,40 @@
   }
 }
 
-html[data-theme="neon"] .life-toolbar-title,
-html[data-theme="neon"] .life-title-button,
-html[data-theme="neon"] .life-title-icon-button {
+/* ---------- modo neón (easter egg) ---------- */
+html[data-theme="neon"] .life-page,
+html[data-theme="neon"] body.life-page {
+  --life-glass: rgb(0 0 0 / 72%);
+  --life-glass-strong: rgb(0 0 0 / 88%);
+  --life-hairline: rgb(0 255 0 / 22%);
+  --life-fill: rgb(0 255 0 / 10%);
+  --life-fill-hover: rgb(0 255 0 / 18%);
+  --life-accent: #00ff00;
+  --life-switch-on: #00ff00;
+  --life-shadow:
+    0 0 0 0.5px rgb(0 255 0 / 35%),
+    0 12px 32px rgb(0 0 0 / 60%);
+}
+
+html[data-theme="neon"] .life-title-button[aria-expanded="true"] {
   background: #00ff00;
   color: #000000;
-}
-
-html[data-theme="neon"] .life-title-button,
-html[data-theme="neon"] .life-title-icon-button {
-  border-color: rgb(0 0 0 / 55%);
-}
-
-html[data-theme="neon"] .life-title-button:hover,
-html[data-theme="neon"] .life-title-button:focus-visible,
-html[data-theme="neon"] .life-title-button[aria-expanded="true"],
-html[data-theme="neon"] .life-title-icon-button:hover,
-html[data-theme="neon"] .life-title-icon-button:focus-visible {
-  background: #00ff00;
-  color: #000000;
-  box-shadow: inset 0 0 0 2px #000000;
-}
-
-html[data-theme="neon"] .life-icon-button:hover,
-html[data-theme="neon"] .life-icon-button:focus-visible,
-html[data-theme="neon"] .life-icon-button.is-active {
-  background: rgb(0 255 0 / 14%);
 }
 
 html[data-theme="neon"] .life-icon-button img {
   filter: brightness(0) saturate(100%) invert(72%) sepia(100%) saturate(4800%) hue-rotate(84deg) brightness(118%) contrast(119%);
+}
+
+html[data-theme="neon"] .life-action-row .life-primary-action:not(:disabled) img {
+  filter: brightness(0);
+}
+
+html[data-theme="neon"] .life-action-row .life-primary-action:not(:disabled):hover {
+  background: #5cff5c;
+}
+
+html[data-theme="neon"] .life-segmented .life-icon-button.is-active {
+  box-shadow: 0 0 0 0.5px rgb(0 255 0 / 45%);
 }
 
 html[data-theme="neon"] .life-color-trigger span {
@@ -680,14 +812,106 @@ html[data-theme="neon"] .life-color-trigger span {
   background: #00ff00;
 }
 
+html[data-theme="neon"] .life-field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='12' viewBox='0 0 10 12'%3E%3Cpath d='M2 4.5 5 1.5 8 4.5M2 7.5 5 10.5 8 7.5' fill='none' stroke='%2300ff00' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
 html[data-theme="neon"] .life-readout {
-  border-color: rgb(0 255 0 / 35%);
-  background: rgb(0 0 0 / 90%);
-  color: rgb(0 255 0 / 58%);
+  background: rgb(0 0 0 / 72%);
+  box-shadow: 0 0 0 0.5px rgb(0 255 0 / 35%);
+  color: rgb(0 255 0 / 62%);
 }
 
 html[data-theme="neon"] .neon-toggle[aria-pressed="true"] {
   border-color: #85858a;
   background: #85858a;
   opacity: 1;
+}
+
+/* ---------- fichas de ayuda ---------- */
+.life-tip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  width: 15.5rem;
+  max-width: calc(100vw - 1rem);
+  padding: 0.65rem 0.75rem 0.7rem;
+  background: rgb(255 255 255 / 84%);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  backdrop-filter: blur(16px) saturate(1.6);
+  box-shadow: var(--life-shadow);
+  color: var(--ink);
+  font-family: "Fira Code", Consolas, monospace;
+  font-size: 0.68rem;
+  line-height: 1.45;
+  letter-spacing: 0;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(0.25rem);
+  transition:
+    opacity 160ms ease,
+    transform 220ms var(--life-ease);
+}
+
+.life-tip.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.life-tip-title {
+  display: block;
+  margin: 0 0 0.3rem;
+  color: var(--life-accent);
+}
+
+.life-tip p {
+  margin: 0;
+}
+
+.life-tip ul {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.55rem 0 0;
+  padding: 0.5rem 0 0;
+  border-top: 0.5px solid var(--life-hairline);
+  list-style: none;
+}
+
+.life-tip li {
+  color: var(--quiet);
+}
+
+.life-tip li.is-current {
+  color: var(--ink);
+}
+
+.life-tip li b {
+  font-weight: 400;
+}
+
+.life-tip li.is-current b {
+  color: var(--life-accent);
+}
+
+html[data-theme="neon"] .life-tip {
+  background: rgb(0 0 0 / 84%);
+  color: #00ff00;
+}
+
+html[data-theme="neon"] .life-tip li {
+  color: rgb(0 255 0 / 55%);
+}
+
+html[data-theme="neon"] .life-tip li.is-current {
+  color: #00ff00;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .life-tip,
+  .life-toolbar *,
+  .life-color-picker {
+    transition: none !important;
+    animation: none !important;
+  }
 }

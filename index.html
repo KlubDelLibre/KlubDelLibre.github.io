@@ -24,8 +24,8 @@
     />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
-    <link rel="stylesheet" href="style.css?v=20260924a" />
-    <link rel="stylesheet" href="life.css?v=20260827c" />
+    <link rel="stylesheet" href="style.css?v=20261121d" />
+    <link rel="stylesheet" href="life.css?v=20261121f" />
     <link rel="icon" type="image/png" href="assets/img/favicon/favicon-96x96.png" sizes="96x96" media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon/favicon.svg" media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon/favicon-dark.svg" media="(prefers-color-scheme: dark)" />
@@ -34,9 +34,10 @@
     <link rel="manifest" href="assets/img/favicon/site.webmanifest" />
     <link rel="me" href="https://kolektiva.social/@klub_del_libre" />
     <title>KLUB DEL LIBRE — Lectura, Investigación y Creación Colectiva —</title>
-    <script src="language.js?v=20260924a" defer></script>
-    <script src="script.js?v=20260827c" defer></script>
-    <script type="module" src="life.js?v=20260827c"></script>
+    <script src="language.js?v=20261121c" defer></script>
+    <script src="script.js?v=20261121a" defer></script>
+    <script type="module" src="life.js?v=20261121c"></script>
+    <script src="life-tips.js?v=20261121c" defer></script>
   </head>
   <body class="life-page" data-page="main">
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -142,6 +143,7 @@
 
             <div class="life-toolbar-body" id="life-toolbar-body" data-life-toolbar-body>
               <div class="life-tool-row" role="toolbar" aria-label="Herramientas de dibujo">
+              <div class="life-segmented">
               <button
                 class="life-icon-button is-active"
                 type="button"
@@ -162,6 +164,7 @@
               >
                 <img src="assets/icons/life/eraser.svg" alt="" />
               </button>
+              </div>
               <button
                 class="life-color-trigger"
                 type="button"
@@ -225,7 +228,7 @@
 
               <label class="life-field">
               <span>ESCALA</span>
-              <input data-life-scale type="number" min="5" max="14" step="1" value="5" inputmode="numeric" />
+              <input data-life-scale type="number" min="2" max="14" step="1" value="4" inputmode="numeric" />
               </label>
 
               <div class="life-toggle-row">
@@ -367,14 +370,14 @@
       <section class="section archive-section current-cycle" id="en-curso">
         <div class="section-grid archive-intro">
           <div class="section-heading has-title-action">
-            <h2>Inscripciones abiertas 2026/2027</h2>
+            <h2>Inscripciones abiertas 2027</h2>
             <p class="intro-actions title-action">
-              <a href="mailto:info.klubdellibre@gmail.com?subject=Propuesta%20de%20ciclo%20para%20KDL">Proponer un ciclo</a>
+              <a href="https://ig.me/m/klub.del.libre" target="_blank" rel="noopener noreferrer">Proponer un ciclo</a>
             </p>
           </div>
           <div class="prose">
             <p>
-              Estos son los ciclos abiertos para el curso 2026/2027. Podéis solicitar plaza
+              Estos son los ciclos abiertos para 2027. Podéis solicitar plaza
               directamente desde la convocatoria que os interese.
             </p>
           </div>
@@ -382,19 +385,24 @@
 
         <ol class="cycle-register" aria-label="Ciclos con inscripciones abiertas">
           <li class="cycle-register-row is-open">
-            <span class="cycle-register-index" aria-hidden="true">01</span>
-            <h3>Pensamiento especulativo</h3>
-            <p class="cycle-register-period">Otoño 2026 — Primavera 2027</p>
+            <h3>Solarpunk y futuros comunes</h3>
+            <p class="cycle-register-period">Primavera 2027</p>
             <p class="cycle-register-action">
-              <a class="cycle-registration-alert" href="mailto:info.klubdellibre@gmail.com?subject=Inscripci%C3%B3n%20al%20ciclo%2001%20de%20pensamiento%20especulativo">Inscripciones abiertas</a>
+              <a class="cycle-registration-alert" href="https://ig.me/m/klub.del.libre" target="_blank" rel="noopener noreferrer">Inscripciones abiertas</a>
             </p>
           </li>
           <li class="cycle-register-row is-open">
-            <span class="cycle-register-index" aria-hidden="true">02</span>
-            <h3>Aceleracionismo y futuros comunes (Nueva Edición)</h3>
-            <p class="cycle-register-period">Otoño 2026 — Primavera 2027</p>
+            <h3>Superinteligencia artificial: <em>Imperios de silicio</em> de Nick Srnicek</h3>
+            <p class="cycle-register-period">Primavera 2027</p>
             <p class="cycle-register-action">
-              <a class="cycle-registration-alert" href="mailto:info.klubdellibre@gmail.com?subject=Inscripci%C3%B3n%20al%20ciclo%2002%20de%20aceleracionismo%20y%20futuros%20comunes">Inscripciones abiertas</a>
+              <a class="cycle-registration-alert" href="https://ig.me/m/klub.del.libre" target="_blank" rel="noopener noreferrer">Inscripciones abiertas</a>
+            </p>
+          </li>
+          <li class="cycle-register-row is-open">
+            <h3>Pensamiento especulativo</h3>
+            <p class="cycle-register-period">Primavera 2027</p>
+            <p class="cycle-register-action">
+              <a class="cycle-registration-alert" href="https://ig.me/m/klub.del.libre" target="_blank" rel="noopener noreferrer">Inscripciones abiertas</a>
             </p>
           </li>
         </ol>
@@ -405,7 +413,7 @@
           <div class="section-heading has-title-action">
             <h2>Actividades — Encuentros y prácticas más allá de la lectura</h2>
             <p class="intro-actions title-action">
-              <a href="mailto:info.klubdellibre@gmail.com?subject=Propuesta%20de%20actividad%20para%20KDL">Proponer una actividad</a>
+              <a href="mailto:info.klubdellibre@gmail.com?subject=Propuesta%20de%20actividad%20para%20KDL&amp;body=Hola!%20%3A)%0D%0AGracias%20por%20ponerte%20en%20contacto%20con%20nosotrxs%2C%20nos%20apetece%20mucho%20saber%20de%20ti.%0D%0APorfa%2C%20rellena%20estos%20datos%20y%20a%C3%B1ade%20cualquier%20cosa%20que%20te%20apetezca%20para%20presentarnos%20tu%20propuesta.%0D%0A%0D%0A%0D%0ANOMBRE%3A%0D%0A%0D%0A%0D%0AQU%C3%89%20TE%20GUSTAR%C3%8DA%20MONTAR%20(intenta%20darnos%20el%20m%C3%A1ximo%20detalle%20posible%2C%20porfa)%3A%0D%0A%0D%0A%0D%0ACU%C3%81NDO%20TE%20GUSTAR%C3%8DA%20ORGANIZARLO%3A%0D%0A%0D%0A%0D%0AQU%C3%89%20NECESITAS%3A%0D%0A%0D%0A%0D%0AEXTRAS%20(cualquier%20otra%20cosa%20que%20te%20parezca%20importante)%3A%0D%0A%0D%0A">Proponer una actividad</a>
             </p>
           </div>
           <div class="prose">
@@ -456,7 +464,6 @@
 
         <ol class="cycle-register" aria-label="Registro de ciclos de KDL">
           <li class="cycle-register-row">
-            <span class="cycle-register-index" aria-hidden="true">00</span>
             <h3>Ciclo inaugural: aceleracionismo y futuros comunes</h3>
             <p class="cycle-register-period">Invierno 2025 — Verano 2026</p>
             <p class="cycle-register-action">
@@ -471,7 +478,7 @@
           <div class="section-heading has-title-action">
             <h2>Publicaciones</h2>
             <p class="intro-actions title-action">
-              <a href="mailto:info.klubdellibre@gmail.com?subject=Propuesta%20de%20publicaci%C3%B3n%20para%20KDL">Proponer una publicación</a>
+              <a href="mailto:info.klubdellibre@gmail.com?subject=Propuesta%20de%20publicaci%C3%B3n%20para%20KDL&amp;body=Hola!%20%3A)%0D%0AMuchas%20gracias%20por%20querer%20enviarnos%20tu%20trabajo%2C%20nos%20apetece%20mucho%20verlo.%0D%0ACon%20este%20correo%20nos%20comprometemos%20a%20esto%3A%0D%0A-%20Tu%20material%20queda%20entre%20nosotrxs.%0D%0A-%20No%20tocamos%20nada%20sin%20tu%20permiso.%0D%0A-%20Lo%20miramos%20en%20cuanto%20podamos%20y%20te%20escribimos%20si%20necesitamos%20algo.%0D%0A-%20Solo%20guardamos%20copias%20si%20al%20final%20lo%20publicamos.%0D%0A%0D%0APorfa%2C%20rellena%20estos%20datos%20y%20adjunta%20tu%20trabajo.%0D%0A%0D%0A%0D%0ANOMBRE%3A%0D%0A%0D%0A%0D%0AT%C3%8DTULO%3A%0D%0A%0D%0A%0D%0ADE%20QU%C3%89%20VA%20(cu%C3%A9ntanos%20todo%20lo%20que%20quieras)%3A%0D%0A%0D%0A%0D%0AFORMATO%20(texto%2C%20v%C3%ADdeo%2C%20im%C3%A1genes%2C%20audio%E2%80%A6)%3A%0D%0A%0D%0A%0D%0AEXTRAS%20(cualquier%20otra%20cosa%20que%20te%20parezca%20importante)%3A%0D%0A%0D%0A">Proponer una publicación</a>
             </p>
           </div>
           <div class="prose">
@@ -487,35 +494,27 @@
           </div>
         </div>
 
-        <ol class="archive-card-list publication-index-list" aria-label="Publicaciones de KDL">
+        <ol class="publication-index-list" aria-label="Publicaciones de KDL">
           <li>
-            <article class="archive-card publication-register-row" aria-labelledby="fanzine-ciclo-inaugural-title">
-              <div class="archive-card-media publication-register-media is-contain">
-                <img src="assets/img/publications/fanzine-ciclo-inaugural-kdl-2026.png" alt="Portada del Fanzine del ciclo inaugural de KDL" />
+            <article class="publication-card" aria-labelledby="fanzine-ciclo-inaugural-title" tabindex="0">
+              <div class="publication-card-media">
+                <img src="assets/img/publications/fanzine-ciclo-inaugural-kdl-2026.png" alt="Portada del Fanzine del ciclo inaugural de KDL" loading="lazy" />
+                <p class="publication-card-description" id="fanzine-ciclo-inaugural-title-desc">El dossier-fanzine del primer ciclo: un punto de encuentro entre textos, referencias, imágenes, ideas y personas.</p>
               </div>
-              <p class="card-label publication-register-meta">Publicación 01 · 2026</p>
-              <h3 class="publication-register-title" id="fanzine-ciclo-inaugural-title">Fanzine ciclo inaugural</h3>
-              <p class="publication-register-description">
-                El dossier-fanzine del primer ciclo: un punto de encuentro entre textos,
-                referencias, imágenes, ideas y personas.
-              </p>
-              <p class="cycle-actions publication-register-action">
+              <h3 class="publication-card-title" id="fanzine-ciclo-inaugural-title"><span class="publication-card-name">Fanzine ciclo inaugural</span> <span class="publication-card-year">(2026)</span></h3>
+              <p class="cycle-actions publication-card-action">
                 <a href="assets/docs/FANZINE-CICLO-INAUGURAL-KDL-2026.pdf" download="Fanzine-ciclo-inaugural-KDL-2026.pdf" data-file-download>Descargar</a>
               </p>
             </article>
           </li>
           <li>
-            <article class="archive-card publication-register-row" aria-labelledby="cuerpos-mentes-ciudad-cosas-title">
-              <div class="archive-card-media publication-register-media is-contain">
-                <img src="assets/img/publications/cuerpos-y-mentes-ciudad-cosas-joan-carbonell-2026.png" alt="Primera página del ensayo Cuerpos y mentes en la ciudad de las cosas" />
+            <article class="publication-card" aria-labelledby="cuerpos-mentes-ciudad-cosas-title" tabindex="0">
+              <div class="publication-card-media">
+                <img src="assets/img/publications/cuerpos-y-mentes-ciudad-cosas-joan-carbonell-2026.png" alt="Primera página del ensayo Cuerpos y mentes en la ciudad de las cosas" loading="lazy" />
+                <p class="publication-card-description" id="cuerpos-mentes-ciudad-cosas-title-desc">Ensayo de Joan Carbonell sobre la ciudad contemporánea, la cultura material y las infraestructuras opacas del consumo.</p>
               </div>
-              <p class="card-label publication-register-meta">Publicación 02 · 2026</p>
-              <h3 class="publication-register-title" id="cuerpos-mentes-ciudad-cosas-title">Cuerpos y mentes en la ciudad de las cosas</h3>
-              <p class="publication-register-description">
-                Ensayo de Joan Carbonell sobre la ciudad contemporánea, la cultura
-                material y las infraestructuras opacas del consumo.
-              </p>
-              <p class="cycle-actions publication-register-action">
+              <h3 class="publication-card-title" id="cuerpos-mentes-ciudad-cosas-title"><span class="publication-card-name">Cuerpos y mentes en la ciudad de las cosas</span> <span class="publication-card-year">(2026)</span></h3>
+              <p class="cycle-actions publication-card-action">
                 <a href="assets/docs/CUERPOS-Y-MENTES-CIUDAD-COSAS-JOAN-CARBONELL-2026.pdf" download="Cuerpos-y-mentes-en-la-ciudad-de-las-cosas-Joan-Carbonell.pdf" data-file-download>Descargar</a>
               </p>
             </article>

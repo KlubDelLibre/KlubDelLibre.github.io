@@ -268,12 +268,14 @@ if (arenaChannels.length) {
     window.requestAnimationFrame(configure);
   };
 
-  arenaChannels.forEach((channel) => {
+  arenaChannels.forEach((channel, index) => {
     const channelId = channel.dataset.channelId;
     const carousel = channel.querySelector("[data-arena-carousel]");
     const status = channel.querySelector("[data-arena-status]");
 
     if (!channelId || !carousel || !status) return;
+    // los carruseles alternan sentido: el primero hacia la izquierda, el segundo hacia la derecha…
+    carousel.classList.toggle("is-reverse", index % 2 === 1);
 
     fetch(`https://api.are.na/v3/channels/${encodeURIComponent(channelId)}/contents?per=24&sort=position_desc`, {
       headers: { Accept: "application/json" },

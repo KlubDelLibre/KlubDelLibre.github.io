@@ -250,7 +250,12 @@ if (stage && canvas) {
   let engine;
   let columns = 0;
   let rows = 0;
-  let cellSize = Number(scaleInput.value);
+  // tamaño de célula: cellCss = valor del panel (px CSS); cellPx = el mismo tamaño redondeado a píxeles reales de la pantalla,
+  // así cada célula cae entera en la rejilla de píxeles y se ve nítida a cualquier escala de Windows/Mac
+  let cellCss = Number(scaleInput.value);
+  let pixelRatio = 1;
+  let cellPx = Math.max(2, Math.round(cellCss));
+  let cellSize = cellPx;
   let generation = 0;
   let population = 0;
   let running = false;
@@ -358,23 +363,32 @@ if (stage && canvas) {
     syncSelectedColor();
   };
 
-  const toolbarLimits = () => ({
-    maxLeft: Math.max(toolbarInset, stage.clientWidth - toolbar.offsetWidth - toolbarInset),
-    maxTop: Math.max(toolbarInset, stage.clientHeight - toolbar.offsetHeight - toolbarInset),
-  });
+  // El panel se mueve por toda la pantalla de portada, también por encima del menú
+  // (cuando el menú queda arriba en pantallas estrechas, el escenario empieza debajo: se permite subir hasta el borde de la página).
+  const toolbarLimits = () => {
+    const stageRect = stage.getBoundingClientRect();
+    const minLeft = Math.min(toolbarInset, toolbarInset - (stageRect.left + window.scrollX));
+    const minTop = Math.min(toolbarInset, toolbarInset - (stageRect.top + window.scrollY));
+    return {
+      minLeft,
+      minTop,
+      maxLeft: Math.max(minLeft, stage.clientWidth - toolbar.offsetWidth - toolbarInset),
+      maxTop: Math.max(minTop, stage.clientHeight - toolbar.offsetHeight - toolbarInset),
+    };
+  };
 
   const setToolbarPosition = (left, top, remember = true) => {
-    const { maxLeft, maxTop } = toolbarLimits();
-    const clampedLeft = Math.min(maxLeft, Math.max(toolbarInset, left));
-    const clampedTop = Math.min(maxTop, Math.max(toolbarInset, top));
+    const { minLeft, minTop, maxLeft, maxTop } = toolbarLimits();
+    const clampedLeft = Math.min(maxLeft, Math.max(minLeft, left));
+    const clampedTop = Math.min(maxTop, Math.max(minTop, top));
 
     toolbar.style.left = `${clampedLeft}px`;
     toolbar.style.top = `${clampedTop}px`;
 
     if (remember) {
       toolbarPosition = {
-        x: maxLeft === toolbarInset ? 0 : (clampedLeft - toolbarInset) / (maxLeft - toolbarInset),
-        y: maxTop === toolbarInset ? 0 : (clampedTop - toolbarInset) / (maxTop - toolbarInset),
+        x: maxLeft === minLeft ? 0 : (clampedLeft - minLeft) / (maxLeft - minLeft),
+        y: maxTop === minTop ? 0 : (clampedTop - minTop) / (maxTop - minTop),
       };
     }
   };
@@ -387,10 +401,10 @@ if (stage && canvas) {
     }
 
     if (!toolbarPosition) return;
-    const { maxLeft, maxTop } = toolbarLimits();
+    const { minLeft, minTop, maxLeft, maxTop } = toolbarLimits();
     setToolbarPosition(
-      toolbarInset + toolbarPosition.x * (maxLeft - toolbarInset),
-      toolbarInset + toolbarPosition.y * (maxTop - toolbarInset),
+      minLeft + toolbarPosition.x * (maxLeft - minLeft),
+      minTop + toolbarPosition.y * (maxTop - minTop),
       false,
     );
   };
@@ -453,6 +467,8 @@ if (stage && canvas) {
   });
 
   const moveToolbarClearOfHeader = () => {
+    // Joan (21.11.2026): el panel tiene que poder ir a cualquier sitio; ahora flota por encima del menú.
+    if (toolbar) return false;
     if (!siteHeader || getComputedStyle(siteHeader).position !== "fixed") {
       return false;
     }
@@ -821,10 +837,10 @@ if (stage && canvas) {
   };
 
   const render = () => {
-    const width = Math.max(1, canvas.clientWidth);
-    const height = Math.max(1, canvas.clientHeight);
-    const gap = cellSize >= 7 ? 1 : 0.5;
-    const cellFill = Math.max(1, cellSize - gap);
+    const width = canvas.width;
+    const height = canvas.height;
+    const gap = cellPx >= 4 ? 1 : 0;
+    const cellFill = Math.max(1, cellPx - gap);
     const neonTheme = neonThemeActive();
 
     context.fillStyle = neonTheme ? "#000000" : "#ffffff";
@@ -841,7 +857,7 @@ if (stage && canvas) {
         context.globalAlpha = alive ? 1 : (history / 255) * 0.2;
         const cellColor = alive ? cellColors[index] : trailColors[index];
         context.fillStyle = colorToCss(neonTheme ? neonCellColor : cellColor);
-        context.fillRect(column * cellSize, row * cellSize, cellFill, cellFill);
+        context.fillRect(column * cellPx, row * cellPx, cellFill, cellFill);
       }
     }
 
@@ -852,15 +868,17 @@ if (stage && canvas) {
   const sizeCanvas = () => {
     const width = Math.max(1, canvas.clientWidth);
     const height = Math.max(1, canvas.clientHeight);
-    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    pixelRatio = Math.min(Math.max(window.devicePixelRatio || 1, 1), 3);
+    cellPx = Math.max(2, Math.round(cellCss * pixelRatio));
+    cellSize = cellPx / pixelRatio;
 
     canvas.width = Math.round(width * pixelRatio);
     canvas.height = Math.round(height * pixelRatio);
-    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    context.setTransform(1, 0, 0, 1, 0, 0);
     context.imageSmoothingEnabled = false;
 
-    columns = Math.max(8, Math.floor(width / cellSize));
-    rows = Math.max(8, Math.floor(height / cellSize));
+    columns = Math.max(8, Math.floor(canvas.width / cellPx));
+    rows = Math.max(8, Math.floor(canvas.height / cellPx));
     lastCanvasWidth = width;
     lastCanvasHeight = height;
   };
@@ -880,7 +898,7 @@ if (stage && canvas) {
   };
 
   const rebuildUniverse = () => {
-    cellSize = numericInputValue(scaleInput, 5);
+    cellCss = numericInputValue(scaleInput, 4);
     sizeCanvas();
     seedUniverse();
   };
@@ -1042,7 +1060,7 @@ if (stage && canvas) {
   speedInput.addEventListener("change", () => commitNumericInput(speedInput, 9));
 
   scaleInput.addEventListener("change", () => {
-    commitNumericInput(scaleInput, 5);
+    commitNumericInput(scaleInput, 4);
     rebuildUniverse();
   });
 
