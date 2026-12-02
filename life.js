@@ -645,25 +645,56 @@ if (stage && canvas) {
     render();
   };
 
-  canvas.addEventListener("pointerdown", (event) => {
+  // se dibuja en toda la página, también sobre el texto; no encima de lo que se puede clicar
+  const clickable =
+    'a, button, input, select, textarea, label, summary, [role="button"], .life-stage > *, .arena-strip, .publication-card-media';
+  const root = document.documentElement;
+  let touchTap = null;
+
+  const onScrollbar = (event) => {
+    const box = event.target.closest("main > section") || root;
+    return event.clientX >= box.getBoundingClientRect().left + box.clientLeft + box.clientWidth;
+  };
+
+  window.addEventListener("pointerdown", (event) => {
+    touchTap = null;
+    if (!event.isPrimary || event.button !== 0 || !(event.target instanceof Element)) return;
+    if (event.target.closest(clickable) || onScrollbar(event)) return;
+
+    // con el dedo, fuera del lienzo: un toque dibuja y deslizar sigue moviendo la página
+    if (event.pointerType !== "mouse" && event.target !== canvas) {
+      touchTap = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      return;
+    }
+
     pointerDrawing = true;
     previousPointerCell = null;
-    canvas.setPointerCapture(event.pointerId);
+    root.classList.add("is-drawing");
+    root.setPointerCapture(event.pointerId);
     paintAtPointer(event);
   });
 
-  canvas.addEventListener("pointermove", (event) => {
-    if (pointerDrawing) paintAtPointer(event);
+  window.addEventListener("pointermove", (event) => {
+    if (pointerDrawing && event.isPrimary) paintAtPointer(event);
   });
 
   const stopDrawing = (event) => {
+    if (!event.isPrimary) return;
+    if (touchTap && event.type === "pointerup" && event.pointerId === touchTap.id) {
+      if (Math.hypot(event.clientX - touchTap.x, event.clientY - touchTap.y) < 8) paintAtPointer(event);
+    }
+    touchTap = null;
     pointerDrawing = false;
     previousPointerCell = null;
-    if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
+    root.classList.remove("is-drawing");
+    if (root.hasPointerCapture(event.pointerId)) root.releasePointerCapture(event.pointerId);
   };
 
-  canvas.addEventListener("pointerup", stopDrawing);
-  canvas.addEventListener("pointercancel", stopDrawing);
+  window.addEventListener("pointerup", stopDrawing);
+  window.addEventListener("pointercancel", stopDrawing);
+  document.addEventListener("selectstart", (event) => {
+    if (pointerDrawing) event.preventDefault();
+  });
 
   toolButtons.forEach((button) => {
     button.addEventListener("click", () => {
