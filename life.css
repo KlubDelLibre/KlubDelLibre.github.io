@@ -26,7 +26,7 @@
   margin-left: calc(-1 * var(--rail));
 }
 
-.life-page .site-nav {
+.life-page .header-inner {
   background: var(--paper);
 }
 

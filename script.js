@@ -113,28 +113,6 @@ window.addEventListener("resize", requestActiveSectionUpdate);
 window.addEventListener("hashchange", requestActiveSectionUpdate);
 updateActiveSection();
 
-const registrationAlert = document.querySelector(".registration-alert");
-const eventAlert = document.querySelector(".event-alert");
-const cycleRegistrationAlerts = [...document.querySelectorAll(".cycle-registration-alert")];
-
-if (registrationAlert && eventAlert) {
-  let eventAlertOn = true;
-
-  const updateAlternatingAlerts = () => {
-    registrationAlert.classList.toggle("is-alert-on", !eventAlertOn);
-    eventAlert.classList.toggle("is-alert-on", eventAlertOn);
-    cycleRegistrationAlerts.forEach((button) => {
-      button.classList.toggle("is-alert-on", !eventAlertOn);
-    });
-  };
-
-  updateAlternatingAlerts();
-  window.setInterval(() => {
-    eventAlertOn = !eventAlertOn;
-    updateAlternatingAlerts();
-  }, 700);
-}
-
 document.querySelectorAll("[data-file-download]").forEach((link) => {
   link.addEventListener("click", async (event) => {
     if (!window.fetch || !window.URL?.createObjectURL) return;
@@ -167,9 +145,9 @@ document.querySelectorAll("[data-file-download]").forEach((link) => {
   });
 });
 
-const arenaChannels = [...document.querySelectorAll("[data-arena-channel]")];
+const arenaStrip = document.querySelector("[data-arena-strip]");
 
-if (arenaChannels.length) {
+if (arenaStrip) {
   const createArenaCard = (block) => {
     const card = document.createElement("a");
     const media = document.createElement("span");
@@ -188,6 +166,8 @@ if (arenaChannels.length) {
     card.href = `https://www.are.na/block/${encodeURIComponent(block.id)}`;
     card.target = "_blank";
     card.rel = "noopener noreferrer";
+    card.draggable = false;
+    card.title = blockTitle;
     card.dataset.arenaBlockTitle = blockTitle;
     card.setAttribute("aria-label", `${blockTitle}. ${i18nText("arena.open", "Abrir en Are.na")}`);
 
@@ -198,6 +178,7 @@ if (arenaChannels.length) {
       image.alt = "";
       image.loading = "lazy";
       image.decoding = "async";
+      image.draggable = false;
       media.append(image);
     } else {
       media.textContent = blockKind;
@@ -216,29 +197,31 @@ if (arenaChannels.length) {
     return card;
   };
 
-  const enableAutomaticLoop = (carousel, track, originalCards) => {
-    if (originalCards.length < 2) return;
+  // reparte los bloques de cada canal a lo largo de toda la tira, para que los cinco queden mezclados
+  const interleave = (channels) =>
+    channels
+      .flatMap((blocks, channelIndex) =>
+        blocks.map((block, index) => ({ block, channelIndex, place: (index + 0.5) / blocks.length })),
+      )
+      .sort((a, b) => a.place - b.place || a.channelIndex - b.channelIndex)
+      .map(({ block }) => block);
 
-    const pixelsPerSecond = 30;
-    let resizeFrame = 0;
+  // dos filas en una sola pista: se arrastra con la mano (o el dedo) y las dos se mueven a la vez, sin fin
+  const enableDragStrip = (strip, track, cards) => {
+    const driftSpeed = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 30;
+    const dragThreshold = 5;
+    let loopWidth = 0;
+    let offset = 0;
+    let velocity = 0;
+    let lastTime = 0;
+    let frame = 0;
+    let visible = false;
+    let hovering = false;
+    let pointer = null;
+    let suppressClick = false;
 
-    const removeClones = () => {
-      track.querySelectorAll("[data-arena-clone]").forEach((clone) => clone.remove());
-    };
-
-    const configure = () => {
-      removeClones();
-      carousel.classList.remove("is-looping");
-      carousel.style.removeProperty("--arena-loop-offset");
-      carousel.style.removeProperty("--arena-loop-duration");
-
-      const firstCard = originalCards[0];
-      const lastCard = originalCards.at(-1);
-      const sequenceWidth = lastCard.offsetLeft + lastCard.offsetWidth - firstCard.offsetLeft;
-
-      if (sequenceWidth <= carousel.clientWidth + 1) return;
-
-      const clones = originalCards.map((card) => {
+    const cloneSet = () =>
+      cards.map((card) => {
         const clone = card.cloneNode(true);
         clone.dataset.arenaClone = "";
         clone.setAttribute("aria-hidden", "true");
@@ -246,37 +229,161 @@ if (arenaChannels.length) {
         return clone;
       });
 
-      track.append(...clones);
-      const loopWidth = clones[0].offsetLeft - firstCard.offsetLeft;
+    const render = () => {
+      if (loopWidth > 0) offset = ((offset % loopWidth) + loopWidth) % loopWidth;
+      track.style.transform = `translate3d(${-offset}px, 0, 0)`;
+    };
 
-      if (loopWidth > 0) {
-        carousel.style.setProperty("--arena-loop-offset", `${-loopWidth}px`);
-        carousel.style.setProperty("--arena-loop-duration", `${loopWidth / pixelsPerSecond}s`);
-        carousel.classList.add("is-looping");
+    const configure = () => {
+      track.querySelectorAll("[data-arena-clone]").forEach((clone) => clone.remove());
+      // con un número impar de bloques la vuelta solo encaja al cabo de dos series
+      const setsPerLoop = cards.length % 2 ? 2 : 1;
+      for (let set = 1; set < setsPerLoop; set += 1) track.append(...cloneSet());
+      const firstOfNextLoop = cloneSet();
+      track.append(...firstOfNextLoop);
+      loopWidth = firstOfNextLoop[0].offsetLeft - cards[0].offsetLeft;
+      if (loopWidth <= 0) return;
+      const setsNeeded = setsPerLoop + Math.ceil((strip.clientWidth / loopWidth) * setsPerLoop);
+      for (let set = setsPerLoop + 1; set < setsNeeded; set += 1) track.append(...cloneSet());
+      render();
+    };
+
+    const tick = (time) => {
+      const elapsed = Math.max(0, Math.min((time - lastTime) / 1000, 0.05));
+      lastTime = time;
+
+      if (!pointer) {
+        if (Math.abs(velocity) > 8) {
+          offset += velocity * elapsed;
+          velocity *= Math.exp(-elapsed * 3.2);
+        } else {
+          velocity = 0;
+          if (!hovering && !strip.matches(":focus-visible, :has(:focus-visible)")) offset += driftSpeed * elapsed;
+        }
+        render();
       }
+
+      frame = visible ? window.requestAnimationFrame(tick) : 0;
     };
 
-    const requestConfigure = () => {
-      if (resizeFrame) window.cancelAnimationFrame(resizeFrame);
-      resizeFrame = window.requestAnimationFrame(() => {
-        resizeFrame = 0;
-        configure();
-      });
-    };
+    strip.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "mouse") hovering = true;
+    });
+    strip.addEventListener("pointerleave", () => {
+      hovering = false;
+    });
 
-    window.addEventListener("resize", requestConfigure);
-    window.requestAnimationFrame(configure);
+    strip.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0 || pointer) return;
+      velocity = 0;
+      suppressClick = false;
+      pointer = {
+        id: event.pointerId,
+        startX: event.clientX,
+        lastX: event.clientX,
+        lastTime: event.timeStamp,
+        dragging: false,
+      };
+    });
+
+    window.addEventListener("pointermove", (event) => {
+      if (!pointer || event.pointerId !== pointer.id) return;
+
+      if (!pointer.dragging) {
+        if (Math.abs(event.clientX - pointer.startX) < dragThreshold) return;
+        pointer.dragging = true;
+        suppressClick = true;
+        strip.classList.add("is-dragging");
+        strip.setPointerCapture(event.pointerId);
+      }
+
+      const moved = pointer.lastX - event.clientX;
+      const elapsed = Math.max((event.timeStamp - pointer.lastTime) / 1000, 0.001);
+      velocity = velocity * 0.6 + (moved / elapsed) * 0.4;
+      offset += moved;
+      pointer.lastX = event.clientX;
+      pointer.lastTime = event.timeStamp;
+      render();
+    });
+
+    const release = (event) => {
+      if (!pointer || event.pointerId !== pointer.id) return;
+      if (!pointer.dragging || event.timeStamp - pointer.lastTime > 90) velocity = 0;
+      velocity = Math.max(-2600, Math.min(2600, velocity));
+      pointer = null;
+      strip.classList.remove("is-dragging");
+    };
+    window.addEventListener("pointerup", release);
+    window.addEventListener("pointercancel", release);
+
+    // si se ha arrastrado, soltar encima de un bloque no lo abre
+    strip.addEventListener(
+      "click",
+      (event) => {
+        if (!suppressClick) return;
+        event.preventDefault();
+        event.stopPropagation();
+        suppressClick = false;
+      },
+      true,
+    );
+    strip.addEventListener("dragstart", (event) => event.preventDefault());
+
+    strip.addEventListener(
+      "wheel",
+      (event) => {
+        if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+        event.preventDefault();
+        velocity = 0;
+        offset += event.deltaX;
+        render();
+      },
+      { passive: false },
+    );
+
+    strip.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      velocity = event.key === "ArrowRight" ? 700 : -700;
+    });
+
+    // al recorrer los bloques con el tabulador, la tira los va trayendo a la vista
+    strip.addEventListener("focusin", (event) => {
+      const card = event.target.closest(".arena-card");
+      if (!card || !card.matches(":focus-visible")) return;
+      strip.scrollLeft = 0;
+      const stripRect = strip.getBoundingClientRect();
+      const cardRect = card.getBoundingClientRect();
+      if (cardRect.left >= stripRect.left && cardRect.right <= stripRect.right) return;
+      velocity = 0;
+      offset += cardRect.left - stripRect.left;
+      render();
+    });
+
+    let resizeFrame = 0;
+    window.addEventListener("resize", () => {
+      window.cancelAnimationFrame(resizeFrame);
+      resizeFrame = window.requestAnimationFrame(configure);
+    });
+
+    configure();
+
+    new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (!visible || frame) return;
+        // ya cerca de la pantalla: se cargan todas las miniaturas para que al arrastrar no salgan huecos
+        track.querySelectorAll('img[loading="lazy"]').forEach((image) => {
+          image.loading = "eager";
+        });
+        lastTime = performance.now();
+        frame = window.requestAnimationFrame(tick);
+      },
+      { rootMargin: "400px 0px" },
+    ).observe(strip);
   };
 
-  arenaChannels.forEach((channel, index) => {
-    const channelId = channel.dataset.channelId;
-    const carousel = channel.querySelector("[data-arena-carousel]");
-    const status = channel.querySelector("[data-arena-status]");
-
-    if (!channelId || !carousel || !status) return;
-    // los carruseles alternan sentido: el primero hacia la izquierda, el segundo hacia la derecha…
-    carousel.classList.toggle("is-reverse", index % 2 === 1);
-
+  const loadArenaChannel = (channelId) =>
     fetch(`https://api.are.na/v3/channels/${encodeURIComponent(channelId)}/contents?per=24&sort=position_desc`, {
       headers: { Accept: "application/json" },
       cache: "force-cache",
@@ -285,27 +392,30 @@ if (arenaChannels.length) {
         if (!response.ok) throw new Error(`Are.na respondió con ${response.status}`);
         return response.json();
       })
-      .then(({ data }) => {
-        const blocks = Array.isArray(data) ? data : [];
-        if (!blocks.length) throw new Error("El canal de Are.na está vacío");
+      .then(({ data }) => (Array.isArray(data) ? data : []));
 
-        const cards = blocks.map(createArenaCard);
-        const track = document.createElement("div");
-        track.className = "arena-carousel-track";
-        track.append(...cards);
-        carousel.replaceChildren(track);
-        carousel.removeAttribute("aria-describedby");
-        carousel.setAttribute("aria-busy", "false");
-        enableAutomaticLoop(carousel, track, cards);
-      })
-      .catch(() => {
-        status.dataset.arenaState = "unavailable";
-        status.textContent = i18nText(
-          "arena.unavailable",
-          "Este canal no está disponible ahora. Puedes abrirlo desde su título.",
-        );
-        carousel.setAttribute("aria-busy", "false");
-      });
+  Promise.allSettled(arenaStrip.dataset.arenaStrip.split(/\s+/).map(loadArenaChannel)).then((results) => {
+    // si un canal falla, se muestran los demás
+    const blocks = interleave(results.map(({ value }) => value || []));
+    arenaStrip.setAttribute("aria-busy", "false");
+
+    if (!blocks.length) {
+      const status = arenaStrip.querySelector("[data-arena-status]");
+      status.dataset.arenaState = "unavailable";
+      status.textContent = i18nText(
+        "arena.unavailable",
+        "Are.na no está disponible ahora. Puedes abrirlo desde el botón de arriba.",
+      );
+      return;
+    }
+
+    const cards = blocks.map(createArenaCard);
+    const track = document.createElement("div");
+    track.className = "arena-strip-track";
+    track.append(...cards);
+    arenaStrip.replaceChildren(track);
+    arenaStrip.classList.add("is-ready");
+    enableDragStrip(arenaStrip, track, cards);
   });
 
   window.addEventListener("kdl:languagechange", () => {
@@ -323,7 +433,7 @@ if (arenaChannels.length) {
     document.querySelectorAll('[data-arena-status][data-arena-state="unavailable"]').forEach((status) => {
       status.textContent = i18nText(
         "arena.unavailable",
-        "Este canal no está disponible ahora. Puedes abrirlo desde su título.",
+        "Are.na no está disponible ahora. Puedes abrirlo desde el botón de arriba.",
       );
     });
   });
