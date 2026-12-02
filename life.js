@@ -392,8 +392,8 @@ if (stage && canvas) {
     return cells;
   };
 
-  // la bellota nace un poco por encima del logo de KDL y desde ahí crece hacia la derecha
-  const placeAboveLogo = (cells) => {
+  // la bellota nace un poco por debajo del logo de KDL y desde ahí crece hacia la derecha
+  const placeBelowLogo = (cells) => {
     const logo = document.querySelector(".site-logo");
     if (!logo) return centerPattern(cells);
     const width = Math.max(...cells.map(([column]) => column)) + 1;
@@ -401,9 +401,9 @@ if (stage && canvas) {
     const canvasRect = canvas.getBoundingClientRect();
     const logoRect = logo.getBoundingClientRect();
     const centerColumn = (logoRect.left + logoRect.width * 0.85 - canvasRect.left) / cellSize;
-    const logoRow = (logoRect.top - canvasRect.top) / cellSize;
+    const logoRow = (logoRect.bottom - canvasRect.top) / cellSize;
     const offsetColumn = clamp(Math.round(centerColumn - width / 2), 0, Math.max(0, columns - width));
-    const offsetRow = clamp(Math.round(logoRow) - height - 5, 0, Math.max(0, rows - height - 8));
+    const offsetRow = clamp(Math.round(logoRow) + 5, 0, Math.max(0, rows - height - 8));
 
     // girada de lado: así la mayor parte de lo que nace va hacia la derecha
     return cells.map(([column, row]) => [width - 1 - column + offsetColumn, row + offsetRow]);
@@ -411,7 +411,7 @@ if (stage && canvas) {
 
   const selectedSeedCells = () => {
     if (seedInput.value === "random") return randomCells();
-    if (seedInput.value === "acorn") return placeAboveLogo(patterns.acorn);
+    if (seedInput.value === "acorn") return placeBelowLogo(patterns.acorn);
     return centerPattern(patterns[seedInput.value] || patterns.acorn);
   };
 

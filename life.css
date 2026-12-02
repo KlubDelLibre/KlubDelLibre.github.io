@@ -40,6 +40,7 @@
   position: fixed;
   top: 0.85rem;
   right: 1.7rem;
+  z-index: 10;
   width: 1.75rem;
   height: 1.75rem;
   display: grid;
@@ -623,12 +624,11 @@
 @media (max-width: 920px) {
   .life-launch {
     position: absolute;
-    top: 1.6rem;
     right: 0.85rem;
   }
 
   .life-toolbar {
-    top: 3.9rem;
+    top: 3.1rem;
     right: 0.85rem;
     left: auto;
   }
