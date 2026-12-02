@@ -12,12 +12,8 @@ if (stage && canvas) {
   const readout = document.querySelector("[data-life-readout]");
   const generationOutput = document.querySelector("[data-life-generation]");
   const populationOutput = document.querySelector("[data-life-population]");
-  const seedInput = document.querySelector("[data-life-seed]");
-  const densityInput = document.querySelector("[data-life-density]");
-  const speedInput = document.querySelector("[data-life-speed]");
-  const scaleInput = document.querySelector("[data-life-scale]");
-  const wrapInput = document.querySelector("[data-life-wrap]");
-  const trailsInput = document.querySelector("[data-life-trails]");
+  const infoButton = document.querySelector("[data-life-info-button]");
+  const infoPanel = document.querySelector("[data-life-info-panel]");
   const colorInput = document.querySelector("[data-life-color]");
   const colorTrigger = document.querySelector("[data-life-color-trigger]");
   const colorPicker = document.querySelector("[data-life-color-picker]");
@@ -30,54 +26,25 @@ if (stage && canvas) {
   const playButton = document.querySelector('[data-life-action="play"]');
   const pauseButton = document.querySelector('[data-life-action="pause"]');
   const mobileToolbarQuery = window.matchMedia("(max-width: 560px)");
-  const patterns = {
-    acorn: [
-      [0, 0],
-      [1, 0],
-      [1, 2],
-      [3, 1],
-      [4, 0],
-      [5, 0],
-      [6, 0],
-    ],
-    "r-pentomino": [
-      [1, 0],
-      [2, 0],
-      [0, 1],
-      [1, 1],
-      [1, 2],
-    ],
-    "glider-gun": [
-      [0, 4], [0, 5], [1, 4], [1, 5],
-      [10, 4], [10, 5], [10, 6], [11, 3], [11, 7],
-      [12, 2], [12, 8], [13, 2], [13, 8], [14, 5],
-      [15, 3], [15, 7], [16, 4], [16, 5], [16, 6], [17, 5],
-      [20, 2], [20, 3], [20, 4], [21, 2], [21, 3], [21, 4],
-      [22, 1], [22, 5], [24, 0], [24, 1], [24, 5], [24, 6],
-      [34, 2], [34, 3], [35, 2], [35, 3],
-    ],
-  };
-
-  patterns.pulsar = (() => {
-    const cells = [];
-    const arms = [2, 3, 4, 8, 9, 10];
-    const rails = [0, 5, 7, 12];
-
-    arms.forEach((position) => {
-      rails.forEach((rail) => {
-        cells.push([position, rail], [rail, position]);
-      });
-    });
-
-    return cells;
-  })();
+  // ajustes fijos: tamaño de célula en píxeles, generaciones por segundo y parte de casillas llenas en «aleatorio»
+  const cellCss = 5;
+  const stepsPerSecond = 20;
+  const randomDensity = 0.55;
+  const acorn = [
+    [0, 0],
+    [1, 0],
+    [1, 2],
+    [3, 1],
+    [4, 0],
+    [5, 0],
+    [6, 0],
+  ];
 
   let engine;
   let columns = 0;
   let rows = 0;
-  // tamaño de célula: cellCss = valor del panel (px CSS); cellPx = el mismo tamaño redondeado a píxeles reales de la pantalla,
+  // tamaño de célula: cellCss = en px CSS; cellPx = el mismo tamaño redondeado a píxeles reales de la pantalla,
   // así cada célula cae entera en la rejilla de píxeles y se ve nítida a cualquier escala de Windows/Mac
-  let cellCss = Number(scaleInput.value);
   let pixelRatio = 1;
   let cellPx = Math.max(2, Math.round(cellCss));
   let cellSize = cellPx;
@@ -121,18 +88,6 @@ if (stage && canvas) {
   };
 
   const clamp = (value, minimum, maximum) => Math.min(maximum, Math.max(minimum, value));
-
-  const numericInputValue = (input, fallback) => {
-    const value = Number(input.value);
-    if (!Number.isFinite(value)) return fallback;
-    return clamp(Math.round(value), Number(input.min), Number(input.max));
-  };
-
-  const commitNumericInput = (input, fallback) => {
-    const value = numericInputValue(input, fallback);
-    input.value = String(value);
-    return value;
-  };
 
   const hsvToHex = (hue, saturation, value) => {
     const normalizedHue = ((hue % 360) + 360) % 360;
@@ -252,6 +207,13 @@ if (stage && canvas) {
     toolbarPosition = null;
   }
 
+  const setInfoOpen = (open) => {
+    infoPanel.hidden = !open;
+    infoButton.setAttribute("aria-expanded", String(open));
+    if (open) setColorPickerOpen(false);
+    applyToolbarPosition();
+  };
+
   // la web empieza con el panel cerrado: lo abre el dibujito del planeador, al lado del idioma
   const setPanelOpen = (open) => {
     toolbar.hidden = !open;
@@ -259,7 +221,7 @@ if (stage && canvas) {
     launchButton.setAttribute("aria-expanded", String(open));
     document.documentElement.dataset.lifePanel = open ? "open" : "closed";
     setColorPickerOpen(false);
-    if (open) applyToolbarPosition();
+    setInfoOpen(false);
   };
 
   const setRunning = (value) => {
@@ -307,33 +269,16 @@ if (stage && canvas) {
   toolbarHandle.addEventListener("pointercancel", stopToolbarDrag);
 
   launchButton.addEventListener("click", () => setPanelOpen(toolbar.hidden));
+  infoButton.addEventListener("click", () => setInfoOpen(infoPanel.hidden));
   closeButton.addEventListener("click", () => {
     setPanelOpen(false);
     launchButton.focus();
   });
   mobileToolbarQuery.addEventListener("change", applyToolbarPosition);
 
-  const setHardEdges = () => {
-    engine.loopCurrentState = function clearGhostCells() {
-      const bottom = this._height - 1;
-      const right = this._width - 1;
-
-      for (let column = 0; column < this._width; column += 1) {
-        this._current[this.index(0, column)] = 0;
-        this._current[this.index(bottom, column)] = 0;
-      }
-
-      for (let row = 1; row < bottom; row += 1) {
-        this._current[this.index(row, 0)] = 0;
-        this._current[this.index(row, right)] = 0;
-      }
-    };
-  };
-
   const createEngine = () => {
     engine = new Engine(columns, rows);
     engine.init();
-    if (!wrapInput.checked) setHardEdges();
     const cellCount = columns * rows;
     trail = new Uint8Array(cellCount);
     cellColors = new Uint32Array(cellCount);
@@ -381,11 +326,10 @@ if (stage && canvas) {
 
   const randomCells = () => {
     const cells = [];
-    const density = numericInputValue(densityInput, 55) / 100;
 
     for (let row = 0; row < rows; row += 1) {
       for (let column = 0; column < columns; column += 1) {
-        if (Math.random() < density) cells.push([column, row]);
+        if (Math.random() < randomDensity) cells.push([column, row]);
       }
     }
 
@@ -411,12 +355,6 @@ if (stage && canvas) {
     return cells.map(([column, row]) => [width - 1 - column + offsetColumn, row + offsetRow]);
   };
 
-  const selectedSeedCells = () => {
-    if (seedInput.value === "random") return randomCells();
-    if (seedInput.value === "acorn") return placeUnderMenu(patterns.acorn);
-    return centerPattern(patterns[seedInput.value] || patterns.acorn);
-  };
-
   const blendBirthColor = (column, row, previousColors) => {
     let red = 0;
     let green = 0;
@@ -427,21 +365,9 @@ if (stage && canvas) {
       for (let columnOffset = -1; columnOffset <= 1; columnOffset += 1) {
         if (rowOffset === 0 && columnOffset === 0) continue;
 
-        let neighborColumn = column + columnOffset;
-        let neighborRow = row + rowOffset;
-
-        if (wrapInput.checked) {
-          neighborColumn = (neighborColumn + columns) % columns;
-          neighborRow = (neighborRow + rows) % rows;
-        } else if (
-          neighborColumn < 0 ||
-          neighborColumn >= columns ||
-          neighborRow < 0 ||
-          neighborRow >= rows
-        ) {
-          continue;
-        }
-
+        // lo que sale por un lado entra por el otro
+        const neighborColumn = (column + columnOffset + columns) % columns;
+        const neighborRow = (row + rowOffset + rows) % rows;
         const neighborIndex = neighborRow * columns + neighborColumn;
         if (!aliveSnapshot[neighborIndex]) continue;
 
@@ -478,7 +404,7 @@ if (stage && canvas) {
           alive += 1;
           trail[index] = 255;
           trailColors[index] = cellColors[index];
-        } else if (trailsInput.checked && trail[index] > 0) {
+        } else if (trail[index] > 0) {
           trail[index] = Math.max(0, trail[index] - 32);
         } else {
           trail[index] = 0;
@@ -507,7 +433,7 @@ if (stage && canvas) {
         const alive = engine.cellSafe(row, column);
         const history = trail[index];
 
-        if (!alive && (!trailsInput.checked || history === 0)) continue;
+        if (!alive && history === 0) continue;
 
         context.globalAlpha = alive ? 1 : (history / 255) * 0.2;
         const cellColor = alive ? cellColors[index] : trailColors[index];
@@ -538,7 +464,7 @@ if (stage && canvas) {
     lastCanvasHeight = height;
   };
 
-  const seedUniverse = (cells = selectedSeedCells()) => {
+  const seedUniverse = (cells = placeUnderMenu(acorn)) => {
     setRunning(false);
     generation = 0;
     const coloredCells = cells.map(([column, row, color]) => [
@@ -553,18 +479,8 @@ if (stage && canvas) {
   };
 
   const rebuildUniverse = () => {
-    cellCss = numericInputValue(scaleInput, 5);
     sizeCanvas();
     seedUniverse();
-  };
-
-  const preserveUniverse = () => {
-    const cells = getAliveCells();
-    const wasRunning = running;
-    createEngine();
-    applyCells(cells);
-    render();
-    setRunning(wasRunning, wasRunning ? "VIVO" : "PAUSA");
   };
 
   const resizeUniverse = () => {
@@ -737,16 +653,16 @@ if (stage && canvas) {
         if (population === 0) seedUniverse();
         setRunning(true);
         lastStepAt = performance.now();
+        pauseButton.focus();
       } else if (action === "pause") {
         setRunning(false);
-      } else if (action === "step") {
-        setRunning(false);
-        stepUniverse();
+        playButton.focus();
       } else if (action === "randomize") {
-        seedInput.value = "random";
         seedUniverse(randomCells());
       } else if (action === "reset") {
-        seedUniverse(initialCells);
+        // después de vaciar no hay nada a lo que volver: se vuelve al dibujo del principio
+        if (initialCells.length) seedUniverse(initialCells);
+        else seedUniverse();
       } else if (action === "clear") {
         seedUniverse([]);
       }
@@ -754,41 +670,6 @@ if (stage && canvas) {
   });
 
   toolbar.addEventListener("submit", (event) => event.preventDefault());
-
-  densityInput.addEventListener("input", () => {
-    if (!densityInput.value.trim()) return;
-    seedInput.value = "random";
-    seedUniverse(randomCells());
-  });
-
-  densityInput.addEventListener("change", () => commitNumericInput(densityInput, 55));
-
-  speedInput.addEventListener("change", () => commitNumericInput(speedInput, 20));
-
-  scaleInput.addEventListener("change", () => {
-    commitNumericInput(scaleInput, 5);
-    rebuildUniverse();
-  });
-
-  [densityInput, speedInput, scaleInput].forEach((input) => {
-    input.addEventListener("keydown", (event) => {
-      if (event.key !== "Enter") return;
-      event.preventDefault();
-      input.blur();
-    });
-  });
-
-  seedInput.addEventListener("change", () => {
-    seedUniverse();
-  });
-  wrapInput.addEventListener("change", preserveUniverse);
-  trailsInput.addEventListener("change", () => {
-    if (!trailsInput.checked) {
-      trail.fill(0);
-      trailColors.fill(0);
-    }
-    render();
-  });
 
   colorTrigger.addEventListener("click", () => setColorPickerOpen(colorPicker.hidden));
 
@@ -848,6 +729,9 @@ if (stage && canvas) {
     if (event.key === "Escape" && !colorPicker.hidden) {
       setColorPickerOpen(false);
       colorTrigger.focus();
+    } else if (event.key === "Escape" && !infoPanel.hidden) {
+      setInfoOpen(false);
+      infoButton.focus();
     } else if (event.key === "Escape" && !toolbar.hidden) {
       setPanelOpen(false);
       launchButton.focus();
@@ -858,7 +742,7 @@ if (stage && canvas) {
     window.requestAnimationFrame(animate);
     if (!running || document.hidden) return;
 
-    const interval = 1000 / numericInputValue(speedInput, 20);
+    const interval = 1000 / stepsPerSecond;
     const elapsed = now - lastStepAt;
     if (elapsed < interval) return;
 

@@ -74,10 +74,6 @@
   color: var(--link-blue);
 }
 
-.life-toolbar-name {
-  padding-left: 0.1rem;
-}
-
 /* el universo ocupa toda la pantalla y sigue vivo por debajo de cualquier sección */
 .life-canvas {
   position: fixed;
@@ -151,7 +147,8 @@
   display: flex;
   flex: 0 0 auto;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
+  gap: 0.3rem;
 }
 
 .life-title-icon-button {
@@ -185,6 +182,15 @@
   color: var(--life-ui);
 }
 
+.life-info-button {
+  font-size: 0.7rem;
+}
+
+.life-info-button[aria-expanded="true"] {
+  background: var(--life-accent);
+  color: var(--paper);
+}
+
 .life-title-icon-button:active,
 .life-icon-button:active:not(:disabled) {
   transform: scale(0.94);
@@ -192,6 +198,29 @@
 
 .life-toolbar-body {
   padding: 0 0.45rem 0.45rem;
+}
+
+/* el texto de información se abre debajo de los botones */
+.life-info-panel {
+  max-height: min(22rem, 55svh);
+  overflow: auto;
+  padding: 0.6rem;
+  border-top: 0.5px solid var(--life-hairline);
+  font-size: 0.74rem;
+  line-height: 1.35;
+  overscroll-behavior: contain;
+}
+
+.life-info-panel[hidden] {
+  display: none;
+}
+
+.life-info-panel p {
+  margin: 0 0 0.65rem;
+}
+
+.life-info-panel p:last-child {
+  margin-bottom: 0;
 }
 
 /* ---------- herramientas: control segmentado + color ---------- */
@@ -266,10 +295,7 @@
 
 .life-icon-button:focus-visible,
 .life-title-icon-button:focus-visible,
-.life-color-trigger:focus-visible,
-.life-field select:focus-visible,
-.life-field input:focus-visible,
-.life-toggle input:focus-visible {
+.life-color-trigger:focus-visible {
   outline: 0;
   box-shadow: 0 0 0 3px rgb(0 0 255 / 28%);
 }
@@ -423,106 +449,18 @@
   text-align: right;
 }
 
-/* ---------- ajustes: filas finas como en Ajustes de iOS ---------- */
-.life-field {
-  min-height: 2.2rem;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 5.6rem;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0.2rem 0.1rem 0.2rem 0.2rem;
-  border-bottom: 0.5px solid var(--life-hairline);
-}
-
-.life-field > span,
-.life-toggle span {
-  white-space: nowrap;
-}
-
-.life-field.is-disabled {
-  color: var(--quiet);
-}
-
-.life-field.is-disabled input {
-  cursor: default;
-  opacity: 0.42;
-}
-
-.life-select-field {
-  grid-template-columns: minmax(0, 1fr) 6.4rem;
-}
-
-.life-field select,
-.life-field input[type="number"] {
-  width: 100%;
-  min-width: 0;
-  height: 1.55rem;
-  padding: 0 0.45rem;
-  border: 0;
-  border-radius: 0;
-  background-color: var(--life-fill);
-  color: var(--life-ui);
-  font: inherit;
-  transition: background-color 160ms var(--life-ease), box-shadow 160ms var(--life-ease);
-}
-
-.life-field select {
-  appearance: none;
-  padding-right: 1.3rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='12' viewBox='0 0 10 12'%3E%3Cpath d='M2 4.5 5 1.5 8 4.5M2 7.5 5 10.5 8 7.5' fill='none' stroke='%23111' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 0.4rem center;
-  background-size: 0.55rem auto;
-  cursor: pointer;
-}
-
-.life-field select:hover,
-.life-field input[type="number"]:hover {
-  background-color: var(--life-fill-hover);
-}
-
-.life-field input[type="number"] {
-  appearance: textfield;
-  text-align: right;
-}
-
-.life-field input[type="number"]::-webkit-inner-spin-button,
-.life-field input[type="number"]::-webkit-outer-spin-button {
-  margin: 0;
-  appearance: none;
-}
-
-/* interruptores tipo iOS (como el del modo neón) */
-.life-toggle-row {
-  display: grid;
-  grid-template-columns: 1fr;
-}
-
-.life-toggle {
-  min-height: 2.2rem;
-  display: flex;
-  flex-direction: row-reverse;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.2rem 0.1rem 0.2rem 0.2rem;
-  border-bottom: 0.5px solid var(--life-hairline);
-  cursor: pointer;
-}
-
-.life-toggle input {
-  flex: 0 0 auto;
-  margin: 0;
-  appearance: none;
-}
-
 /* ---------- reproducir, pausar… ---------- */
 .life-action-row {
   min-height: var(--life-control);
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.3rem;
   padding-top: 0.45rem;
+}
+
+/* iniciar y pausar comparten sitio: solo se ve el que toca */
+.life-action-row :is([data-life-action="play"], [data-life-action="pause"]):disabled {
+  display: none;
 }
 
 .life-action-row .life-icon-button {
@@ -570,8 +508,7 @@
   font: inherit;
 }
 
-.neon-toggle,
-.life-toggle input {
+.neon-toggle {
   width: 1.45rem;
   min-width: 0;
   height: 0.72rem;
@@ -599,9 +536,7 @@
 }
 
 .neon-toggle:hover,
-.neon-toggle:focus-visible,
-.life-toggle:hover input,
-.life-toggle input:focus-visible {
+.neon-toggle:focus-visible {
   border-color: rgb(0 0 0 / 24%);
   background-color: #cbcbcf;
 }
@@ -611,17 +546,10 @@
   outline-offset: 2px;
 }
 
-.neon-toggle[aria-pressed="true"],
-.life-toggle input:checked {
+.neon-toggle[aria-pressed="true"] {
   border-color: #85858a;
   background-color: #85858a;
   background-position: 100% 50%;
-}
-
-/* TORO y RASTRO encendidos: el azul eléctrico de la web (en neón, el verde) */
-.life-toggle input:checked {
-  border-color: var(--life-accent);
-  background-color: var(--life-accent);
 }
 
 .life-page .hero-wordmark {
@@ -657,7 +585,7 @@
   }
 }
 
-/* móvil: una tira flotante con color + reproducir/pausar + aleatorio + vaciar */
+/* móvil: los mismos botones en una tira flotante */
 @media (max-width: 560px) {
   .life-toolbar {
     width: auto;
@@ -667,11 +595,41 @@
     left: 50%;
     transform: translateX(-50%);
     border-radius: 0;
+    display: flex;
+    align-items: center;
     font-size: 0.7rem;
   }
 
   .life-toolbar-title {
+    order: 1;
+    min-height: 0;
+    padding: 0 0.25rem 0 0;
+    border: 0;
+  }
+
+  .life-toolbar-title-actions {
+    min-height: 0;
+  }
+
+  [data-life-close] {
     display: none;
+  }
+
+  .life-info-button {
+    width: var(--life-control);
+    height: var(--life-control);
+    font-size: 0.85rem;
+  }
+
+  .life-info-panel {
+    position: absolute;
+    bottom: calc(var(--life-control) + 0.85rem);
+    left: 50%;
+    width: min(17rem, calc(100vw - 2rem));
+    border: 0;
+    background: var(--life-glass-strong);
+    box-shadow: var(--life-shadow);
+    transform: translateX(-50%);
   }
 
   .life-toolbar-body {
@@ -690,14 +648,10 @@
     border: 0;
   }
 
-  .life-segmented,
-  .life-action-row [data-life-action="step"],
-  .life-action-row [data-life-action="reset"],
-  .life-action-row [data-life-action="play"]:disabled,
-  .life-action-row [data-life-action="pause"]:disabled,
-  .life-field,
-  .life-toggle-row {
-    display: none;
+  .life-segmented .life-icon-button {
+    flex: none;
+    width: var(--life-control);
+    height: calc(var(--life-control) - 4px);
   }
 
   .life-color-trigger {
@@ -767,10 +721,6 @@ html[data-theme="neon"] .life-segmented .life-icon-button.is-active {
 html[data-theme="neon"] .life-color-trigger span {
   border-color: #000000;
   background: #00ff00;
-}
-
-html[data-theme="neon"] .life-field select {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='12' viewBox='0 0 10 12'%3E%3Cpath d='M2 4.5 5 1.5 8 4.5M2 7.5 5 10.5 8 7.5' fill='none' stroke='%2300ff00' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 html[data-theme="neon"] .life-readout {

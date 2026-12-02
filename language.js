@@ -45,7 +45,23 @@
       selector: "[data-life-drag-handle]",
       attrs: { title: "Drag panel" },
     },
-    { selector: ".life-toolbar-name", text: "GAME OF LIFE" },
+    {
+      selector: "[data-life-info-button]",
+      attrs: { "aria-label": "About the Game of Life", title: "About the Game of Life" },
+    },
+    { selector: "[data-life-info-panel]", attrs: { "aria-label": "About the Game of Life" } },
+    {
+      selector: "[data-life-info-panel] p:nth-child(1)",
+      text: "The Game of Life was devised in 1970 by British mathematician John Horton Conway. It has no players: it is a cellular automaton in which each cell lives or dies according to the state of its eight neighbours.",
+    },
+    {
+      selector: "[data-life-info-panel] p:nth-child(2)",
+      text: "This website faithfully borrows its classic B3/S23 rules. A cell is born with three neighbours, survives with two or three, and disappears in every other case. Minimal rules give rise to stable forms, cycles, moving patterns and structures capable of self-replication.",
+    },
+    {
+      selector: "[data-life-info-panel] p:nth-child(3)",
+      text: "This is where its strangeness lies: it suggests that life, depending on how we understand it, could be a succession of organisms replicating and transforming within a universe governed by preset rules. Conway turned a grid into an experiment about the boundaries of our existence and a question that remains open: what is life?",
+    },
     { selector: "[data-life-launch]", attrs: { "aria-label": "Game of Life", title: "Game of Life" } },
     { selector: "[data-life-close]", attrs: { "aria-label": "Close panel", title: "Close panel" } },
     {
@@ -71,16 +87,6 @@
     { selector: ".life-hue-control span", text: "HUE" },
     { selector: "[data-life-hue]", attrs: { "aria-label": "Hue" } },
     { selector: ".life-color-value > span", text: "COLOUR" },
-    { selector: ".life-select-field > span", text: "SEED" },
-    { selector: '[data-life-seed] option[value="random"]', text: "NOISE" },
-    { selector: '[data-life-seed] option[value="acorn"]', text: "ACORN" },
-    { selector: '[data-life-seed] option[value="glider-gun"]', text: "GOSPER GUN" },
-    { selector: '[data-life-seed] option[value="pulsar"]', text: "PULSAR" },
-    { selector: ".life-field:has([data-life-density]) > span", text: "DENSITY" },
-    { selector: ".life-field:has([data-life-speed]) > span", text: "SPEED" },
-    { selector: ".life-field:has([data-life-scale]) > span", text: "SCALE" },
-    { selector: ".life-toggle:has([data-life-wrap]) span", text: "TORUS" },
-    { selector: ".life-toggle:has([data-life-trails]) span", text: "TRAIL" },
     {
       selector: ".life-action-row",
       attrs: { "aria-label": "Simulation controls" },
@@ -94,16 +100,12 @@
       attrs: { "aria-label": "Pause", title: "Pause" },
     },
     {
-      selector: '[data-life-action="step"]',
-      attrs: { "aria-label": "Advance one generation", title: "Advance one generation" },
-    },
-    {
       selector: '[data-life-action="randomize"]',
       attrs: { "aria-label": "Random universe", title: "Random universe" },
     },
     {
       selector: '[data-life-action="reset"]',
-      attrs: { "aria-label": "Reset seed", title: "Reset seed" },
+      attrs: { "aria-label": "Reset", title: "Reset" },
     },
     {
       selector: '[data-life-action="clear"]',
