@@ -263,6 +263,7 @@ if (stage && canvas) {
   let pointerDrawing = false;
   let previousPointerCell = null;
   let initialCells = [];
+  let welcoming = true;
   let trail = new Uint8Array();
   let cellColors = new Uint32Array();
   let nextCellColors = new Uint32Array();
@@ -757,7 +758,8 @@ if (stage && canvas) {
     return cells;
   };
   const selectedSeedCells = () => {
-    if (seedInput.value === "invitation") return invitationCells();
+    // el dibujo de bienvenida solo sale al abrir la web, hasta que se elige una semilla
+    if (welcoming) return invitationCells();
     if (seedInput.value === "random") return randomCells();
     return centerPattern(patterns[seedInput.value] || patterns.acorn);
   };
@@ -1037,6 +1039,7 @@ if (stage && canvas) {
         setRunning(false);
         stepUniverse();
       } else if (action === "randomize") {
+        welcoming = false;
         seedInput.value = "random";
         seedUniverse(randomCells());
       } else if (action === "reset") {
@@ -1051,6 +1054,7 @@ if (stage && canvas) {
 
   densityInput.addEventListener("input", () => {
     if (!densityInput.value.trim()) return;
+    welcoming = false;
     seedInput.value = "random";
     seedUniverse(randomCells());
   });
@@ -1073,6 +1077,7 @@ if (stage && canvas) {
   });
 
   seedInput.addEventListener("change", () => {
+    welcoming = false;
     seedUniverse();
   });
   wrapInput.addEventListener("change", preserveUniverse);

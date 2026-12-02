@@ -658,11 +658,6 @@
   background-color: var(--life-accent);
 }
 
-.life-page .hero-inner {
-  z-index: 3;
-  left: 1rem;
-}
-
 .life-page .hero-wordmark {
   filter: none;
 }
@@ -677,10 +672,6 @@
     top: 0.85rem;
     right: 0.85rem;
     left: auto;
-  }
-
-  .life-page .hero-inner {
-    left: 1.15rem;
   }
 
   .life-readout {
@@ -767,11 +758,6 @@
     right: 0.55rem;
     bottom: auto;
   }
-
-  .life-page .hero-inner {
-    left: 0.85rem;
-    width: min(10.5rem, calc(100% - 1.7rem));
-  }
 }
 
 /* ---------- modo neón (easter egg) ---------- */
@@ -837,8 +823,8 @@ html[data-theme="neon"] .neon-toggle[aria-pressed="true"] {
   top: 0;
   left: 0;
   z-index: 40;
-  width: 15.5rem;
-  max-width: calc(100vw - 1rem);
+  width: max-content;
+  max-width: min(13rem, calc(100vw - 1rem));
   padding: 0.65rem 0.75rem 0.7rem;
   background: rgb(255 255 255 / 84%);
   -webkit-backdrop-filter: blur(16px) saturate(1.6);
@@ -873,41 +859,8 @@ html[data-theme="neon"] .neon-toggle[aria-pressed="true"] {
   margin: 0;
 }
 
-.life-tip ul {
-  display: grid;
-  gap: 0.35rem;
-  margin: 0.55rem 0 0;
-  padding: 0.5rem 0 0;
-  border-top: 0.5px solid var(--life-hairline);
-  list-style: none;
-}
-
-.life-tip li {
-  color: var(--quiet);
-}
-
-.life-tip li.is-current {
-  color: var(--ink);
-}
-
-.life-tip li b {
-  font-weight: 400;
-}
-
-.life-tip li.is-current b {
-  color: var(--life-accent);
-}
-
 html[data-theme="neon"] .life-tip {
   background: rgb(0 0 0 / 84%);
-  color: #00ff00;
-}
-
-html[data-theme="neon"] .life-tip li {
-  color: rgb(0 255 0 / 55%);
-}
-
-html[data-theme="neon"] .life-tip li.is-current {
   color: #00ff00;
 }
 

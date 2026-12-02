@@ -81,37 +81,63 @@ window.addEventListener("kdl:languagechange", () => {
   setNeonTheme(document.documentElement.dataset.theme === "neon", false);
 });
 
-const sections = [...document.querySelectorAll("main section[id]")];
+// una sección cada vez: el menú y el logo se quedan quietos y solo cambia la parte derecha, de golpe
+const views = [...document.querySelectorAll("main > section[id]")];
+const homeView = views[0];
 const navLinks = [...document.querySelectorAll(".site-nav a")];
-let navFrame = 0;
+const siteFooter = document.querySelector("main > .site-footer");
 
-const updateActiveSection = () => {
-  navFrame = 0;
-  if (!sections.length) return;
+const viewFromHash = (hash) => {
+  let id = "";
+  try {
+    id = decodeURIComponent(hash.slice(1));
+  } catch (error) {
+    id = "";
+  }
+  return (id && document.getElementById(id)?.closest("main > section[id]")) || null;
+};
 
-  const readingLine = window.innerHeight * 0.5;
-  let activeSection = sections[0];
-
-  sections.forEach((section) => {
-    if (section.getBoundingClientRect().top <= readingLine) {
-      activeSection = section;
-    }
-  });
-
+const showView = (view, moveFocus = false) => {
+  views.forEach((section) => section.classList.toggle("is-view", section === view));
+  document.documentElement.dataset.view = view === homeView ? "home" : "section";
   navLinks.forEach((link) => {
-    link.classList.toggle("is-active", link.getAttribute("href") === `#${activeSection.id}`);
+    if (link.getAttribute("href") === `#${view.id}`) link.setAttribute("aria-current", "true");
+    else link.removeAttribute("aria-current");
   });
+
+  // el pie acompaña a la sección que se está viendo
+  if (siteFooter && view !== homeView) view.append(siteFooter);
+
+  view.scrollTop = 0;
+  // en móvil el menú va arriba: al elegir una sección se salta a ella; el logo devuelve al principio
+  const stacked = window.matchMedia("(max-width: 920px)").matches;
+  const top = stacked && view !== homeView ? view.getBoundingClientRect().top + window.scrollY : 0;
+  window.scrollTo({ top, behavior: "instant" });
+
+  if (moveFocus && view !== homeView) {
+    view.tabIndex = -1;
+    view.focus({ preventScroll: true });
+  }
 };
 
-const requestActiveSectionUpdate = () => {
-  if (navFrame) return;
-  navFrame = window.requestAnimationFrame(updateActiveSection);
-};
+if (homeView) {
+  if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
 
-window.addEventListener("scroll", requestActiveSectionUpdate, { passive: true });
-window.addEventListener("resize", requestActiveSectionUpdate);
-window.addEventListener("hashchange", requestActiveSectionUpdate);
-updateActiveSection();
+  document.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    const link = event.target.closest?.('a[href^="#"]');
+    const view = link && viewFromHash(link.hash);
+    if (!view) return;
+
+    event.preventDefault();
+    const url = view === homeView ? window.location.pathname + window.location.search : link.hash;
+    if (!view.classList.contains("is-view")) window.history.pushState(null, "", url);
+    showView(view, true);
+  });
+
+  window.addEventListener("popstate", () => showView(viewFromHash(window.location.hash) || homeView));
+  showView(viewFromHash(window.location.hash) || homeView);
+}
 
 document.querySelectorAll("[data-file-download]").forEach((link) => {
   link.addEventListener("click", async (event) => {
@@ -206,45 +232,54 @@ if (arenaStrip) {
       .sort((a, b) => a.place - b.place || a.channelIndex - b.channelIndex)
       .map(({ block }) => block);
 
-  // dos filas en una sola pista: se arrastra con la mano (o el dedo) y las dos se mueven a la vez, sin fin
-  const enableDragStrip = (strip, track, cards) => {
+  // dos filas que van solas, la de arriba hacia la derecha y la de abajo hacia la izquierda;
+  // al agarrarlas se mueven las dos a la vez, sin fin
+  const enableDragStrip = (strip, rows) => {
     const driftSpeed = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 30;
     const dragThreshold = 5;
-    let loopWidth = 0;
-    let offset = 0;
     let velocity = 0;
     let lastTime = 0;
     let frame = 0;
     let visible = false;
-    let hovering = false;
     let pointer = null;
     let suppressClick = false;
 
-    const cloneSet = () =>
-      cards.map((card) => {
+    const render = () => {
+      rows.forEach((row) => {
+        if (row.loop > 0) row.offset = ((row.offset % row.loop) + row.loop) % row.loop;
+        row.track.style.transform = `translate3d(${-row.offset}px, 0, 0)`;
+      });
+    };
+
+    const shift = (distance) => {
+      rows.forEach((row) => {
+        row.offset += distance;
+      });
+      render();
+    };
+
+    const appendSet = (row) => {
+      const clones = row.cards.map((card) => {
         const clone = card.cloneNode(true);
         clone.dataset.arenaClone = "";
         clone.setAttribute("aria-hidden", "true");
         clone.tabIndex = -1;
         return clone;
       });
-
-    const render = () => {
-      if (loopWidth > 0) offset = ((offset % loopWidth) + loopWidth) % loopWidth;
-      track.style.transform = `translate3d(${-offset}px, 0, 0)`;
+      row.track.append(...clones);
+      return clones[0];
     };
 
     const configure = () => {
-      track.querySelectorAll("[data-arena-clone]").forEach((clone) => clone.remove());
-      // con un número impar de bloques la vuelta solo encaja al cabo de dos series
-      const setsPerLoop = cards.length % 2 ? 2 : 1;
-      for (let set = 1; set < setsPerLoop; set += 1) track.append(...cloneSet());
-      const firstOfNextLoop = cloneSet();
-      track.append(...firstOfNextLoop);
-      loopWidth = firstOfNextLoop[0].offsetLeft - cards[0].offsetLeft;
-      if (loopWidth <= 0) return;
-      const setsNeeded = setsPerLoop + Math.ceil((strip.clientWidth / loopWidth) * setsPerLoop);
-      for (let set = setsPerLoop + 1; set < setsNeeded; set += 1) track.append(...cloneSet());
+      // con la sección escondida no hay medidas: se recoloca al mostrarla
+      if (!strip.clientWidth) return;
+      rows.forEach((row) => {
+        row.track.querySelectorAll("[data-arena-clone]").forEach((clone) => clone.remove());
+        row.loop = appendSet(row).offsetLeft - row.cards[0].offsetLeft;
+        if (row.loop <= 0) return;
+        const extraSets = Math.ceil(strip.clientWidth / row.loop) - 1;
+        for (let set = 0; set < extraSets; set += 1) appendSet(row);
+      });
       render();
     };
 
@@ -254,24 +289,21 @@ if (arenaStrip) {
 
       if (!pointer) {
         if (Math.abs(velocity) > 8) {
-          offset += velocity * elapsed;
+          shift(velocity * elapsed);
           velocity *= Math.exp(-elapsed * 3.2);
         } else {
           velocity = 0;
-          if (!hovering && !strip.matches(":focus-visible, :has(:focus-visible)")) offset += driftSpeed * elapsed;
+          if (!strip.matches(":focus-visible, :has(:focus-visible)")) {
+            rows.forEach((row) => {
+              row.offset += row.direction * driftSpeed * elapsed;
+            });
+            render();
+          }
         }
-        render();
       }
 
       frame = visible ? window.requestAnimationFrame(tick) : 0;
     };
-
-    strip.addEventListener("pointerenter", (event) => {
-      if (event.pointerType === "mouse") hovering = true;
-    });
-    strip.addEventListener("pointerleave", () => {
-      hovering = false;
-    });
 
     strip.addEventListener("pointerdown", (event) => {
       if (event.button !== 0 || pointer) return;
@@ -300,10 +332,9 @@ if (arenaStrip) {
       const moved = pointer.lastX - event.clientX;
       const elapsed = Math.max((event.timeStamp - pointer.lastTime) / 1000, 0.001);
       velocity = velocity * 0.6 + (moved / elapsed) * 0.4;
-      offset += moved;
       pointer.lastX = event.clientX;
       pointer.lastTime = event.timeStamp;
-      render();
+      shift(moved);
     });
 
     const release = (event) => {
@@ -335,8 +366,7 @@ if (arenaStrip) {
         if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
         event.preventDefault();
         velocity = 0;
-        offset += event.deltaX;
-        render();
+        shift(event.deltaX);
       },
       { passive: false },
     );
@@ -356,24 +386,22 @@ if (arenaStrip) {
       const cardRect = card.getBoundingClientRect();
       if (cardRect.left >= stripRect.left && cardRect.right <= stripRect.right) return;
       velocity = 0;
-      offset += cardRect.left - stripRect.left;
-      render();
+      shift(cardRect.left - stripRect.left);
     });
 
-    let resizeFrame = 0;
-    window.addEventListener("resize", () => {
-      window.cancelAnimationFrame(resizeFrame);
-      resizeFrame = window.requestAnimationFrame(configure);
-    });
-
-    configure();
+    let lastWidth = 0;
+    new ResizeObserver(() => {
+      if (!strip.clientWidth || strip.clientWidth === lastWidth) return;
+      lastWidth = strip.clientWidth;
+      configure();
+    }).observe(strip);
 
     new IntersectionObserver(
       ([entry]) => {
         visible = entry.isIntersecting;
         if (!visible || frame) return;
-        // ya cerca de la pantalla: se cargan todas las miniaturas para que al arrastrar no salgan huecos
-        track.querySelectorAll('img[loading="lazy"]').forEach((image) => {
+        // ya en pantalla: se cargan todas las miniaturas para que al arrastrar no salgan huecos
+        strip.querySelectorAll('img[loading="lazy"]').forEach((image) => {
           image.loading = "eager";
         });
         lastTime = performance.now();
@@ -410,12 +438,16 @@ if (arenaStrip) {
     }
 
     const cards = blocks.map(createArenaCard);
-    const track = document.createElement("div");
-    track.className = "arena-strip-track";
-    track.append(...cards);
-    arenaStrip.replaceChildren(track);
+    const rows = [-1, 1].map((direction, rowIndex) => {
+      const track = document.createElement("div");
+      const rowCards = cards.filter((card, index) => index % 2 === rowIndex);
+      track.className = "arena-strip-track";
+      track.append(...rowCards);
+      return { track, cards: rowCards, direction, offset: 0, loop: 0 };
+    }).filter((row) => row.cards.length);
+    arenaStrip.replaceChildren(...rows.map((row) => row.track));
     arenaStrip.classList.add("is-ready");
-    enableDragStrip(arenaStrip, track, cards);
+    enableDragStrip(arenaStrip, rows);
   });
 
   window.addEventListener("kdl:languagechange", () => {

@@ -24,20 +24,20 @@
     />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
-    <link rel="stylesheet" href="style.css?v=20261202d" />
-    <link rel="stylesheet" href="life.css?v=20261202c" />
+    <link rel="stylesheet" href="style.css?v=20261202g" />
+    <link rel="stylesheet" href="life.css?v=20261202f" />
     <link rel="icon" type="image/png" href="assets/img/favicon/favicon-96x96.png" sizes="96x96" media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon/favicon.svg" media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon/favicon-dark.svg" media="(prefers-color-scheme: dark)" />
     <link rel="shortcut icon" href="assets/img/favicon/favicon.ico" media="(prefers-color-scheme: light)" />
     <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon/apple-touch-icon.png" />
     <link rel="manifest" href="assets/img/favicon/site.webmanifest" />
-    <link rel="me" href="https://kolektiva.social/@klub_del_libre" />
     <title>KLUB DEL LIBRE — Lectura, Investigación y Creación Colectiva —</title>
-    <script src="language.js?v=20261202a" defer></script>
-    <script src="script.js?v=20261202a" defer></script>
-    <script type="module" src="life.js?v=20261121c"></script>
-    <script src="life-tips.js?v=20261121c" defer></script>
+    <script>document.documentElement.classList.add("has-views");</script>
+    <script src="language.js?v=20261202f" defer></script>
+    <script src="script.js?v=20261202f" defer></script>
+    <script type="module" src="life.js?v=20261202e"></script>
+    <script src="life-tips.js?v=20261202e" defer></script>
   </head>
   <body class="life-page" data-page="main">
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -51,18 +51,27 @@
           <a class="nav-row" href="#ciclos">Ciclos pasados</a>
           <a class="nav-row" href="#publicaciones">Publicaciones</a>
           <a class="nav-row" href="#curaduria">Curaduría</a>
-          <a class="nav-row" href="#contacto">Contacto</a>
         </nav>
         <div class="nav-links">
-          <a class="nav-partner" href="https://linktr.ee/proyectojuby" target="_blank" rel="noopener noreferrer">
+          <a class="nav-social" href="https://www.instagram.com/klub.del.libre/" target="_blank" rel="noopener noreferrer" aria-label="KDL en Instagram: @klub.del.libre">@klub.del.libre</a>
+          <a class="nav-partner" href="https://www.instagram.com/cc.juby_/" target="_blank" rel="noopener noreferrer" aria-label="Proyecto Juby en Instagram: @cc.juby_">
             <img src="assets/img/partners/proyecto-juby-mark.png" alt="" />
-            <span>Proyecto Juby</span>
+            <span>@cc.juby_</span>
           </a>
-          <a class="nav-social" href="https://www.instagram.com/klub.del.libre/" target="_blank" rel="noopener noreferrer">Instagram</a>
         </div>
         <button class="language-toggle" type="button" data-language-toggle aria-pressed="false">[ENGLISH]</button>
       </div>
     </header>
+
+    <a class="site-logo" href="#inicio">
+      <img
+        class="hero-wordmark"
+        src="assets/img/logo/KDL.png"
+        alt="KDL. Grupos de lectura, investigación y creación colectiva. Volver al inicio"
+        width="1107"
+        height="534"
+      />
+    </a>
 
     <main id="contenido">
       <section class="hero" id="inicio">
@@ -202,12 +211,11 @@
               <label class="life-field life-select-field">
               <span>SEMILLA</span>
               <select data-life-seed>
-                <option value="invitation" selected>INVITACIÓN</option>
                 <option value="random">RUIDO</option>
                 <option value="acorn">BELLOTA</option>
                 <option value="r-pentomino">R-PENTOMINO</option>
                 <option value="glider-gun">CAÑÓN GOSPER</option>
-                <option value="pulsar">PÚLSAR</option>
+                <option value="pulsar" selected>PÚLSAR</option>
               </select>
               </label>
 
@@ -266,16 +274,7 @@
             <span>B3/S23</span>
           </div>
         </div>
-        <div class="hero-inner">
-          <img
-            class="hero-wordmark"
-            src="assets/img/logo/KDL.png"
-            alt="KDL. Grupos de lectura, investigación y creación colectiva"
-            width="1107"
-            height="534"
-          />
-          <h1>KLUB DEL LIBRE</h1>
-        </div>
+        <h1>KLUB DEL LIBRE</h1>
       </section>
 
       <section class="manifesto" id="manifiesto">
@@ -546,42 +545,21 @@
         </div>
       </section>
 
-      <section class="section contact" id="contacto">
-        <div class="section-heading wide-heading">
-          <h2>Contacto y colaboración - Estamos disponibles para colaborar</h2>
-          <p>
-            Nos interesan propuestas literarias, disciplinas artísticas, iniciativas de
-            cultura abierta y libre, y proyectos de experimentación contracultural.
-          </p>
-        </div>
-
-        <div class="contact-grid">
-          <a href="mailto:info.klubdellibre@gmail.com">
-            <span>Correo</span>
-            info.klubdellibre@gmail.com
-          </a>
-          <a href="https://www.instagram.com/klub.del.libre/" target="_blank" rel="noopener noreferrer">
-            <span>Instagram</span>
-            @klub.del.libre
-          </a>
-          <a href="https://kolektiva.social/@klub_del_libre" target="_blank" rel="noopener noreferrer">
-            <span>Mastodon</span>
-            @klub_del_libre@kolektiva.social
-          </a>
-        </div>
-      </section>
+      <footer class="site-footer">
+        <p>
+          Esta web está en constante evolución. Esta versión fue
+          actualizada el 31 de julio de 2026, también puedes
+          <a href="archive/2025-10-27/">ver la versión anterior del 27 de octubre de 2025</a>.
+          Todo su contenido está protegido bajo la
+          <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">licencia Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International</a>.
+          No es necesario pedir permiso para utilizar su contenido, pero, por favor,
+          recuerda dar el crédito correspondiente a sus autorxs.
+        </p>
+        <p>
+          Para más información, puedes escribirnos a
+          <a href="mailto:info.klubdellibre@gmail.com">info.klubdellibre@gmail.com</a>.
+        </p>
+      </footer>
     </main>
-
-    <footer class="site-footer">
-      <p>
-        Esta web está en constante evolución. Esta versión fue
-        actualizada el 31 de julio de 2026, también puedes
-        <a href="archive/2025-10-27/">ver la versión anterior del 27 de octubre de 2025</a>.
-        Todo su contenido está protegido bajo la
-        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">licencia Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International</a>.
-        No es necesario pedir permiso para utilizar su contenido, pero, por favor,
-        recuerda dar el crédito correspondiente a sus autorxs.
-      </p>
-    </footer>
   </body>
 </html>

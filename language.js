@@ -27,7 +27,6 @@
     { selector: '.site-nav a[href="#ciclos"]', text: "Past cycles" },
     { selector: '.site-nav a[href="#publicaciones"]', text: "Publications" },
     { selector: '.site-nav a[href="#curaduria"]', text: "Curation" },
-    { selector: '.site-nav a[href="#contacto"]', text: "Contact" },
     {
       selector: "[data-life-canvas]",
       attrs: { "aria-label": "Interactive Game of Life universe" },
@@ -98,7 +97,6 @@
     { selector: "[data-life-hue]", attrs: { "aria-label": "Hue" } },
     { selector: ".life-color-value > span", text: "COLOUR" },
     { selector: ".life-select-field > span", text: "SEED" },
-    { selector: '[data-life-seed] option[value="invitation"]', text: "INVITATION" },
     { selector: '[data-life-seed] option[value="random"]', text: "NOISE" },
     { selector: '[data-life-seed] option[value="acorn"]', text: "ACORN" },
     { selector: '[data-life-seed] option[value="glider-gun"]', text: "GOSPER GUN" },
@@ -139,7 +137,7 @@
     { selector: ".life-population-label", text: "POP" },
     {
       selector: ".hero-wordmark",
-      attrs: { alt: "KDL. Reading groups, research and collective creation" },
+      attrs: { alt: "KDL. Reading groups, research and collective creation. Back to home" },
     },
     {
       selector: ".manifesto-unified",
@@ -305,15 +303,13 @@
     },
     { selector: "[data-arena-strip]", attrs: { "aria-label": "KDL curation on Are.na" } },
     { selector: "[data-arena-status]", text: "Loading Are.na…" },
-    { selector: "#contacto h2", text: "Contact and collaboration - We are open to working together" },
     {
-      selector: "#contacto .wide-heading p",
-      text: "We welcome literary proposals, artistic disciplines, open and free-culture initiatives, and projects in countercultural experimentation.",
-    },
-    { selector: '#contacto a[href^="mailto:"] span', text: "Email" },
-    {
-      selector: ".life-page > .site-footer p",
+      selector: ".life-page .site-footer p:nth-child(1)",
       html: 'This website is constantly evolving. This version was updated on 31 July 2026; you can also <a href="archive/2025-10-27/">view the previous version from 27 October 2025</a>. All its content is protected under the <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en" target="_blank" rel="noopener noreferrer">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International licence</a>. You do not need permission to use its content, but please remember to give appropriate credit to its authors.',
+    },
+    {
+      selector: ".life-page .site-footer p:nth-child(2)",
+      html: 'For more information, you can write to us at <a href="mailto:info.klubdellibre@gmail.com">info.klubdellibre@gmail.com</a>.',
     },
   ];
 

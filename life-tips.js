@@ -1,75 +1,29 @@
 // Fichas de ayuda del panel del Juego de la Vida: al pasar el ratón (o enfocar con el teclado)
-// por cada opción aparece una explicación al lado del panel. Textos en castellano e inglés.
+// por cada opción aparece una explicación de muy pocas palabras al lado del panel. Textos en castellano e inglés.
 const toolbar = document.querySelector("[data-life-toolbar]");
 
 if (toolbar) {
   const en = () => document.documentElement.lang === "en";
 
-  const SEEDS = {
-    invitation: [
-      "INVITACIÓN", "el dibujo de bienvenida de KDL: unas figuras simétricas que se abren y se mezclan.",
-      "INVITATION", "KDL's welcome drawing: symmetrical figures that open up and mix.",
-    ],
-    random: [
-      "RUIDO", "células repartidas al azar. La DENSIDAD decide cuántas.",
-      "NOISE", "cells scattered at random. DENSITY decides how many.",
-    ],
-    acorn: [
-      "BELLOTA", "solo 7 células que crecen y crecen durante más de 5.000 generaciones antes de calmarse.",
-      "ACORN", "just 7 cells that keep growing for over 5,000 generations before settling down.",
-    ],
-    "r-pentomino": [
-      "R-PENTOMINO", "5 células con forma de R que desatan el caos durante más de 1.100 generaciones.",
-      "R-PENTOMINO", "5 cells shaped like an R that unleash chaos for over 1,100 generations.",
-    ],
-    "glider-gun": [
-      "CAÑÓN GOSPER", "una máquina que dispara planeadores sin parar, uno cada 30 generaciones.",
-      "GOSPER GUN", "a machine that keeps firing gliders, one every 30 generations.",
-    ],
-    pulsar: [
-      "PÚLSAR", "una figura que late: repite su forma cada 3 generaciones, para siempre.",
-      "PULSAR", "a shape that beats: it repeats itself every 3 generations, forever.",
-    ],
-  };
-
   // [selector, título ES, texto ES, título EN, texto EN]
   const TIPS = [
-    ['[data-life-info-button]', "INFO", "qué es el Juego de la Vida y de dónde viene.",
-      "INFO", "what the Game of Life is and where it comes from."],
-    ['[data-life-tool="pencil"]', "LÁPIZ", "haz clic o arrastra sobre la pantalla para dar vida a células nuevas.",
-      "PENCIL", "click or drag on the screen to bring new cells to life."],
-    ['[data-life-tool="eraser"]', "GOMA", "pasa por encima de las células para borrarlas.",
-      "ERASER", "drag over cells to erase them."],
-    ["[data-life-color-trigger]", "COLOR", "el color de las células que dibujas. Cuando nace una célula, mezcla los colores de sus vecinas.",
-      "COLOUR", "the colour of the cells you draw. When a cell is born, it mixes the colours of its neighbours."],
-    [".life-select-field", "SEMILLA", "el dibujo con el que arranca el universo.",
-      "SEED", "the pattern the universe starts from."],
-    ["label:has([data-life-density])", "DENSIDAD", "qué parte de la pantalla se llena de células (en %) con la semilla RUIDO o el botón de universo aleatorio.",
-      "DENSITY", "how much of the screen fills with cells (in %) with the NOISE seed or the random universe button."],
-    ["label:has([data-life-speed])", "VELOCIDAD", "cuántas generaciones pasan cada segundo.",
-      "SPEED", "how many generations go by every second."],
-    ["label:has([data-life-scale])", "ESCALA", "el tamaño de cada célula. Más pequeño = más células y más detalle.",
-      "SCALE", "the size of each cell. Smaller = more cells and more detail."],
-    ["label:has([data-life-wrap])", "TORO", "encendido, los bordes se tocan: lo que sale por un lado entra por el contrario, como si la pantalla fuera la superficie de un donut (un toro, en geometría). Apagado, los bordes son un muro y lo que llega ahí desaparece.",
-      "TORUS", "on, the edges are joined: whatever leaves one side comes back on the opposite one, as if the screen were the surface of a doughnut (a torus, in geometry). Off, the edges are a wall and anything that reaches them disappears."],
-    ["label:has([data-life-trails])", "RASTRO", "encendido, las células que mueren dejan una huella que se va borrando poco a poco. Apagado, solo se ven las vivas.",
-      "TRAILS", "on, dying cells leave a mark that slowly fades away. Off, you only see the living ones."],
-    ['[data-life-action="play"]', "INICIAR", "pone el universo en marcha.",
-      "START", "sets the universe in motion."],
-    ['[data-life-action="pause"]', "PAUSAR", "congela el universo tal y como está.",
-      "PAUSE", "freezes the universe as it is."],
-    ['[data-life-action="step"]', "AVANZAR", "avanza una sola generación, para verlo paso a paso.",
-      "STEP", "moves forward a single generation, to watch it step by step."],
-    ['[data-life-action="randomize"]', "ALEATORIO", "llena la pantalla de células al azar, según la DENSIDAD.",
-      "RANDOM", "fills the screen with random cells, according to DENSITY."],
-    ['[data-life-action="reset"]', "REINICIAR", "vuelve a empezar desde la SEMILLA elegida.",
-      "RESET", "starts again from the chosen SEED."],
-    ['[data-life-action="clear"]', "VACIAR", "borra todas las células para dibujar desde cero.",
-      "CLEAR", "erases every cell so you can draw from scratch."],
+    ["[data-life-info-button]", "INFO", "Qué es este juego.", "INFO", "What this game is."],
+    ['[data-life-tool="pencil"]', "LÁPIZ", "Dibuja células.", "PENCIL", "Draws cells."],
+    ['[data-life-tool="eraser"]', "GOMA", "Borra células.", "ERASER", "Erases cells."],
+    ["[data-life-color-trigger]", "COLOR", "El color de las células.", "COLOUR", "The colour of the cells."],
+    [".life-select-field", "SEMILLA", "El dibujo inicial.", "SEED", "The starting pattern."],
+    ["label:has([data-life-density])", "DENSIDAD", "Cuántas células hay al azar.", "DENSITY", "How many random cells."],
+    ["label:has([data-life-speed])", "VELOCIDAD", "Lo rápido que va.", "SPEED", "How fast it goes."],
+    ["label:has([data-life-scale])", "ESCALA", "El tamaño de las células.", "SCALE", "The size of the cells."],
+    ["label:has([data-life-wrap])", "TORO", "Lo que sale por un lado entra por el otro.", "TORUS", "What leaves one side enters the other."],
+    ["label:has([data-life-trails])", "RASTRO", "Las células dejan huella.", "TRAIL", "Cells leave a mark."],
+    ['[data-life-action="play"]', "INICIAR", "Lo pone en marcha.", "START", "Sets it going."],
+    ['[data-life-action="pause"]', "PAUSAR", "Lo para.", "PAUSE", "Stops it."],
+    ['[data-life-action="step"]', "AVANZAR", "Avanza un paso.", "STEP", "Moves one step."],
+    ['[data-life-action="randomize"]', "ALEATORIO", "Llena de células al azar.", "RANDOM", "Fills with random cells."],
+    ['[data-life-action="reset"]', "REINICIAR", "Vuelve al principio.", "RESET", "Back to the start."],
+    ['[data-life-action="clear"]', "VACIAR", "Lo borra todo.", "CLEAR", "Erases everything."],
   ];
-
-  const RULES_ES = "Reglas: una célula con 2 o 3 vecinas vive; con menos o más, muere. En un hueco con exactamente 3 vecinas, nace una.";
-  const RULES_EN = "Rules: a cell with 2 or 3 neighbours lives; with fewer or more, it dies. An empty spot with exactly 3 neighbours gives birth to one.";
 
   const tip = document.createElement("div");
   tip.className = "life-tip";
@@ -78,7 +32,6 @@ if (toolbar) {
   tip.hidden = true;
   document.body.append(tip);
 
-  const seedInput = document.querySelector("[data-life-seed]");
   let current = null;
   let hideTimer = 0;
 
@@ -95,21 +48,6 @@ if (toolbar) {
     tip.replaceChildren();
     add(tip, "span", "life-tip-title", english ? entry[3] : entry[1]);
     add(tip, "p", "", english ? entry[4] : entry[2]);
-
-    if (entry[0] === ".life-select-field" && seedInput) {
-      const list = add(tip, "ul");
-      [...seedInput.options].forEach((option) => {
-        const text = SEEDS[option.value];
-        if (!text) return;
-        const item = add(list, "li", option.value === seedInput.value ? "is-current" : "");
-        add(item, "b", "", english ? text[2] : text[0]);
-        item.append(document.createTextNode(`: ${english ? text[3] : text[1]}`));
-      });
-    }
-
-    if (entry[0] === "[data-life-info-button]") {
-      add(tip, "p", "", english ? RULES_EN : RULES_ES).style.marginTop = "0.45rem";
-    }
   };
 
   const place = (target) => {
@@ -184,11 +122,6 @@ if (toolbar) {
       if (target.matches(":focus-visible") || target.querySelector(":focus-visible")) show(target, entry);
     });
     target.addEventListener("focusout", hide);
-  });
-
-  // al cambiar de semilla con el desplegable abierto, la lista marca la nueva
-  seedInput?.addEventListener("change", () => {
-    if (current?.matches(".life-select-field")) fill(TIPS.find((entry) => entry[0] === ".life-select-field"));
   });
 
   toolbar.addEventListener("pointerdown", (event) => {

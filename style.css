@@ -6,13 +6,14 @@
   --link-blue: #0000ff;
   --marker-green: #00ff00;
   --rule: #d9d9d9;
-  --rail: 16rem;
+  /* el margen vertical que separa menú y logo de la sección */
+  --rail: calc(var(--nav-type) * 12.3 + 1.7rem);
   --content: 49rem;
   --section-type: 1.0625rem;
   --section-leading: 1.25;
   --section-meta: 0.875rem;
   --footer-type: 0.9375rem;
-  --nav-type: 1.125rem;
+  --nav-type: max(1.125rem, min(1.97rem, 2.5vw, calc((100svh - 11rem) / 17.2)));
   --button-type: 0.75rem;
   --font-text: "Neue Haas Grotesk Text Pro", "Helvetica Neue", Helvetica, "Nimbus Sans", Arial, sans-serif;
 }
@@ -102,10 +103,15 @@ a:focus-visible {
   text-decoration: none;
 }
 
+.site-nav,
+.nav-links {
+  font-size: var(--nav-type);
+}
+
 .site-nav {
   display: grid;
-  gap: 0.2rem;
-  padding: 0.75rem 0 0.8rem;
+  gap: 0.18em;
+  padding: 0.66em 0 0.7em;
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--ink);
   counter-reset: menu;
@@ -114,7 +120,7 @@ a:focus-visible {
 .nav-row {
   display: grid;
   /* el número en su columna: si el texto salta de línea, sigue alineado */
-  grid-template-columns: 2rem minmax(0, 1fr);
+  grid-template-columns: 1.78em minmax(0, 1fr);
   align-items: baseline;
   counter-increment: menu;
 }
@@ -129,20 +135,20 @@ a:focus-visible {
 
 .nav-links {
   display: grid;
-  gap: 0.2rem;
-  padding: 0.7rem 0;
+  gap: 0.18em;
+  padding: 0.62em 0;
   border-bottom: 1px solid var(--ink);
 }
 
 .nav-partner {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.4em;
 }
 
 .nav-partner img {
   width: auto;
-  height: 1.05rem;
+  height: 0.93em;
   max-width: none;
   flex: 0 0 auto;
 }
@@ -151,7 +157,7 @@ a:focus-visible {
   width: max-content;
   min-width: 0;
   margin: 0;
-  padding: 0.7rem 0 0;
+  padding: 0.62em 0 0;
   border: 0;
   border-radius: 0;
   appearance: none;
@@ -183,13 +189,17 @@ main {
   padding: 0;
 }
 
-.hero-inner {
-  position: absolute;
+.site-logo {
+  position: fixed;
   bottom: 0.85rem;
-  left: calc(-1 * var(--rail) + 0.85rem);
-  z-index: 2;
+  left: 0.85rem;
+  z-index: 10;
   width: min(15rem, calc(100vw - 1.7rem));
-  pointer-events: none;
+}
+
+.site-logo:hover,
+.site-logo:focus-visible {
+  background: transparent;
 }
 
 .hero-wordmark {
@@ -358,14 +368,22 @@ main {
 .section-heading.has-title-action {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: center;
   gap: 0.6rem;
+}
+
+.section-heading.has-title-action h2 {
+  margin: 0;
 }
 
 .section-heading.has-title-action .title-action {
   flex: 0 0 auto;
-  margin: 0.55rem 0 0;
+  /* el centro del botón, a la altura del centro de las letras del título */
+  position: relative;
+  top: -0.066em;
+  margin: 0;
   padding: 0;
+  line-height: 0;
 }
 
 .archive-section .section-heading h2,
@@ -427,7 +445,7 @@ main {
   text-transform: uppercase;
 }
 
-/* botones: todos azules */
+/* botones: línea y letra azul; al pasar el ratón se rellenan */
 .intro-actions a,
 .cycle-actions a,
 .cycle-register-action a {
@@ -435,8 +453,8 @@ main {
   padding: 0.2rem 0.4rem;
   border: 1px solid var(--link-blue);
   border-radius: 0;
-  background: var(--link-blue);
-  color: #ffffff;
+  background: var(--paper);
+  color: var(--link-blue);
   font-family: var(--font-text);
   font-stretch: normal;
   font-size: var(--button-type);
@@ -457,8 +475,8 @@ main {
 .intro-actions a:is(:hover, :focus-visible),
 .cycle-actions a:is(:hover, :focus-visible),
 .cycle-register-action a:is(:hover, :focus-visible) {
-  background: var(--paper);
-  color: var(--link-blue);
+  background: var(--link-blue);
+  color: var(--paper);
 }
 
 .curation .prose strong {
@@ -486,17 +504,20 @@ main {
 }
 
 .arena-strip-track {
-  display: grid;
-  grid-template-rows: repeat(2, auto);
-  grid-auto-flow: column;
-  grid-auto-columns: min(9rem, 42vw);
+  display: flex;
   width: max-content;
-  gap: 1rem 0.75rem;
+  gap: 0.75rem;
   will-change: transform;
+}
+
+.arena-strip-track + .arena-strip-track {
+  margin-top: 1rem;
 }
 
 .arena-card {
   display: grid;
+  width: min(9rem, 42vw);
+  flex: none;
   align-content: start;
   gap: 0.5rem;
   min-width: 0;
@@ -1208,12 +1229,6 @@ blockquote {
     padding: 0;
   }
 
-  .hero-inner {
-    bottom: 0.85rem;
-    left: 0.85rem;
-    width: min(15rem, calc(100% - 1.7rem));
-  }
-
   .hero-wordmark {
     margin: 0;
   }
@@ -1359,6 +1374,134 @@ blockquote {
 
 }
 
+/* ---------- una sección cada vez ---------- */
+.has-views {
+  scroll-behavior: auto;
+}
+
+.has-views main > section:not(.hero, .is-view) {
+  display: none;
+}
+
+.has-views main > section:focus {
+  outline: 0;
+}
+
+/* la web ya no baja: el universo termina con la pantalla */
+.has-views .life-page {
+  --life-fade-tail: 0px;
+}
+
+.has-views .life-canvas {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* fuera de la portada se esconden los mandos del Juego de la Vida */
+.has-views[data-view="section"] :is(.life-toolbar, .life-readout, .neon-toggle, .life-tip) {
+  visibility: hidden;
+}
+
+.has-views main > section.is-view:not(.hero) {
+  display: flex;
+  flex-direction: column;
+}
+
+.has-views main > section.is-view:not(.hero) > * {
+  flex: none;
+}
+
+.site-footer p + p {
+  margin-top: 0.6rem;
+}
+
+html[data-theme="neon"] .site-footer {
+  color: #00ff00;
+}
+
+.has-views main > .site-footer {
+  display: none;
+}
+
+/* el pie, siempre abajo de la sección */
+.has-views section > .site-footer {
+  margin-top: auto;
+  padding: 2.5rem 0 0;
+}
+
+.has-views .manifesto > .site-footer {
+  padding: 3rem 1.45rem 2.5rem;
+}
+
+@media (min-width: 921px) {
+  .has-views body {
+    overflow: hidden;
+  }
+
+  .has-views .hero {
+    height: 100svh;
+  }
+
+  .has-views main > section.is-view:not(.hero) {
+    position: fixed;
+    inset: 0 0 0 var(--rail);
+    z-index: 5;
+    width: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--paper);
+  }
+}
+
+@media (max-width: 920px) {
+  :root {
+    --nav-type: min(1.97rem, 7.2vw);
+  }
+
+  .has-views body {
+    position: relative;
+    min-height: 100svh;
+  }
+
+  .has-views main {
+    min-height: 0;
+  }
+
+  .site-logo {
+    position: absolute;
+    left: 1.15rem;
+  }
+
+  /* la portada sigue viva debajo, pero no se ve ni ocupa sitio */
+  .has-views[data-view="section"] .hero {
+    position: fixed;
+    top: 0;
+    left: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .has-views[data-view="section"] body {
+    padding-bottom: 10rem;
+  }
+
+  .has-views main > section.is-view:not(.hero) {
+    min-height: 60svh;
+  }
+}
+
+@media (max-width: 560px) {
+  .site-logo {
+    left: 0.85rem;
+    width: min(10.5rem, calc(100vw - 1.7rem));
+  }
+
+  .has-views[data-view="section"] body {
+    padding-bottom: 7.5rem;
+  }
+}
+
 html[data-theme="neon"] {
   --paper: #000000;
   --ink: #00ff00;
@@ -1387,18 +1530,6 @@ html[data-theme="neon"] :is(.nav-row, .nav-links a):is(:hover, :focus-visible) {
 html[data-theme="neon"] .nav-partner img,
 html[data-theme="neon"] .hero-wordmark {
   filter: brightness(0) saturate(100%) invert(72%) sepia(100%) saturate(4800%) hue-rotate(84deg) brightness(118%) contrast(119%);
-}
-
-html[data-theme="neon"] .intro-actions a,
-html[data-theme="neon"] .cycle-actions a,
-html[data-theme="neon"] .cycle-register-action a {
-  color: #000000;
-}
-
-html[data-theme="neon"] .intro-actions a:is(:hover, :focus-visible),
-html[data-theme="neon"] .cycle-actions a:is(:hover, :focus-visible),
-html[data-theme="neon"] .cycle-register-action a:is(:hover, :focus-visible) {
-  color: #00ff00;
 }
 
 html[data-theme="neon"] .cycle-register {
