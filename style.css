@@ -1418,7 +1418,7 @@ html[data-theme="neon"] .site-footer {
   /* dos columnas: el menú, grande, a la izquierda; la sección, más pequeña, a la derecha */
   .has-views {
     --rail: 38vw;
-    --nav-type: min(2vw, 2.4rem, calc((100svh - 13rem) / 14.5));
+    --nav-type: calc(min(2vw, 2.4rem, calc((100svh - 13rem) / 14.5)) * 0.875);
     --section-type: clamp(0.9375rem, 1.11vw, 1.25rem);
     --section-meta: 0.82em;
     --button-type: max(0.75rem, 0.8em);
@@ -1455,6 +1455,11 @@ html[data-theme="neon"] .site-footer {
     grid-area: 1 / 1;
     position: relative;
     align-self: start;
+    width: calc(var(--rail) * 0.875);
+  }
+
+  .has-views .header-tools {
+    zoom: 0.9;
   }
 
   .has-views .hero {
@@ -1480,13 +1485,14 @@ html[data-theme="neon"] .site-footer {
     padding: 0;
   }
 
-  /* «Sobre KDL» se abre con el logo, a todo el ancho del texto y a la altura del primer filete del menú */
+  /* «Sobre KDL» se abre con el logo, centrado sobre el texto y a la altura del primer filete del menú */
   .has-views main > section.manifesto.is-view {
     padding-top: 0.85rem;
   }
 
-  .has-views .site-logo {
-    margin-bottom: 2.5rem;
+  .has-views main > section.manifesto > .site-logo {
+    width: clamp(12rem, 16.7vw, 20rem);
+    margin: 0 auto 2.5rem;
   }
 
   .has-views .site-footer {
@@ -1499,7 +1505,7 @@ html[data-theme="neon"] .site-footer {
 
 @media (max-width: 920px) {
   :root {
-    --nav-type: min(1.28rem, 7.2vw);
+    --nav-type: min(1.12rem, 6.3vw);
   }
 
   .has-views body {
@@ -1536,7 +1542,7 @@ html[data-theme="neon"] .site-footer {
   }
 
   .has-views .site-logo {
-    width: min(100% - 2.875rem, 60rem);
+    width: min(12rem, 43vw);
     margin: 1.5rem auto 0;
   }
 

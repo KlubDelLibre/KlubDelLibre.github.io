@@ -41,8 +41,8 @@
   top: 0.85rem;
   right: 1.7rem;
   z-index: 10;
-  width: 1.75rem;
-  height: 1.75rem;
+  width: 1.4rem;
+  height: 1.4rem;
   display: grid;
   place-items: center;
   margin: 0;
@@ -57,9 +57,16 @@
 
 .life-launch svg {
   display: block;
-  width: 1.1rem;
-  height: 1.1rem;
+  width: 0.88rem;
+  height: 0.88rem;
   fill: currentcolor;
+}
+
+/* pequeño a la vista, pero con una zona cómoda para el dedo */
+.life-launch::after {
+  position: absolute;
+  inset: -0.45rem;
+  content: "";
 }
 
 .life-launch:is(:hover, :focus-visible, [aria-expanded="true"]) {
