@@ -1370,9 +1370,13 @@ blockquote {
   pointer-events: auto;
 }
 
-/* sobre el texto se dibuja igual que en el fondo: el cursor no cambia */
+/* flecha = se dibuja; barrita = se está encima de una línea de texto y se selecciona */
 .has-views body {
   cursor: default;
+}
+
+.has-views.is-over-text :is(body, .life-canvas) {
+  cursor: text;
 }
 
 .has-views.is-drawing,

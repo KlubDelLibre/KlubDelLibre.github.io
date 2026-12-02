@@ -645,7 +645,7 @@ if (stage && canvas) {
     render();
   };
 
-  // se dibuja en toda la página, también sobre el texto; no encima de lo que se puede clicar
+  // se dibuja en toda la página, salvo encima de lo que se puede clicar y de las líneas de texto
   const clickable =
     'a, button, input, select, textarea, label, summary, [role="button"], .life-stage > *, .arena-strip, .publication-card-media';
   const root = document.documentElement;
@@ -656,10 +656,27 @@ if (stage && canvas) {
     return event.clientX >= box.getBoundingClientRect().left + box.clientLeft + box.clientWidth;
   };
 
+  // solo las letras: el blanco entre párrafos o al final de una línea corta no cuenta como texto
+  const onText = (event) => {
+    if (!(event.target instanceof Element) || event.target.closest(clickable)) return false;
+    const range = document.createRange();
+    return [...event.target.childNodes].some((node) => {
+      if (node.nodeType !== Node.TEXT_NODE || !node.data.trim()) return false;
+      range.selectNodeContents(node);
+      return [...range.getClientRects()].some(
+        (line) =>
+          event.clientX >= line.left - 2 &&
+          event.clientX <= line.right + 2 &&
+          event.clientY >= line.top - 2 &&
+          event.clientY <= line.bottom + 2,
+      );
+    });
+  };
+
   window.addEventListener("pointerdown", (event) => {
     touchTap = null;
     if (!event.isPrimary || event.button !== 0 || !(event.target instanceof Element)) return;
-    if (event.target.closest(clickable) || onScrollbar(event)) return;
+    if (event.target.closest(clickable) || onScrollbar(event) || onText(event)) return;
 
     // con el dedo, fuera del lienzo: un toque dibuja y deslizar sigue moviendo la página
     if (event.pointerType !== "mouse" && event.target !== canvas) {
@@ -669,13 +686,16 @@ if (stage && canvas) {
 
     pointerDrawing = true;
     previousPointerCell = null;
+    window.getSelection()?.removeAllRanges();
     root.classList.add("is-drawing");
     root.setPointerCapture(event.pointerId);
     paintAtPointer(event);
   });
 
   window.addEventListener("pointermove", (event) => {
-    if (pointerDrawing && event.isPrimary) paintAtPointer(event);
+    if (!event.isPrimary) return;
+    if (pointerDrawing) paintAtPointer(event);
+    else if (!event.buttons) root.classList.toggle("is-over-text", onText(event));
   });
 
   const stopDrawing = (event) => {
