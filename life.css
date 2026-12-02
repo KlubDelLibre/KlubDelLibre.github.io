@@ -624,11 +624,12 @@
 @media (max-width: 920px) {
   .life-launch {
     position: absolute;
+    top: 1.6rem;
     right: 0.85rem;
   }
 
   .life-toolbar {
-    top: 3.1rem;
+    top: 3.9rem;
     right: 0.85rem;
     left: auto;
   }

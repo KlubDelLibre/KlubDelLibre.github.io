@@ -122,8 +122,14 @@ if (homeView) {
   document.addEventListener("click", (event) => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
     const link = event.target.closest?.('a[href^="#"]');
-    const view = link && viewFromHash(link.hash);
-    if (!view) return;
+    const target = link && viewFromHash(link.hash);
+    if (!target) return;
+    // volver a pulsar en el menú la sección abierta la cierra (en móvil solo lleva a ella)
+    const closes =
+      target.classList.contains("is-view") &&
+      navLinks.includes(link) &&
+      !window.matchMedia("(max-width: 920px)").matches;
+    const view = closes ? homeView : target;
 
     event.preventDefault();
     const url = view === homeView ? window.location.pathname + window.location.search : link.hash;

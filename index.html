@@ -24,8 +24,8 @@
     />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
-    <link rel="stylesheet" href="style.css?v=20261202q" />
-    <link rel="stylesheet" href="life.css?v=20261202q" />
+    <link rel="stylesheet" href="style.css?v=20261202r" />
+    <link rel="stylesheet" href="life.css?v=20261202r" />
     <link rel="icon" type="image/png" href="assets/img/favicon/favicon-96x96.png" sizes="96x96" media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon/favicon.svg" media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon/favicon-dark.svg" media="(prefers-color-scheme: dark)" />
@@ -34,9 +34,9 @@
     <link rel="manifest" href="assets/img/favicon/site.webmanifest" />
     <title>KLUB DEL LIBRE — Lectura, Investigación y Creación Colectiva —</title>
     <script>document.documentElement.classList.add("has-views");</script>
-    <script src="language.js?v=20261202k" defer></script>
-    <script src="script.js?v=20261202h" defer></script>
-    <script type="module" src="life.js?v=20261202q"></script>
+    <script src="language.js?v=20261202r" defer></script>
+    <script src="script.js?v=20261202r" defer></script>
+    <script type="module" src="life.js?v=20261202r"></script>
     <script src="life-tips.js?v=20261202k" defer></script>
   </head>
   <body class="life-page" data-page="main">
@@ -52,7 +52,7 @@
     <header class="site-header" aria-label="Cabecera principal">
       <div class="header-inner">
         <nav class="site-nav" aria-label="Secciones">
-          <a class="nav-row" href="#manifiesto">Manifiesto</a>
+          <a class="nav-row" href="#manifiesto">Sobre KDL</a>
           <a class="nav-row" href="#en-curso">Inscripciones abiertas</a>
           <a class="nav-row" href="#actividades">Actividades</a>
           <a class="nav-row" href="#ciclos">Ciclos pasados</a>
@@ -97,6 +97,21 @@
       </section>
 
       <section class="manifesto" id="manifiesto">
+        <!-- modo neón: lo negro del logo pasa a verde y lo blanco, a negro -->
+        <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+          <filter id="verde-neon" color-interpolation-filters="sRGB">
+            <feColorMatrix values="0 0 0 0 0  -1 0 0 0 1  0 0 0 0 0  0 0 0 1 0" />
+          </filter>
+        </svg>
+        <a class="site-logo" href="#inicio">
+          <img
+            class="hero-wordmark"
+            src="assets/img/logo/KDL.png"
+            alt="KDL. Grupos de lectura, investigación y creación colectiva. Volver al inicio"
+            width="1107"
+            height="534"
+          />
+        </a>
         <div class="section manifesto-unified" aria-label="Manifiesto de Klub del Libre">
           <div class="section-grid">
             <div class="prose manifesto-copy">
@@ -363,16 +378,6 @@
           <p class="arena-strip-status" data-arena-status role="status">Cargando Are.na…</p>
         </div>
       </section>
-
-      <a class="site-logo" href="#inicio">
-        <img
-          class="hero-wordmark"
-          src="assets/img/logo/KDL.png"
-          alt="KDL. Grupos de lectura, investigación y creación colectiva. Volver al inicio"
-          width="1107"
-          height="534"
-        />
-      </a>
 
       <footer class="site-footer">
         <p>

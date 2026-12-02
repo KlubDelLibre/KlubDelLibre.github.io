@@ -21,7 +21,7 @@
     { selector: ".skip-link", text: "Skip to content" },
     { selector: ".site-header", attrs: { "aria-label": "Main header" } },
     { selector: ".site-nav", attrs: { "aria-label": "Sections" } },
-    { selector: '.site-nav a[href="#manifiesto"]', text: "Manifesto" },
+    { selector: '.site-nav a[href="#manifiesto"]', text: "About KDL" },
     { selector: '.site-nav a[href="#en-curso"]', text: "Open enrolment" },
     { selector: '.site-nav a[href="#actividades"]', text: "Activities" },
     { selector: '.site-nav a[href="#ciclos"]', text: "Past cycles" },

@@ -392,18 +392,20 @@ if (stage && canvas) {
     return cells;
   };
 
-  // la bellota nace un poco por debajo del logo de KDL y desde ahí crece hacia la derecha
-  const placeBelowLogo = (cells) => {
-    const logo = document.querySelector(".site-logo");
-    if (!logo) return centerPattern(cells);
+  // la bellota nace a la izquierda, en el hueco entre el menú y el pie, y desde ahí crece hacia la derecha
+  const placeUnderMenu = (cells) => {
+    const menu = document.querySelector(".site-header");
+    const footer = document.querySelector(".site-footer");
+    if (!menu || !footer) return centerPattern(cells);
     const width = Math.max(...cells.map(([column]) => column)) + 1;
     const height = Math.max(...cells.map(([, row]) => row)) + 1;
     const canvasRect = canvas.getBoundingClientRect();
-    const logoRect = logo.getBoundingClientRect();
-    const centerColumn = (logoRect.left + logoRect.width * 0.85 - canvasRect.left) / cellSize;
-    const logoRow = (logoRect.bottom - canvasRect.top) / cellSize;
+    const gapTop = clamp(menu.getBoundingClientRect().bottom, 0, canvasRect.height);
+    const gapBottom = clamp(footer.getBoundingClientRect().top, gapTop, canvasRect.height);
+    const centerColumn = (canvasRect.width * 0.15) / cellSize;
+    const centerRow = (gapTop + gapBottom) / 2 / cellSize;
     const offsetColumn = clamp(Math.round(centerColumn - width / 2), 0, Math.max(0, columns - width));
-    const offsetRow = clamp(Math.round(logoRow) + 5, 0, Math.max(0, rows - height - 8));
+    const offsetRow = clamp(Math.round(centerRow - height / 2), 0, Math.max(0, rows - height - 8));
 
     // girada de lado: así la mayor parte de lo que nace va hacia la derecha
     return cells.map(([column, row]) => [width - 1 - column + offsetColumn, row + offsetRow]);
@@ -411,7 +413,7 @@ if (stage && canvas) {
 
   const selectedSeedCells = () => {
     if (seedInput.value === "random") return randomCells();
-    if (seedInput.value === "acorn") return placeBelowLogo(patterns.acorn);
+    if (seedInput.value === "acorn") return placeUnderMenu(patterns.acorn);
     return centerPattern(patterns[seedInput.value] || patterns.acorn);
   };
 
