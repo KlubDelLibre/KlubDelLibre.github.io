@@ -85,7 +85,6 @@ window.addEventListener("kdl:languagechange", () => {
 const views = [...document.querySelectorAll("main > section[id]")];
 const homeView = views[0];
 const navLinks = [...document.querySelectorAll(".site-nav a")];
-const siteFooter = document.querySelector("main > .site-footer");
 
 const viewFromHash = (hash) => {
   let id = "";
@@ -104,9 +103,6 @@ const showView = (view, moveFocus = false) => {
     if (link.getAttribute("href") === `#${view.id}`) link.setAttribute("aria-current", "true");
     else link.removeAttribute("aria-current");
   });
-
-  // el pie acompaña a la sección que se está viendo
-  if (siteFooter && view !== homeView) view.append(siteFooter);
 
   view.scrollTop = 0;
   // en móvil el menú va arriba: al elegir una sección se salta a ella; el logo devuelve al principio

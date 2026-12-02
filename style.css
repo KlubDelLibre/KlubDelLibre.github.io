@@ -13,7 +13,7 @@
   --section-leading: 1.25;
   --section-meta: 0.875rem;
   --footer-type: 0.9375rem;
-  --nav-type: max(1.125rem, min(1.97rem, 2.5vw, calc((100svh - 11rem) / 17.2)));
+  --nav-type: max(1rem, min(1.28rem, calc((100svh - 11rem) / 17.2)));
   --button-type: 0.75rem;
   --font-text: "Neue Haas Grotesk Text Pro", "Helvetica Neue", Helvetica, "Nimbus Sans", Arial, sans-serif;
 }
@@ -138,19 +138,6 @@ a:focus-visible {
   gap: 0.18em;
   padding: 0.62em 0;
   border-bottom: 1px solid var(--ink);
-}
-
-.nav-partner {
-  display: flex;
-  align-items: center;
-  gap: 0.4em;
-}
-
-.nav-partner img {
-  width: auto;
-  height: 0.93em;
-  max-width: none;
-  flex: 0 0 auto;
 }
 
 .language-toggle {
@@ -1411,26 +1398,8 @@ blockquote {
   flex: none;
 }
 
-.site-footer p + p {
-  margin-top: 0.6rem;
-}
-
 html[data-theme="neon"] .site-footer {
   color: #00ff00;
-}
-
-.has-views main > .site-footer {
-  display: none;
-}
-
-/* el pie, siempre abajo de la sección */
-.has-views section > .site-footer {
-  margin-top: auto;
-  padding: 2.5rem 0 0;
-}
-
-.has-views .manifesto > .site-footer {
-  padding: 3rem 1.45rem 2.5rem;
 }
 
 @media (min-width: 921px) {
@@ -1438,13 +1407,25 @@ html[data-theme="neon"] .site-footer {
     overflow: hidden;
   }
 
-  .has-views .hero {
+  /* arriba la portada o la sección; abajo, siempre a la vista, el pie común */
+  .has-views main {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
     height: 100svh;
+    min-height: 0;
+  }
+
+  .has-views main > section {
+    grid-area: 1 / 1;
+  }
+
+  .has-views .hero {
+    min-height: 0;
   }
 
   .has-views main > section.is-view:not(.hero) {
-    position: fixed;
-    inset: 0 0 0 var(--rail);
+    position: relative;
     z-index: 5;
     width: auto;
     overflow-x: hidden;
@@ -1452,11 +1433,25 @@ html[data-theme="neon"] .site-footer {
     overscroll-behavior: contain;
     background: var(--paper);
   }
+
+  .has-views main > section.section.is-view {
+    padding-bottom: 0.75rem;
+  }
+
+  .has-views .site-footer {
+    grid-area: 2 / 1;
+    position: relative;
+    z-index: 6;
+    padding: 0.7rem 1.7rem 0.85rem;
+    background: var(--paper);
+    font-size: 0.6875rem;
+    line-height: 1.3;
+  }
 }
 
 @media (max-width: 920px) {
   :root {
-    --nav-type: min(1.97rem, 7.2vw);
+    --nav-type: min(1.28rem, 7.2vw);
   }
 
   .has-views body {
@@ -1466,6 +1461,11 @@ html[data-theme="neon"] .site-footer {
 
   .has-views main {
     min-height: 0;
+  }
+
+  .has-views .site-footer {
+    font-size: 0.75rem;
+    line-height: 1.3;
   }
 
   .site-logo {
@@ -1482,7 +1482,7 @@ html[data-theme="neon"] .site-footer {
     pointer-events: none;
   }
 
-  .has-views[data-view="section"] body {
+  .has-views body {
     padding-bottom: 10rem;
   }
 
@@ -1497,7 +1497,7 @@ html[data-theme="neon"] .site-footer {
     width: min(10.5rem, calc(100vw - 1.7rem));
   }
 
-  .has-views[data-view="section"] body {
+  .has-views body {
     padding-bottom: 7.5rem;
   }
 }
@@ -1527,7 +1527,6 @@ html[data-theme="neon"] :is(.nav-row, .nav-links a):is(:hover, :focus-visible) {
   color: #ffffff;
 }
 
-html[data-theme="neon"] .nav-partner img,
 html[data-theme="neon"] .hero-wordmark {
   filter: brightness(0) saturate(100%) invert(72%) sepia(100%) saturate(4800%) hue-rotate(84deg) brightness(118%) contrast(119%);
 }

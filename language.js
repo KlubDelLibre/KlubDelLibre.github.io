@@ -304,12 +304,8 @@
     { selector: "[data-arena-strip]", attrs: { "aria-label": "KDL curation on Are.na" } },
     { selector: "[data-arena-status]", text: "Loading Are.na…" },
     {
-      selector: ".life-page .site-footer p:nth-child(1)",
-      html: 'This website is constantly evolving. This version was updated on 31 July 2026; you can also <a href="archive/2025-10-27/">view the previous version from 27 October 2025</a>. All its content is protected under the <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en" target="_blank" rel="noopener noreferrer">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International licence</a>. You do not need permission to use its content, but please remember to give appropriate credit to its authors.',
-    },
-    {
-      selector: ".life-page .site-footer p:nth-child(2)",
-      html: 'For more information, you can write to us at <a href="mailto:info.klubdellibre@gmail.com">info.klubdellibre@gmail.com</a>.',
+      selector: ".life-page .site-footer p",
+      html: 'This website is constantly evolving. This version was updated on 31 July 2026; you can also <a href="archive/2025-10-27/">view the previous version from 27 October 2025</a>. All its content is protected under the <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en" target="_blank" rel="noopener noreferrer">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International licence</a>. You do not need permission to use its content, but please remember to give appropriate credit to its authors. For more information, you can write to us at <a href="mailto:info.klubdellibre@gmail.com">info.klubdellibre@gmail.com</a>.',
     },
   ];
 
