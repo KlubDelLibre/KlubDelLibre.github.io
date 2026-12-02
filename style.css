@@ -91,7 +91,7 @@ a:focus-visible {
   gap: 0;
 }
 
-/* menú: nombre, filete, lista numerada, filete, enlace, filete. Sin cajas. */
+/* menú: lista numerada y enlaces, separados solo por espacio. Sin filetes ni cajas. */
 .nav-row,
 .nav-links a,
 .language-toggle {
@@ -112,8 +112,6 @@ a:focus-visible {
   display: grid;
   gap: 0.18em;
   padding: 0.66em 0 0.7em;
-  border-top: 1px solid var(--ink);
-  border-bottom: 1px solid var(--ink);
   counter-reset: menu;
 }
 
@@ -137,7 +135,6 @@ a:focus-visible {
   display: grid;
   gap: 0.18em;
   padding: 0.62em 0;
-  border-bottom: 1px solid var(--ink);
 }
 
 .header-tools {
@@ -699,7 +696,7 @@ main {
 }
 
 .cycle-register-period {
-  /* separa la fecha del botón: se va unos 3 cm a la izquierda (2,5 en ciclos pasados) y en estrecho se recoge */
+  /* separa la fecha del botón: se va unos 3 cm a la izquierda (2,5 en ciclos y actividades) y en estrecho se recoge */
   --period-shift: 7rem;
   padding-right: clamp(0rem, calc((100cqi - 42rem) * 0.5), var(--period-shift));
   white-space: nowrap;
@@ -712,6 +709,24 @@ main {
 
 #ciclos .cycle-register-period {
   --period-shift: 6rem;
+}
+
+#ciclos .cycle-register {
+  margin-top: 2.25rem;
+}
+
+/* todas las fechas empiezan en la misma columna, sea cual sea su largo */
+@media (min-width: 681px) {
+  #ciclos .cycle-register {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content max-content;
+    column-gap: clamp(1rem, 4vw, 3rem);
+  }
+
+  #ciclos .cycle-register-row {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
 }
 
 .cycle-register-action {
@@ -796,51 +811,6 @@ main {
   font-size: var(--section-type);
   line-height: var(--section-leading);
 }
-
-.activity-index-list {
-  margin-top: 2rem;
-}
-
-/* titular escalonado de las jornadas (mismas medidas que el cartel y la página de las jornadas),
-   en lugar de la imagen de la tarjeta: «aceleracionismo» ocupa el ancho de la tarjeta */
-.activity-index-list .archive-card {
-  container-type: inline-size;
-}
-
-.activity-title-link {
-  display: block;
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.activity-title-link:hover,
-.activity-title-link:focus-visible {
-  background: transparent;
-  color: var(--link-blue);
-}
-
-.archive-card .activity-titulo {
-  margin: 0;
-  font-family: var(--font-text);
-  font-size: calc(100cqi / 7.35);
-  font-weight: 700;
-  line-height: 0.9;
-  letter-spacing: -0.06em;
-  text-transform: none;
-}
-
-.activity-titulo > span {
-  display: block;
-  white-space: nowrap;
-}
-
-.activity-titulo .j-l1 { font-size: 0.58em; margin-left: 1.828em; line-height: 1.05; }
-.activity-titulo .j-l2 { line-height: 0.92; }
-.activity-titulo .j-l3 { font-size: 0.58em; margin-left: 4.534em; line-height: 1.12; }
-.activity-titulo .j-y { font-size: 0.517em; }
-.activity-titulo .j-l4 { margin-left: 0.628em; line-height: 0.92; }
-.is-english .activity-titulo .j-l3 { margin-left: 4.369em; }
-.is-english .activity-titulo .j-l4 { margin-left: 2.187em; }
 
 .cycle-actions {
   display: flex;
@@ -1470,14 +1440,10 @@ html[data-theme="neon"] .site-footer {
     width: auto;
     margin-left: var(--rail);
     /* la primera línea de texto, en la misma línea que la primera del menú */
-    padding: calc(0.85rem + 1px + var(--nav-type) * 1.61 - var(--section-type) * 0.975) 4.1rem 1.5rem 0.85rem;
+    padding: calc(0.85rem + var(--nav-type) * 1.61 - var(--section-type) * 0.975) 4.1rem 1.5rem 0.85rem;
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
-  }
-
-  .has-views .activity-index-list {
-    grid-template-columns: minmax(0, 22rem);
   }
 
   .has-views .manifesto .section,
@@ -1485,7 +1451,7 @@ html[data-theme="neon"] .site-footer {
     padding: 0;
   }
 
-  /* «Sobre KDL» se abre con el logo, centrado sobre el texto y a la altura del primer filete del menú */
+  /* «Sobre KDL» se abre con el logo, centrado sobre el texto y pegado al margen de arriba */
   .has-views main > section.manifesto.is-view {
     padding-top: 0.85rem;
   }

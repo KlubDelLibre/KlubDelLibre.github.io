@@ -23,8 +23,7 @@
     { selector: ".site-nav", attrs: { "aria-label": "Sections" } },
     { selector: '.site-nav a[href="#manifiesto"]', text: "About KDL" },
     { selector: '.site-nav a[href="#en-curso"]', text: "Open enrolment" },
-    { selector: '.site-nav a[href="#actividades"]', text: "Activities" },
-    { selector: '.site-nav a[href="#ciclos"]', text: "Past cycles" },
+    { selector: '.site-nav a[href="#ciclos"]', text: "Cycles and activities" },
     { selector: '.site-nav a[href="#publicaciones"]', text: "Publications" },
     { selector: '.site-nav a[href="#curaduria"]', text: "Curation" },
     {
@@ -121,7 +120,7 @@
     },
     {
       selector: ".manifesto-copy > p:nth-of-type(1)",
-      html: '<strong>KLUB DEL LIBRE</strong> is a book club hosted at <a href="https://www.instagram.com/cc.juby_/" target="_blank" rel="noopener noreferrer">Centro Cultural Proyecto Juby</a>, a self-managed space in Valencia\'s La Petxina neighbourhood dedicated to counterculture and communal learning. <strong>KLUB DEL LIBRE</strong> is also a citizen activation initiative. In addition, <strong>KLUB DEL LIBRE</strong> is a collective research and creation laboratory devoted to analysing technosocial phenomena and their political, economic and cultural implications. Finally, <strong>KLUB DEL LIBRE</strong> is a symptom of postmodernity, a response to the future emerging on the horizon for which we want to be prepared.',
+      html: '<strong>KLUB DEL LIBRE</strong> is a book club hosted at <a href="https://www.instagram.com/cc.juby/" target="_blank" rel="noopener noreferrer">Centro Cultural Proyecto Juby</a>, a self-managed space in Valencia\'s La Petxina neighbourhood dedicated to counterculture and communal learning. <strong>KLUB DEL LIBRE</strong> is also a citizen activation initiative. In addition, <strong>KLUB DEL LIBRE</strong> is a collective research and creation laboratory devoted to analysing technosocial phenomena and their political, economic and cultural implications. Finally, <strong>KLUB DEL LIBRE</strong> is a symptom of postmodernity, a response to the future emerging on the horizon for which we want to be prepared.',
     },
     {
       selector: ".manifesto-copy > p:nth-of-type(2)",
@@ -220,32 +219,16 @@
     { selector: "#en-curso .cycle-register-row:nth-child(3) h3", text: "Speculative thought" },
     { selector: "#en-curso .cycle-register-period", text: "Spring 2027" },
     { selector: "#en-curso .cycle-register-action a", text: "Open enrolment" },
-    { selector: "#actividades h2", text: "Activities - Encounters and practices beyond reading" },
-    { selector: "#actividades .title-action a", text: "Propose an activity", attrs: { href: "mailto:info.klubdellibre@gmail.com?subject=Activity%20proposal%20for%20KDL&body=Hi!%20%3A)%0D%0AThanks%20for%20getting%20in%20touch%2C%20we'd%20love%20to%20hear%20from%20you.%0D%0APlease%20fill%20in%20these%20details%20and%20add%20anything%20you%20like%20to%20present%20your%20proposal.%0D%0A%0D%0A%0D%0ANAME%3A%0D%0A%0D%0A%0D%0AWHAT%20YOU'D%20LIKE%20TO%20SET%20UP%20(give%20us%20as%20much%20detail%20as%20you%20can%2C%20please)%3A%0D%0A%0D%0A%0D%0AWHEN%20YOU'D%20LIKE%20TO%20ORGANISE%20IT%3A%0D%0A%0D%0A%0D%0AWHAT%20YOU%20NEED%3A%0D%0A%0D%0A%0D%0AEXTRAS%20(anything%20else%20you%20think%20matters)%3A%0D%0A%0D%0A" } },
-    {
-      selector: "#actividades .archive-intro .prose p:nth-child(1)",
-      text: "Presentations, conversations, workshops, open sessions and collaborations will find their calendar and documentary memory here.",
-    },
-    {
-      selector: "#actividades .archive-intro .prose p:nth-child(2)",
-      text: "This section distinguishes forthcoming activities from completed ones, making it easy to take part and return to what happened.",
-    },
-    { selector: "#actividades .activity-index-list", attrs: { "aria-label": "Forthcoming activities" } },
-    { selector: "#actividades .card-label", text: "Activity 01 · 2–3 October 2026" },
-    {
-      selector: "#actividades .activity-titulo",
-      html: '<span class="j-l1">conference on</span> <span class="j-l2">accelerationism</span> <span class="j-l3"><span class="j-y">and</span> speculative</span> <span class="j-l4">thought</span>',
-    },
-    { selector: "#actividades .cycle-actions a:nth-child(1)", text: "View conference" },
-    { selector: "#actividades .cycle-actions a:nth-child(2)", text: "Submit a proposal" },
-    { selector: "#ciclos h2", text: "Past cycles" },
+    { selector: "#ciclos h2", text: "Cycles and activities" },
     {
       selector: "#ciclos .archive-intro .prose p",
-      text: "Below is a record of the cycles explored by our study groups. Open each one to consult its details.",
+      text: "Below is a record of the cycles and activities organised by our study groups. Open each one to see the details.",
     },
-    { selector: "#ciclos .cycle-register", attrs: { "aria-label": "Record of KDL cycles" } },
-    { selector: "#ciclos .cycle-register-row h3", text: "Inaugural cycle: accelerationism and common futures" },
-    { selector: "#ciclos .cycle-register-period", text: "Winter 2025 - Summer 2026" },
+    { selector: "#ciclos .cycle-register", attrs: { "aria-label": "Record of KDL cycles and activities" } },
+    { selector: "#ciclos .cycle-register-row:nth-child(1) h3", text: "Inaugural cycle: accelerationism and common futures" },
+    { selector: "#ciclos .cycle-register-row:nth-child(1) .cycle-register-period", text: "Winter 2025 - Summer 2026" },
+    { selector: "#ciclos .cycle-register-row:nth-child(2) h3", text: "Conference on accelerationism and speculative thought" },
+    { selector: "#ciclos .cycle-register-row:nth-child(2) .cycle-register-period", text: "2-3 October 2026" },
     { selector: "#ciclos .cycle-register-action a", text: "View contents" },
     { selector: "#publicaciones h2", text: "Publications" },
     { selector: "#publicaciones .title-action a", text: "Propose a publication", attrs: { href: "mailto:info.klubdellibre@gmail.com?subject=Publication%20proposal%20for%20KDL&body=Hi!%20%3A)%0D%0AThanks%20so%20much%20for%20wanting%20to%20send%20us%20your%20work%2C%20we%20can't%20wait%20to%20see%20it.%0D%0AWith%20this%20email%20we%20promise%3A%0D%0A-%20Your%20material%20stays%20between%20us.%0D%0A-%20We%20don't%20change%20anything%20without%20your%20OK.%0D%0A-%20We'll%20look%20at%20it%20as%20soon%20as%20we%20can%20and%20write%20to%20you%20if%20we%20need%20anything.%0D%0A-%20We%20only%20keep%20copies%20if%20we%20end%20up%20publishing%20it.%0D%0A%0D%0APlease%20fill%20in%20these%20details%20and%20attach%20your%20work.%0D%0A%0D%0A%0D%0ANAME%3A%0D%0A%0D%0A%0D%0ATITLE%3A%0D%0A%0D%0A%0D%0AWHAT%20IT'S%20ABOUT%20(tell%20us%20as%20much%20as%20you%20like)%3A%0D%0A%0D%0A%0D%0AFORMAT%20(text%2C%20video%2C%20images%2C%20audio%E2%80%A6)%3A%0D%0A%0D%0A%0D%0AEXTRAS%20(anything%20else%20you%20think%20matters)%3A%0D%0A%0D%0A" } },
@@ -341,7 +324,7 @@
       selector: ".jornadas-footer .footer-copy",
       html: 'This website is constantly evolving. This version was updated on 31 July 2026; you can also <a href="../../archive/2025-10-27/">view the previous version from 27 October 2025</a>. All its content is protected under the <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en" target="_blank" rel="noopener noreferrer">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International licence</a>. You do not need permission to use its content, but please remember to give appropriate credit to its authors.',
     },
-    { selector: ".jornadas-back", text: "← Back to KDL activities" },
+    { selector: ".jornadas-back", text: "← Back to cycles and activities" },
   ];
 
   const dynamicEnglish = {
