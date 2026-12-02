@@ -126,7 +126,7 @@ a:focus-visible {
 }
 
 .nav-row::before {
-  content: counter(menu);
+  content: counter(menu) ".";
   font-family: var(--font-text);
   font-variant-numeric: tabular-nums;
   font-size: 1em;
@@ -467,6 +467,10 @@ main {
 }
 
 .arena-strip.is-ready {
+  /* los bloques se desvanecen en los dos bordes en vez de cortarse */
+  --fade: clamp(2.5rem, 10%, 6rem);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
   cursor: grab;
   touch-action: pan-y;
   user-select: none;
@@ -1467,7 +1471,7 @@ html[data-theme="neon"] .site-footer {
     width: auto;
     margin-left: var(--rail);
     /* la primera línea de texto, en la misma línea que la primera del menú */
-    padding: calc(0.85rem + 1px + var(--nav-type) * 1.61 - var(--section-type) * 0.975) 1.7rem 1.5rem 0.85rem;
+    padding: calc(0.85rem + 1px + var(--nav-type) * 1.61 - var(--section-type) * 0.975) 4.1rem 1.5rem 0.85rem;
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;

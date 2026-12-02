@@ -105,7 +105,7 @@ if (stage && canvas) {
   let selectedSaturation = 1;
   let selectedValue = 1;
 
-  const toolbarStorageKey = "kdl-life-toolbar-position-v4";
+  const toolbarStorageKey = "kdl-life-toolbar-position-v5";
   const toolbarInset = 8;
   const colorCssCache = new Map();
   const neonCellColor = 0x00ff00;
