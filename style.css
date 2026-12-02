@@ -1,14 +1,3 @@
-@font-face {
-  font-family: "Fira Code";
-  src:
-    url("assets/fonts/FiraCode-Regular.woff2") format("woff2"),
-    url("assets/fonts/FiraCode-Regular.woff") format("woff"),
-    url("assets/fonts/FiraCode-Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
   --paper: #ffffff;
   --ink: #111111;
@@ -19,13 +8,13 @@
   --rule: #d9d9d9;
   --rail: 16rem;
   --content: 49rem;
-  --section-type: 1.125rem;
+  --section-type: 1.0625rem;
   --section-leading: 1.25;
   --section-meta: 0.875rem;
-  --footer-type: 1rem;
-  --nav-type: 1.25rem;
+  --footer-type: 0.9375rem;
+  --nav-type: 1.125rem;
   --button-type: 0.75rem;
-  --font-narrow: "Arial Narrow", "Aptos Narrow", "Helvetica Neue Condensed", "Liberation Sans Narrow", Arial, sans-serif;
+  --font-text: "Neue Haas Grotesk Text Pro", "Helvetica Neue", Helvetica, "Nimbus Sans", Arial, sans-serif;
 }
 
 * {
@@ -40,9 +29,9 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-narrow);
+  font-family: var(--font-text);
   font-size: var(--section-type);
-  font-stretch: condensed;
+  font-stretch: normal;
   font-weight: 400;
   line-height: var(--section-leading);
   text-rendering: auto;
@@ -102,20 +91,15 @@ a:focus-visible {
 }
 
 /* menú: nombre, filete, lista numerada, filete, enlace, filete. Sin cajas. */
-.site-name,
 .nav-row,
-.nav-partner,
+.nav-links a,
 .language-toggle {
   color: var(--ink);
-  font-family: var(--font-narrow);
+  font-family: var(--font-text);
   font-size: var(--nav-type);
   line-height: 1.2;
   letter-spacing: 0;
   text-decoration: none;
-}
-
-.site-name {
-  padding-bottom: 0.7rem;
 }
 
 .site-nav {
@@ -136,18 +120,24 @@ a:focus-visible {
 }
 
 .nav-row::before {
-  content: counter(menu) ".";
-  font-family: "Fira Code", monospace;
-  font-size: 0.86em;
+  content: counter(menu);
+  font-family: var(--font-text);
+  font-variant-numeric: tabular-nums;
+  font-size: 1em;
   font-stretch: normal;
+}
+
+.nav-links {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--ink);
 }
 
 .nav-partner {
   display: flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.7rem 0;
-  border-bottom: 1px solid var(--ink);
 }
 
 .nav-partner img {
@@ -170,9 +160,8 @@ a:focus-visible {
   cursor: pointer;
 }
 
-.site-name:is(:hover, :focus-visible),
 .nav-row:is(:hover, :focus-visible),
-.nav-partner:is(:hover, :focus-visible),
+.nav-links a:is(:hover, :focus-visible),
 .language-toggle:is(:hover, :focus-visible) {
   background: transparent;
   color: var(--link-blue);
@@ -213,7 +202,7 @@ main {
 .card-label {
   margin: 0;
   color: var(--quiet);
-  font-family: var(--font-narrow);
+  font-family: var(--font-text);
   font-size: var(--section-meta);
   line-height: var(--section-leading);
   letter-spacing: 0;
@@ -433,7 +422,7 @@ main {
   display: block;
   margin-bottom: 0.2rem;
   color: var(--quiet);
-  font-family: var(--font-narrow);
+  font-family: var(--font-text);
   font-size: var(--section-meta);
   text-transform: uppercase;
 }
@@ -448,7 +437,7 @@ main {
   border-radius: 0;
   background: var(--link-blue);
   color: #ffffff;
-  font-family: Arial, sans-serif;
+  font-family: var(--font-text);
   font-stretch: normal;
   font-size: var(--button-type);
   line-height: normal;
@@ -720,7 +709,7 @@ main {
   padding-right: clamp(0rem, calc((100cqi - 42rem) * 0.5), var(--period-shift));
   white-space: nowrap;
   color: var(--ink);
-  font-family: var(--font-narrow);
+  font-family: var(--font-text);
   font-size: var(--section-type);
   line-height: var(--section-leading);
   text-transform: uppercase;
@@ -777,7 +766,7 @@ main {
   width: 8rem;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-narrow);
+  font-family: var(--font-text);
   text-decoration: none;
 }
 
@@ -837,7 +826,7 @@ main {
 
 .archive-card .activity-titulo {
   margin: 0;
-  font-family: "Neue Haas Grotesk Text Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: var(--font-text);
   font-size: calc(100cqi / 7.35);
   font-weight: 700;
   line-height: 0.9;
@@ -932,7 +921,7 @@ main {
 .event-visual figcaption {
   margin-top: 0.5rem;
   color: var(--quiet);
-  font-family: var(--font-narrow);
+  font-family: var(--font-text);
   font-size: var(--section-meta);
   text-transform: uppercase;
 }
@@ -1027,7 +1016,7 @@ main {
   display: block;
   margin-top: 0.25rem;
   color: var(--quiet);
-  font-family: var(--font-narrow);
+  font-family: var(--font-text);
   font-size: var(--section-meta);
   line-height: 1.4;
 }
@@ -1172,7 +1161,7 @@ blockquote {
   display: block;
   margin-bottom: 0.2rem;
   color: var(--quiet);
-  font-family: var(--font-narrow);
+  font-family: var(--font-text);
   font-size: var(--section-meta);
   text-transform: uppercase;
 }
@@ -1282,9 +1271,9 @@ blockquote {
 
 @media (max-width: 560px) {
   :root {
-    --section-type: 1.125rem;
+    --section-type: 1.0625rem;
     --section-meta: 0.875rem;
-    --footer-type: 1rem;
+    --footer-type: 0.9375rem;
   }
 
   body {
@@ -1391,7 +1380,7 @@ html[data-theme="neon"] a:focus-visible {
   color: #000000;
 }
 
-html[data-theme="neon"] :is(.site-name, .nav-row, .nav-partner):is(:hover, :focus-visible) {
+html[data-theme="neon"] :is(.nav-row, .nav-links a):is(:hover, :focus-visible) {
   color: #ffffff;
 }
 

@@ -89,8 +89,9 @@
   backdrop-filter: blur(22px) saturate(1.8);
   box-shadow: var(--life-shadow);
   color: var(--life-ui);
-  font-family: "Fira Code", Consolas, monospace;
-  font-size: 0.72rem;
+  font-family: var(--font-text);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.68rem;
   line-height: 1.2;
   letter-spacing: 0;
   transition: box-shadow 200ms var(--life-ease);
@@ -193,7 +194,8 @@
   border-radius: 0 0 var(--life-radius) var(--life-radius);
   background: transparent;
   color: var(--life-ui);
-  font-family: "Fira Code", Consolas, monospace;
+  font-family: var(--font-text);
+  font-variant-numeric: tabular-nums;
   font-size: 0.74rem;
   line-height: 1.35;
   letter-spacing: 0;
@@ -587,7 +589,8 @@
   backdrop-filter: blur(16px) saturate(1.8);
   box-shadow: 0 0 0 0.5px rgb(0 0 0 / 7%), 0 2px 8px rgb(0 0 0 / 8%);
   color: rgb(0 0 255 / 62%);
-  font-family: "Fira Code", Consolas, monospace;
+  font-family: var(--font-text);
+  font-variant-numeric: tabular-nums;
   font-size: 0.55rem;
   line-height: 1.25;
   letter-spacing: 0;
@@ -842,7 +845,8 @@ html[data-theme="neon"] .neon-toggle[aria-pressed="true"] {
   backdrop-filter: blur(16px) saturate(1.6);
   box-shadow: var(--life-shadow);
   color: var(--ink);
-  font-family: "Fira Code", Consolas, monospace;
+  font-family: var(--font-text);
+  font-variant-numeric: tabular-nums;
   font-size: 0.68rem;
   line-height: 1.45;
   letter-spacing: 0;
