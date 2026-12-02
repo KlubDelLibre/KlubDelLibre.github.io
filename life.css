@@ -1,8 +1,6 @@
 .life-page {
   --life-panel: min(11.25rem, calc(100% - 1.7rem));
   --life-control: 1.95rem;
-  --life-fade-length: 12rem;
-  --life-fade-tail: 14rem;
   --life-ui: var(--ink);
   /* panel flotante: vidrio esmerilado, sombra suave, sin borde negro y esquinas a 90° como el resto de la web */
   --life-glass: rgb(255 255 255 / 74%);
@@ -21,15 +19,6 @@
   --life-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.life-page .hero {
-  width: calc(100% + var(--rail));
-  margin-left: calc(-1 * var(--rail));
-}
-
-.life-page .header-inner {
-  background: var(--paper);
-}
-
 .life-stage {
   position: absolute;
   inset: 0;
@@ -38,39 +27,16 @@
   background: var(--paper);
 }
 
+/* el universo ocupa toda la pantalla y sigue vivo por debajo de cualquier sección */
 .life-canvas {
+  position: fixed;
+  inset: 0;
   width: 100%;
-  height: calc(100% + var(--life-fade-tail));
-  position: absolute;
-  inset: 0 0 auto;
+  height: 100svh;
   display: block;
   cursor: default;
   image-rendering: pixelated;
   touch-action: none;
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 0,
-    #000 calc(100% - var(--life-fade-length) - var(--life-fade-tail)),
-    rgb(0 0 0 / 96%) calc(100% - 22rem),
-    rgb(0 0 0 / 86%) calc(100% - 18rem),
-    rgb(0 0 0 / 72%) calc(100% - 14rem),
-    rgb(0 0 0 / 56%) calc(100% - 10rem),
-    rgb(0 0 0 / 38%) calc(100% - 6rem),
-    rgb(0 0 0 / 20%) calc(100% - 3rem),
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    #000 0,
-    #000 calc(100% - var(--life-fade-length) - var(--life-fade-tail)),
-    rgb(0 0 0 / 96%) calc(100% - 22rem),
-    rgb(0 0 0 / 86%) calc(100% - 18rem),
-    rgb(0 0 0 / 72%) calc(100% - 14rem),
-    rgb(0 0 0 / 56%) calc(100% - 10rem),
-    rgb(0 0 0 / 38%) calc(100% - 6rem),
-    rgb(0 0 0 / 20%) calc(100% - 3rem),
-    transparent 100%
-  );
 }
 
 /* ---------- panel ---------- */
@@ -626,10 +592,7 @@
 }
 
 .neon-toggle {
-  position: absolute;
-  right: 0.7rem;
-  bottom: 2.55rem;
-  z-index: 5;
+  flex: none;
 }
 
 .neon-toggle:hover,
@@ -663,11 +626,6 @@
 }
 
 @media (max-width: 920px) {
-  .life-page .hero {
-    width: 100%;
-    margin-left: 0;
-  }
-
   .life-toolbar {
     top: 0.85rem;
     right: 0.85rem;
@@ -753,11 +711,6 @@
     display: none;
   }
 
-  .neon-toggle {
-    top: 0.55rem;
-    right: 0.55rem;
-    bottom: auto;
-  }
 }
 
 /* ---------- modo neón (easter egg) ---------- */

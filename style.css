@@ -140,11 +140,19 @@ a:focus-visible {
   border-bottom: 1px solid var(--ink);
 }
 
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-top: 0.7rem;
+}
+
 .language-toggle {
   width: max-content;
   min-width: 0;
   margin: 0;
-  padding: 0.62em 0 0;
+  padding: 0;
+  font-size: 0.75rem;
   border: 0;
   border-radius: 0;
   appearance: none;
@@ -1374,28 +1382,47 @@ blockquote {
   outline: 0;
 }
 
-/* la web ya no baja: el universo termina con la pantalla */
-.has-views .life-page {
-  --life-fade-tail: 0px;
-}
-
-.has-views .life-canvas {
-  -webkit-mask-image: none;
-  mask-image: none;
-}
-
 /* fuera de la portada se esconden los mandos del Juego de la Vida */
-.has-views[data-view="section"] :is(.life-toolbar, .life-readout, .neon-toggle, .life-tip) {
+.has-views[data-view="section"] :is(.life-toolbar, .life-readout, .life-tip) {
   visibility: hidden;
 }
 
+/* el contenido, centrado en su parte de la pantalla; si no cabe, empieza arriba y se desliza */
 .has-views main > section.is-view:not(.hero) {
+  position: relative;
+  z-index: 5;
   display: flex;
   flex-direction: column;
+  align-items: center;
 }
 
 .has-views main > section.is-view:not(.hero) > * {
   flex: none;
+  width: 100%;
+  max-width: 50rem;
+}
+
+.has-views main > section.is-view:not(.hero) > .arena-strip {
+  max-width: none;
+}
+
+.has-views main > section.is-view:not(.hero) > :first-child {
+  margin-top: auto;
+}
+
+.has-views main > section.is-view:not(.hero) > :last-child {
+  margin-bottom: auto;
+}
+
+.has-views .site-logo {
+  position: relative;
+  bottom: auto;
+  left: auto;
+}
+
+.has-views .site-footer {
+  position: relative;
+  z-index: 6;
 }
 
 html[data-theme="neon"] .site-footer {
@@ -1412,8 +1439,10 @@ html[data-theme="neon"] .site-footer {
     display: grid;
     grid-template-rows: minmax(0, 1fr) auto;
     grid-template-columns: minmax(0, 1fr);
+    width: 100%;
     height: 100svh;
     min-height: 0;
+    margin-left: 0;
   }
 
   .has-views main > section {
@@ -1425,25 +1454,27 @@ html[data-theme="neon"] .site-footer {
   }
 
   .has-views main > section.is-view:not(.hero) {
-    position: relative;
-    z-index: 5;
     width: auto;
+    margin-left: var(--rail);
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
-    background: var(--paper);
+  }
+
+  .has-views .site-logo {
+    grid-area: 1 / 1;
+    align-self: end;
+    justify-self: start;
+    margin: 0 0 0.2rem 0.85rem;
   }
 
   .has-views main > section.section.is-view {
-    padding-bottom: 0.75rem;
+    padding-block: 0.75rem;
   }
 
   .has-views .site-footer {
     grid-area: 2 / 1;
-    position: relative;
-    z-index: 6;
-    padding: 0.7rem 1.7rem 0.85rem;
-    background: var(--paper);
+    padding: 0.6rem 0.85rem 0.85rem;
     font-size: 0.6875rem;
     line-height: 1.3;
   }
@@ -1455,12 +1486,25 @@ html[data-theme="neon"] .site-footer {
   }
 
   .has-views body {
-    position: relative;
+    display: flex;
+    flex-direction: column;
     min-height: 100svh;
   }
 
+  .has-views .site-header {
+    position: relative;
+  }
+
   .has-views main {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
     min-height: 0;
+  }
+
+  .has-views .hero {
+    flex: 1 0 auto;
+    min-height: 12rem;
   }
 
   .has-views .site-footer {
@@ -1468,9 +1512,8 @@ html[data-theme="neon"] .site-footer {
     line-height: 1.3;
   }
 
-  .site-logo {
-    position: absolute;
-    left: 1.15rem;
+  .has-views .site-logo {
+    margin: 1.2rem 1.15rem 0.4rem;
   }
 
   /* la portada sigue viva debajo, pero no se ve ni ocupa sitio */
@@ -1482,23 +1525,20 @@ html[data-theme="neon"] .site-footer {
     pointer-events: none;
   }
 
-  .has-views body {
-    padding-bottom: 10rem;
+  .has-views .life-canvas {
+    visibility: visible;
   }
 
   .has-views main > section.is-view:not(.hero) {
+    flex: 1 0 auto;
     min-height: 60svh;
   }
 }
 
 @media (max-width: 560px) {
-  .site-logo {
-    left: 0.85rem;
+  .has-views .site-logo {
     width: min(10.5rem, calc(100vw - 1.7rem));
-  }
-
-  .has-views body {
-    padding-bottom: 7.5rem;
+    margin-inline: 0.85rem;
   }
 }
 

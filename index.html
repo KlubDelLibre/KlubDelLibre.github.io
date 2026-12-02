@@ -24,8 +24,8 @@
     />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
-    <link rel="stylesheet" href="style.css?v=20261202h" />
-    <link rel="stylesheet" href="life.css?v=20261202f" />
+    <link rel="stylesheet" href="style.css?v=20261202i" />
+    <link rel="stylesheet" href="life.css?v=20261202i" />
     <link rel="icon" type="image/png" href="assets/img/favicon/favicon-96x96.png" sizes="96x96" media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon/favicon.svg" media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon/favicon-dark.svg" media="(prefers-color-scheme: dark)" />
@@ -36,7 +36,7 @@
     <script>document.documentElement.classList.add("has-views");</script>
     <script src="language.js?v=20261202h" defer></script>
     <script src="script.js?v=20261202h" defer></script>
-    <script type="module" src="life.js?v=20261202e"></script>
+    <script type="module" src="life.js?v=20261202j"></script>
     <script src="life-tips.js?v=20261202e" defer></script>
   </head>
   <body class="life-page" data-page="main">
@@ -56,19 +56,19 @@
           <a class="nav-social" href="https://www.instagram.com/klub.del.libre/" target="_blank" rel="noopener noreferrer" aria-label="KDL en Instagram: @klub.del.libre">@klub.del.libre</a>
           <a class="nav-social" href="https://www.instagram.com/cc.juby_/" target="_blank" rel="noopener noreferrer" aria-label="Proyecto Juby en Instagram: @cc.juby_">@cc.juby_</a>
         </div>
-        <button class="language-toggle" type="button" data-language-toggle aria-pressed="false">[ENGLISH]</button>
+        <div class="header-tools">
+          <button class="language-toggle" type="button" data-language-toggle aria-pressed="false">[ENGLISH]</button>
+          <button
+            class="neon-toggle"
+            type="button"
+            data-neon-toggle
+            aria-pressed="false"
+            aria-label="Activar modo neón oscuro"
+            title="Activar modo neón oscuro"
+          ></button>
+        </div>
       </div>
     </header>
-
-    <a class="site-logo" href="#inicio">
-      <img
-        class="hero-wordmark"
-        src="assets/img/logo/KDL.png"
-        alt="KDL. Grupos de lectura, investigación y creación colectiva. Volver al inicio"
-        width="1107"
-        height="534"
-      />
-    </a>
 
     <main id="contenido">
       <section class="hero" id="inicio">
@@ -79,15 +79,6 @@
             aria-label="Universo interactivo del Juego de la Vida"
             tabindex="0"
           ></canvas>
-          <button
-            class="neon-toggle"
-            type="button"
-            data-neon-toggle
-            aria-pressed="false"
-            aria-label="Activar modo neón oscuro"
-            title="Activar modo neón oscuro"
-          ></button>
-
           <form class="life-toolbar" data-life-toolbar aria-label="Controles del universo" autocomplete="off">
             <div class="life-toolbar-title" data-life-drag-handle title="Arrastrar panel">
               <div class="life-toolbar-title-actions">
@@ -209,10 +200,10 @@
               <span>SEMILLA</span>
               <select data-life-seed>
                 <option value="random">RUIDO</option>
-                <option value="acorn">BELLOTA</option>
+                <option value="acorn" selected>BELLOTA</option>
                 <option value="r-pentomino">R-PENTOMINO</option>
                 <option value="glider-gun">CAÑÓN GOSPER</option>
-                <option value="pulsar" selected>PÚLSAR</option>
+                <option value="pulsar">PÚLSAR</option>
               </select>
               </label>
 
@@ -223,12 +214,12 @@
 
               <label class="life-field">
               <span>VELOCIDAD</span>
-              <input data-life-speed type="number" min="1" max="30" step="1" value="9" inputmode="numeric" />
+              <input data-life-speed type="number" min="1" max="30" step="1" value="20" inputmode="numeric" />
               </label>
 
               <label class="life-field">
               <span>ESCALA</span>
-              <input data-life-scale type="number" min="2" max="14" step="1" value="4" inputmode="numeric" />
+              <input data-life-scale type="number" min="2" max="14" step="1" value="5" inputmode="numeric" />
               </label>
 
               <div class="life-toggle-row">
@@ -541,6 +532,16 @@
           <p class="arena-strip-status" data-arena-status role="status">Cargando Are.na…</p>
         </div>
       </section>
+
+      <a class="site-logo" href="#inicio">
+        <img
+          class="hero-wordmark"
+          src="assets/img/logo/KDL.png"
+          alt="KDL. Grupos de lectura, investigación y creación colectiva. Volver al inicio"
+          width="1107"
+          height="534"
+        />
+      </a>
 
       <footer class="site-footer">
         <p>
