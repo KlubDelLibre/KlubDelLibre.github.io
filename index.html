@@ -24,8 +24,8 @@
     />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
-    <link rel="stylesheet" href="style.css?v=20261202i" />
-    <link rel="stylesheet" href="life.css?v=20261202i" />
+    <link rel="stylesheet" href="style.css?v=20261202k" />
+    <link rel="stylesheet" href="life.css?v=20261202l" />
     <link rel="icon" type="image/png" href="assets/img/favicon/favicon-96x96.png" sizes="96x96" media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon/favicon.svg" media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon/favicon-dark.svg" media="(prefers-color-scheme: dark)" />
@@ -34,13 +34,20 @@
     <link rel="manifest" href="assets/img/favicon/site.webmanifest" />
     <title>KLUB DEL LIBRE — Lectura, Investigación y Creación Colectiva —</title>
     <script>document.documentElement.classList.add("has-views");</script>
-    <script src="language.js?v=20261202h" defer></script>
+    <script src="language.js?v=20261202k" defer></script>
     <script src="script.js?v=20261202h" defer></script>
-    <script type="module" src="life.js?v=20261202j"></script>
-    <script src="life-tips.js?v=20261202e" defer></script>
+    <script type="module" src="life.js?v=20261202k"></script>
+    <script src="life-tips.js?v=20261202k" defer></script>
   </head>
   <body class="life-page" data-page="main">
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <canvas
+      class="life-canvas"
+      data-life-canvas
+      aria-label="Universo interactivo del Juego de la Vida"
+      tabindex="0"
+    ></canvas>
 
     <header class="site-header" aria-label="Cabecera principal">
       <div class="header-inner">
@@ -66,202 +73,25 @@
             aria-label="Activar modo neón oscuro"
             title="Activar modo neón oscuro"
           ></button>
+          <button
+            class="life-launch"
+            type="button"
+            data-life-launch
+            aria-expanded="false"
+            aria-controls="life-toolbar"
+            aria-label="Juego de la Vida"
+            title="Juego de la Vida"
+          >
+            <svg viewBox="0 0 11 11" aria-hidden="true">
+              <path d="M4 0h3v3H4zM8 4h3v3H8zM0 8h3v3H0zM4 8h3v3H4zM8 8h3v3H8z" />
+            </svg>
+          </button>
         </div>
       </div>
     </header>
 
     <main id="contenido">
       <section class="hero" id="inicio">
-        <div class="life-stage" data-life-stage>
-          <canvas
-            class="life-canvas"
-            data-life-canvas
-            aria-label="Universo interactivo del Juego de la Vida"
-            tabindex="0"
-          ></canvas>
-          <form class="life-toolbar" data-life-toolbar aria-label="Controles del universo" autocomplete="off">
-            <div class="life-toolbar-title" data-life-drag-handle title="Arrastrar panel">
-              <div class="life-toolbar-title-actions">
-                <button
-                  class="life-title-button"
-                  type="button"
-                  data-life-info-button
-                  aria-expanded="false"
-                  aria-controls="life-info-panel"
-                  title="Información sobre el Juego de la Vida"
-                >
-                  INFO
-                </button>
-                <button
-                  class="life-title-icon-button"
-                  type="button"
-                  data-life-minimize
-                  aria-expanded="true"
-                  aria-controls="life-toolbar-body"
-                  aria-label="Minimizar panel"
-                  title="Minimizar panel"
-                >
-                  <span data-life-minimize-icon aria-hidden="true">−</span>
-                </button>
-              </div>
-            </div>
-
-            <aside
-              class="life-info-panel"
-              id="life-info-panel"
-              data-life-info-panel
-              aria-label="Información sobre el Juego de la Vida"
-              hidden
-            >
-              <p>
-                El Juego de la Vida fue ideado en 1970 por el matemático británico
-                John Horton Conway. No tiene jugadores: es un autómata celular en el que
-                cada casilla vive o muere según el estado de sus ocho vecinas.
-              </p>
-              <p>
-                Esta web toma prestadas fielmente sus reglas clásicas B3/S23. Una célula
-                nace con tres vecinas; sobrevive con dos o tres; en cualquier otro caso
-                desaparece. A partir de reglas mínimas surgen formas estables, ciclos,
-                desplazamientos y estructuras capaces de autorreplicarse.
-              </p>
-              <p>
-                Ahí reside su extrañeza: sugiere que la vida, según cómo la entendamos,
-                podría ser una sucesión de organismos que se replican y transforman dentro
-                de un universo gobernado por reglas prefijadas. Conway convirtió una
-                cuadrícula en un experimento sobre los márgenes de nuestra existencia y
-                sobre una pregunta que sigue abierta: ¿qué es la vida?
-              </p>
-            </aside>
-
-            <div class="life-toolbar-body" id="life-toolbar-body" data-life-toolbar-body>
-              <div class="life-tool-row" role="toolbar" aria-label="Herramientas de dibujo">
-              <div class="life-segmented">
-              <button
-                class="life-icon-button is-active"
-                type="button"
-                data-life-tool="pencil"
-                aria-pressed="true"
-                aria-label="Dibujar células"
-                title="Dibujar células"
-              >
-                <img src="assets/icons/life/pencil.svg" alt="" />
-              </button>
-              <button
-                class="life-icon-button"
-                type="button"
-                data-life-tool="eraser"
-                aria-pressed="false"
-                aria-label="Borrar células"
-                title="Borrar células"
-              >
-                <img src="assets/icons/life/eraser.svg" alt="" />
-              </button>
-              </div>
-              <button
-                class="life-color-trigger"
-                type="button"
-                data-life-color-trigger
-                aria-expanded="false"
-                aria-controls="life-color-picker"
-                aria-label="Elegir color de célula"
-                title="Elegir color de célula"
-              >
-                <span aria-hidden="true"></span>
-              </button>
-              </div>
-
-              <div class="life-color-picker" id="life-color-picker" data-life-color-picker hidden>
-              <div
-                class="life-color-surface"
-                data-life-color-surface
-                role="slider"
-                tabindex="0"
-                aria-label="Saturación y luminosidad"
-                aria-valuemin="0"
-                aria-valuemax="100"
-                aria-valuenow="100"
-                aria-valuetext="#0000FF"
-              >
-                <span class="life-color-handle" data-life-color-handle aria-hidden="true"></span>
-              </div>
-              <label class="life-hue-control">
-                <span>TONO</span>
-                <input data-life-hue type="range" min="0" max="360" value="240" aria-label="Tono" />
-              </label>
-              <div class="life-color-value">
-                <span>COLOR</span>
-                <output data-life-color-output>#0000FF</output>
-              </div>
-              </div>
-
-              <input data-life-color type="hidden" value="#0000ff" />
-
-              <label class="life-field life-select-field">
-              <span>SEMILLA</span>
-              <select data-life-seed>
-                <option value="random">RUIDO</option>
-                <option value="acorn" selected>BELLOTA</option>
-                <option value="r-pentomino">R-PENTOMINO</option>
-                <option value="glider-gun">CAÑÓN GOSPER</option>
-                <option value="pulsar">PÚLSAR</option>
-              </select>
-              </label>
-
-              <label class="life-field">
-              <span>DENSIDAD</span>
-              <input data-life-density type="number" min="5" max="55" step="1" value="55" inputmode="numeric" />
-              </label>
-
-              <label class="life-field">
-              <span>VELOCIDAD</span>
-              <input data-life-speed type="number" min="1" max="30" step="1" value="20" inputmode="numeric" />
-              </label>
-
-              <label class="life-field">
-              <span>ESCALA</span>
-              <input data-life-scale type="number" min="2" max="14" step="1" value="5" inputmode="numeric" />
-              </label>
-
-              <div class="life-toggle-row">
-              <label class="life-toggle">
-                <input data-life-wrap type="checkbox" checked />
-                <span>TORO</span>
-              </label>
-              <label class="life-toggle">
-                <input data-life-trails type="checkbox" checked />
-                <span>RASTRO</span>
-              </label>
-              </div>
-
-              <div class="life-action-row" role="toolbar" aria-label="Controles de simulación">
-              <button class="life-icon-button life-primary-action" type="button" data-life-action="play" aria-label="Iniciar" title="Iniciar">
-                <img src="assets/icons/life/play.svg" alt="" />
-              </button>
-              <button class="life-icon-button" type="button" data-life-action="pause" aria-label="Pausar" title="Pausar">
-                <img src="assets/icons/life/pause.svg" alt="" />
-              </button>
-              <button class="life-icon-button" type="button" data-life-action="step" aria-label="Avanzar una generación" title="Avanzar una generación">
-                <img src="assets/icons/life/step-forward.svg" alt="" />
-              </button>
-              <button class="life-icon-button" type="button" data-life-action="randomize" aria-label="Universo aleatorio" title="Universo aleatorio">
-                <img src="assets/icons/life/dices.svg" alt="" />
-              </button>
-              <button class="life-icon-button" type="button" data-life-action="reset" aria-label="Reiniciar semilla" title="Reiniciar semilla">
-                <img src="assets/icons/life/rotate-ccw.svg" alt="" />
-              </button>
-              <button class="life-icon-button" type="button" data-life-action="clear" aria-label="Vaciar universo" title="Vaciar universo">
-                <img src="assets/icons/life/trash-2.svg" alt="" />
-              </button>
-              </div>
-            </div>
-          </form>
-
-          <div class="life-readout" aria-live="off">
-            <span>GEN <output data-life-generation>000000</output></span>
-            <span><span class="life-population-label">POB</span> <output data-life-population>00000</output></span>
-            <span>B3/S23</span>
-          </div>
-        </div>
         <h1>KLUB DEL LIBRE</h1>
       </section>
 
@@ -557,5 +387,146 @@
         </p>
       </footer>
     </main>
+
+    <div class="life-stage" data-life-stage>
+      <form class="life-toolbar" id="life-toolbar" data-life-toolbar hidden aria-label="Controles del universo" autocomplete="off">
+        <div class="life-toolbar-title" data-life-drag-handle title="Arrastrar panel">
+          <div class="life-toolbar-title-actions">
+            <span class="life-toolbar-name">JUEGO DE LA VIDA</span>
+            <button class="life-title-icon-button" type="button" data-life-close aria-label="Cerrar panel" title="Cerrar panel">
+            <span aria-hidden="true">−</span>
+          </button>
+          </div>
+        </div>
+
+        <div class="life-toolbar-body" id="life-toolbar-body" data-life-toolbar-body>
+          <div class="life-tool-row" role="toolbar" aria-label="Herramientas de dibujo">
+          <div class="life-segmented">
+          <button
+            class="life-icon-button is-active"
+            type="button"
+            data-life-tool="pencil"
+            aria-pressed="true"
+            aria-label="Dibujar células"
+            title="Dibujar células"
+          >
+            <img src="assets/icons/life/pencil.svg" alt="" />
+          </button>
+          <button
+            class="life-icon-button"
+            type="button"
+            data-life-tool="eraser"
+            aria-pressed="false"
+            aria-label="Borrar células"
+            title="Borrar células"
+          >
+            <img src="assets/icons/life/eraser.svg" alt="" />
+          </button>
+          </div>
+          <button
+            class="life-color-trigger"
+            type="button"
+            data-life-color-trigger
+            aria-expanded="false"
+            aria-controls="life-color-picker"
+            aria-label="Elegir color de célula"
+            title="Elegir color de célula"
+          >
+            <span aria-hidden="true"></span>
+          </button>
+          </div>
+
+          <div class="life-color-picker" id="life-color-picker" data-life-color-picker hidden>
+          <div
+            class="life-color-surface"
+            data-life-color-surface
+            role="slider"
+            tabindex="0"
+            aria-label="Saturación y luminosidad"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="100"
+            aria-valuetext="#0000FF"
+          >
+            <span class="life-color-handle" data-life-color-handle aria-hidden="true"></span>
+          </div>
+          <label class="life-hue-control">
+            <span>TONO</span>
+            <input data-life-hue type="range" min="0" max="360" value="240" aria-label="Tono" />
+          </label>
+          <div class="life-color-value">
+            <span>COLOR</span>
+            <output data-life-color-output>#0000FF</output>
+          </div>
+          </div>
+
+          <input data-life-color type="hidden" value="#0000ff" />
+
+          <label class="life-field life-select-field">
+          <span>SEMILLA</span>
+          <select data-life-seed>
+            <option value="random">RUIDO</option>
+            <option value="acorn" selected>BELLOTA</option>
+            <option value="r-pentomino">R-PENTOMINO</option>
+            <option value="glider-gun">CAÑÓN GOSPER</option>
+            <option value="pulsar">PÚLSAR</option>
+          </select>
+          </label>
+
+          <label class="life-field">
+          <span>DENSIDAD</span>
+          <input data-life-density type="number" min="5" max="55" step="1" value="55" inputmode="numeric" />
+          </label>
+
+          <label class="life-field">
+          <span>VELOCIDAD</span>
+          <input data-life-speed type="number" min="1" max="30" step="1" value="20" inputmode="numeric" />
+          </label>
+
+          <label class="life-field">
+          <span>ESCALA</span>
+          <input data-life-scale type="number" min="2" max="14" step="1" value="5" inputmode="numeric" />
+          </label>
+
+          <div class="life-toggle-row">
+          <label class="life-toggle">
+            <input data-life-wrap type="checkbox" checked />
+            <span>TORO</span>
+          </label>
+          <label class="life-toggle">
+            <input data-life-trails type="checkbox" checked />
+            <span>RASTRO</span>
+          </label>
+          </div>
+
+          <div class="life-action-row" role="toolbar" aria-label="Controles de simulación">
+          <button class="life-icon-button life-primary-action" type="button" data-life-action="play" aria-label="Iniciar" title="Iniciar">
+            <img src="assets/icons/life/play.svg" alt="" />
+          </button>
+          <button class="life-icon-button" type="button" data-life-action="pause" aria-label="Pausar" title="Pausar">
+            <img src="assets/icons/life/pause.svg" alt="" />
+          </button>
+          <button class="life-icon-button" type="button" data-life-action="step" aria-label="Avanzar una generación" title="Avanzar una generación">
+            <img src="assets/icons/life/step-forward.svg" alt="" />
+          </button>
+          <button class="life-icon-button" type="button" data-life-action="randomize" aria-label="Universo aleatorio" title="Universo aleatorio">
+            <img src="assets/icons/life/dices.svg" alt="" />
+          </button>
+          <button class="life-icon-button" type="button" data-life-action="reset" aria-label="Reiniciar semilla" title="Reiniciar semilla">
+            <img src="assets/icons/life/rotate-ccw.svg" alt="" />
+          </button>
+          <button class="life-icon-button" type="button" data-life-action="clear" aria-label="Vaciar universo" title="Vaciar universo">
+            <img src="assets/icons/life/trash-2.svg" alt="" />
+          </button>
+          </div>
+        </div>
+      </form>
+
+      <div class="life-readout" data-life-readout aria-live="off" hidden>
+        <span>GEN <output data-life-generation>000000</output></span>
+        <span><span class="life-population-label">POB</span> <output data-life-population>00000</output></span>
+        <span>B3/S23</span>
+      </div>
+    </div>
   </body>
 </html>

@@ -7,7 +7,6 @@ if (toolbar) {
 
   // [selector, título ES, texto ES, título EN, texto EN]
   const TIPS = [
-    ["[data-life-info-button]", "INFO", "Qué es este juego.", "INFO", "What this game is."],
     ['[data-life-tool="pencil"]', "LÁPIZ", "Dibuja células.", "PENCIL", "Draws cells."],
     ['[data-life-tool="eraser"]', "GOMA", "Borra células.", "ERASER", "Erases cells."],
     ["[data-life-color-trigger]", "COLOR", "El color de las células.", "COLOUR", "The colour of the cells."],

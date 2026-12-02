@@ -2,17 +2,14 @@ import Engine from "./assets/vendor/way-of-life/engine.js";
 
 const stage = document.querySelector("[data-life-stage]");
 const canvas = document.querySelector("[data-life-canvas]");
-const siteHeader = document.querySelector(".site-header");
 
 if (stage && canvas) {
   const context = canvas.getContext("2d", { alpha: false });
   const toolbar = document.querySelector("[data-life-toolbar]");
   const toolbarHandle = document.querySelector("[data-life-drag-handle]");
-  const toolbarBody = document.querySelector("[data-life-toolbar-body]");
-  const infoButton = document.querySelector("[data-life-info-button]");
-  const infoPanel = document.querySelector("[data-life-info-panel]");
-  const minimizeButton = document.querySelector("[data-life-minimize]");
-  const minimizeIcon = document.querySelector("[data-life-minimize-icon]");
+  const closeButton = document.querySelector("[data-life-close]");
+  const launchButton = document.querySelector("[data-life-launch]");
+  const readout = document.querySelector("[data-life-readout]");
   const generationOutput = document.querySelector("[data-life-generation]");
   const populationOutput = document.querySelector("[data-life-population]");
   const seedInput = document.querySelector("[data-life-seed]");
@@ -33,9 +30,6 @@ if (stage && canvas) {
   const playButton = document.querySelector('[data-life-action="play"]');
   const pauseButton = document.querySelector('[data-life-action="pause"]');
   const mobileToolbarQuery = window.matchMedia("(max-width: 560px)");
-  const lifeLabel = (spanish, english) =>
-    document.documentElement.lang === "en" ? english : spanish;
-
   const patterns = {
     acorn: [
       [0, 0],
@@ -106,15 +100,12 @@ if (stage && canvas) {
   let resizeFrame = 0;
   let toolbarDrag = null;
   let toolbarPosition = null;
-  let toolbarMinimized = false;
-  let infoOpen = false;
   let colorSurfacePointer = null;
   let selectedHue = 240;
   let selectedSaturation = 1;
   let selectedValue = 1;
 
   const toolbarStorageKey = "kdl-life-toolbar-position-v4";
-  const toolbarMinimizedStorageKey = "kdl-life-toolbar-minimized-v3";
   const toolbarInset = 8;
   const colorCssCache = new Map();
   const neonCellColor = 0x00ff00;
@@ -196,17 +187,13 @@ if (stage && canvas) {
 
   // El panel se mueve por toda la pantalla de portada, también por encima del menú
   // (cuando el menú queda arriba en pantallas estrechas, el escenario empieza debajo: se permite subir hasta el borde de la página).
-  const toolbarLimits = () => {
-    const stageRect = stage.getBoundingClientRect();
-    const minLeft = Math.min(toolbarInset, toolbarInset - (stageRect.left + window.scrollX));
-    const minTop = Math.min(toolbarInset, toolbarInset - (stageRect.top + window.scrollY));
-    return {
-      minLeft,
-      minTop,
-      maxLeft: Math.max(minLeft, stage.clientWidth - toolbar.offsetWidth - toolbarInset),
-      maxTop: Math.max(minTop, stage.clientHeight - toolbar.offsetHeight - toolbarInset),
-    };
-  };
+  // el panel puede ir a cualquier sitio de la pantalla
+  const toolbarLimits = () => ({
+    minLeft: toolbarInset,
+    minTop: toolbarInset,
+    maxLeft: Math.max(toolbarInset, stage.clientWidth - toolbar.offsetWidth - toolbarInset),
+    maxTop: Math.max(toolbarInset, stage.clientHeight - toolbar.offsetHeight - toolbarInset),
+  });
 
   const setToolbarPosition = (left, top, remember = true) => {
     const { minLeft, minTop, maxLeft, maxTop } = toolbarLimits();
@@ -231,7 +218,7 @@ if (stage && canvas) {
       return;
     }
 
-    if (!toolbarPosition) return;
+    if (!toolbarPosition || toolbar.hidden) return;
     const { minLeft, minTop, maxLeft, maxTop } = toolbarLimits();
     setToolbarPosition(
       minLeft + toolbarPosition.x * (maxLeft - minLeft),
@@ -265,149 +252,14 @@ if (stage && canvas) {
     toolbarPosition = null;
   }
 
-  try {
-    toolbarMinimized = window.localStorage.getItem(toolbarMinimizedStorageKey) === "true";
-  } catch {
-    toolbarMinimized = false;
-  }
-
-  const syncInfoPanelHeight = () => {
-    const bodyHeight = toolbarBody.getBoundingClientRect().height;
-    if (bodyHeight > 0) {
-      toolbar.style.setProperty("--life-toolbar-body-height", `${bodyHeight}px`);
-    }
-  };
-
-  const keepToolbarInBounds = () => {
-    if (toolbarPosition) {
-      applyToolbarPosition();
-      return;
-    }
-
-    const { maxLeft, maxTop } = toolbarLimits();
-    const currentLeft = toolbar.offsetLeft;
-    const currentTop = toolbar.offsetTop;
-    if (currentLeft > maxLeft || currentTop > maxTop) {
-      setToolbarPosition(currentLeft, currentTop, false);
-    }
-  };
-
-  const toolbarAnchor = () => ({
-    left: toolbar.offsetLeft,
-    top: toolbar.offsetTop,
-  });
-
-  const moveToolbarClearOfHeader = () => {
-    // Joan (21.11.2026): el panel tiene que poder ir a cualquier sitio; ahora flota por encima del menú.
-    if (toolbar) return false;
-    if (!siteHeader || getComputedStyle(siteHeader).position !== "fixed") {
-      return false;
-    }
-
-    const toolbarRect = toolbar.getBoundingClientRect();
-    const headerRect = siteHeader.getBoundingClientRect();
-    const overlapsHeader =
-      toolbarRect.left < headerRect.right &&
-      toolbarRect.right > headerRect.left &&
-      toolbarRect.top < headerRect.bottom &&
-      toolbarRect.bottom > headerRect.top;
-
-    if (!overlapsHeader) return false;
-
-    const stageRect = stage.getBoundingClientRect();
-    const { maxLeft, maxTop } = toolbarLimits();
-    const currentLeft = toolbar.offsetLeft;
-    const currentTop = toolbar.offsetTop;
-    const candidates = [
-      {
-        left: headerRect.right - stageRect.left + toolbarInset,
-        top: currentTop,
-      },
-      {
-        left: currentLeft,
-        top: headerRect.bottom - stageRect.top + toolbarInset,
-      },
-    ].filter(({ left, top }) => left <= maxLeft && top <= maxTop);
-
-    const [nearest] = candidates.sort((first, second) => {
-      const firstDistance = Math.hypot(first.left - currentLeft, first.top - currentTop);
-      const secondDistance = Math.hypot(second.left - currentLeft, second.top - currentTop);
-      return firstDistance - secondDistance;
-    });
-
-    const destination = nearest || candidates[0] || {
-      left: headerRect.right - stageRect.left + toolbarInset,
-      top: currentTop,
-    };
-    setToolbarPosition(destination.left, destination.top);
-    return true;
-  };
-
-  const settleToolbarPosition = (anchor = null) => {
-    if (anchor) setToolbarPosition(anchor.left, anchor.top);
-    else keepToolbarInBounds();
-
-    const movedClear = moveToolbarClearOfHeader();
-    if (anchor || movedClear) saveToolbarPosition();
-  };
-
-  const syncToolbarView = (anchor = null) => {
-    if (mobileToolbarQuery.matches) {
-      toolbarBody.hidden = false;
-      infoPanel.hidden = true;
-      infoOpen = false;
-      toolbar.classList.remove("is-minimized");
-      infoButton.setAttribute("aria-expanded", "false");
-      setColorPickerOpen(false);
-      window.requestAnimationFrame(() => applyToolbarPosition());
-      return;
-    }
-
-    toolbarBody.hidden = toolbarMinimized || infoOpen;
-    infoPanel.hidden = !infoOpen;
-    infoButton.setAttribute("aria-expanded", String(infoOpen));
-    toolbar.classList.toggle("is-minimized", toolbarMinimized && !infoOpen);
-
-    const expanded = !toolbarMinimized;
-    const minimizeLabel = expanded
-      ? lifeLabel("Minimizar panel", "Minimise panel")
-      : lifeLabel("Expandir panel", "Expand panel");
-    minimizeButton.setAttribute("aria-expanded", String(expanded));
-    minimizeButton.setAttribute("aria-label", minimizeLabel);
-    minimizeButton.title = minimizeLabel;
-    minimizeIcon.textContent = expanded ? "−" : "+";
+  // la web empieza con el panel cerrado: lo abre el dibujito del planeador, al lado del idioma
+  const setPanelOpen = (open) => {
+    toolbar.hidden = !open;
+    readout.hidden = !open;
+    launchButton.setAttribute("aria-expanded", String(open));
+    document.documentElement.dataset.lifePanel = open ? "open" : "closed";
     setColorPickerOpen(false);
-    window.requestAnimationFrame(() => settleToolbarPosition(anchor));
-  };
-
-  const setToolbarMinimized = (value) => {
-    const anchor = toolbarAnchor();
-    toolbarMinimized = value;
-    infoOpen = false;
-    try {
-      window.localStorage.setItem(toolbarMinimizedStorageKey, String(value));
-    } catch {
-      // The panel remains minimizable when storage is unavailable.
-    }
-    syncToolbarView(anchor);
-  };
-
-  const setInfoOpen = (value) => {
-    const anchor = toolbarAnchor();
-    if (value && toolbarMinimized) {
-      toolbarMinimized = false;
-      try {
-        window.localStorage.setItem(toolbarMinimizedStorageKey, "false");
-      } catch {
-        // The information panel still opens when storage is unavailable.
-      }
-    }
-    if (value) {
-      toolbarBody.hidden = false;
-      syncInfoPanelHeight();
-    }
-    infoOpen = value;
-    syncToolbarView(anchor);
+    if (open) applyToolbarPosition();
   };
 
   const setRunning = (value) => {
@@ -445,7 +297,6 @@ if (stage && canvas) {
     if (!toolbarDrag || event.pointerId !== toolbarDrag.pointerId) return;
     toolbarDrag = null;
     toolbar.classList.remove("is-dragging");
-    moveToolbarClearOfHeader();
     saveToolbarPosition();
     if (toolbarHandle.hasPointerCapture(event.pointerId)) {
       toolbarHandle.releasePointerCapture(event.pointerId);
@@ -455,10 +306,12 @@ if (stage && canvas) {
   toolbarHandle.addEventListener("pointerup", stopToolbarDrag);
   toolbarHandle.addEventListener("pointercancel", stopToolbarDrag);
 
-  infoButton.addEventListener("click", () => setInfoOpen(!infoOpen));
-  minimizeButton.addEventListener("click", () => setToolbarMinimized(!toolbarMinimized));
-  mobileToolbarQuery.addEventListener("change", () => syncToolbarView());
-  window.addEventListener("kdl:languagechange", () => syncToolbarView());
+  launchButton.addEventListener("click", () => setPanelOpen(toolbar.hidden));
+  closeButton.addEventListener("click", () => {
+    setPanelOpen(false);
+    launchButton.focus();
+  });
+  mobileToolbarQuery.addEventListener("change", applyToolbarPosition);
 
   const setHardEdges = () => {
     engine.loopCurrentState = function clearGhostCells() {
@@ -942,9 +795,9 @@ if (stage && canvas) {
     if (event.key === "Escape" && !colorPicker.hidden) {
       setColorPickerOpen(false);
       colorTrigger.focus();
-    } else if (event.key === "Escape" && infoOpen) {
-      setInfoOpen(false);
-      infoButton.focus();
+    } else if (event.key === "Escape" && !toolbar.hidden) {
+      setPanelOpen(false);
+      launchButton.focus();
     }
   });
 
@@ -968,9 +821,7 @@ if (stage && canvas) {
         const widthChanged = Math.abs(canvas.clientWidth - lastCanvasWidth) > 2;
         const heightChanged = Math.abs(canvas.clientHeight - lastCanvasHeight) > 2;
         if (widthChanged || heightChanged) resizeUniverse();
-        syncInfoPanelHeight();
         applyToolbarPosition();
-        if (moveToolbarClearOfHeader()) saveToolbarPosition();
       });
     });
     resizeObserver.observe(stage);
@@ -987,9 +838,7 @@ if (stage && canvas) {
 
   syncSelectedColor();
   rebuildUniverse();
-  syncInfoPanelHeight();
-  syncToolbarView();
-  applyToolbarPosition();
+  setPanelOpen(false);
   // arranca sola nada más entrar (salvo que el dispositivo pida no mover cosas)
   setRunning(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   lastStepAt = performance.now();

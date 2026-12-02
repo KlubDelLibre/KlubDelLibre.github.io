@@ -1382,9 +1382,13 @@ blockquote {
   outline: 0;
 }
 
-/* fuera de la portada se esconden los mandos del Juego de la Vida */
-.has-views[data-view="section"] :is(.life-toolbar, .life-readout, .life-tip) {
-  visibility: hidden;
+/* la parte vacía de la página deja pasar los clics al universo del fondo */
+.has-views main {
+  pointer-events: none;
+}
+
+.has-views main > :not(.hero) {
+  pointer-events: auto;
 }
 
 /* el contenido, centrado en su parte de la pantalla; si no cabe, empieza arriba y se desliza */
@@ -1516,17 +1520,8 @@ html[data-theme="neon"] .site-footer {
     margin: 1.2rem 1.15rem 0.4rem;
   }
 
-  /* la portada sigue viva debajo, pero no se ve ni ocupa sitio */
   .has-views[data-view="section"] .hero {
-    position: fixed;
-    top: 0;
-    left: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
-
-  .has-views .life-canvas {
-    visibility: visible;
+    display: none;
   }
 
   .has-views main > section.is-view:not(.hero) {

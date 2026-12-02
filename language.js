@@ -46,33 +46,9 @@
       selector: "[data-life-drag-handle]",
       attrs: { title: "Drag panel" },
     },
-    {
-      selector: "[data-life-info-button]",
-      attrs: { title: "About the Game of Life" },
-    },
-    {
-      selector: "[data-life-minimize]",
-      attrs: {
-        "aria-label": "Minimise panel",
-        title: "Minimise panel",
-      },
-    },
-    {
-      selector: "[data-life-info-panel]",
-      attrs: { "aria-label": "About the Game of Life" },
-    },
-    {
-      selector: "[data-life-info-panel] p:nth-child(1)",
-      text: "The Game of Life was devised in 1970 by British mathematician John Horton Conway. It has no players: it is a cellular automaton in which each cell lives or dies according to the state of its eight neighbours.",
-    },
-    {
-      selector: "[data-life-info-panel] p:nth-child(2)",
-      text: "This website faithfully borrows its classic B3/S23 rules. A cell is born with three neighbours, survives with two or three, and disappears in every other case. Minimal rules give rise to stable forms, cycles, moving patterns and structures capable of self-replication.",
-    },
-    {
-      selector: "[data-life-info-panel] p:nth-child(3)",
-      text: "This is where its strangeness lies: it suggests that life, depending on how we understand it, could be a succession of organisms replicating and transforming within a universe governed by preset rules. Conway turned a grid into an experiment about the boundaries of our existence and a question that remains open: what is life?",
-    },
+    { selector: ".life-toolbar-name", text: "GAME OF LIFE" },
+    { selector: "[data-life-launch]", attrs: { "aria-label": "Game of Life", title: "Game of Life" } },
+    { selector: "[data-life-close]", attrs: { "aria-label": "Close panel", title: "Close panel" } },
     {
       selector: ".life-tool-row",
       attrs: { "aria-label": "Drawing tools" },
@@ -372,8 +348,6 @@
     "neon.enable": "Enable dark neon mode",
     "neon.disable": "Disable dark neon mode",
     "neon.return": "Return to light mode",
-    "life.minimise": "Minimise panel",
-    "life.expand": "Expand panel",
     "arena.untitled": "Untitled archive item",
     "arena.file": "File",
     "arena.link": "Link",

@@ -19,12 +19,49 @@
   --life-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+/* capa del panel: ocupa la pantalla pero deja pasar los clics */
 .life-stage {
-  position: absolute;
+  position: fixed;
   inset: 0;
-  z-index: auto;
-  overflow: visible;
-  background: var(--paper);
+  z-index: 20;
+  pointer-events: none;
+}
+
+.life-stage > * {
+  pointer-events: auto;
+}
+
+.life-stage > [hidden] {
+  display: none;
+}
+
+/* el botón que abre el panel: un planeador de cinco células */
+.life-launch {
+  flex: none;
+  margin: 0;
+  padding: 0.2rem;
+  border: 0;
+  border-radius: 0;
+  appearance: none;
+  background: transparent;
+  color: var(--link-blue);
+  cursor: pointer;
+}
+
+.life-launch svg {
+  display: block;
+  width: 0.8rem;
+  height: 0.8rem;
+  fill: currentcolor;
+}
+
+.life-launch:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  background: var(--link-blue);
+  color: var(--paper);
+}
+
+.life-toolbar-name {
+  padding-left: 0.1rem;
 }
 
 /* el universo ocupa toda la pantalla y sigue vivo por debajo de cualquier sección */
@@ -103,7 +140,6 @@
   justify-content: space-between;
 }
 
-.life-title-button,
 .life-title-icon-button {
   height: 1.3rem;
   margin: 0;
@@ -121,10 +157,6 @@
     transform 120ms var(--life-ease);
 }
 
-.life-title-button {
-  padding: 0 0.6rem;
-}
-
 .life-title-icon-button {
   width: 1.3rem;
   display: grid;
@@ -133,57 +165,15 @@
   line-height: 1;
 }
 
-.life-title-button:hover,
-.life-title-button:focus-visible,
 .life-title-icon-button:hover,
 .life-title-icon-button:focus-visible {
   background: var(--life-fill-hover);
   color: var(--life-ui);
 }
 
-.life-title-button[aria-expanded="true"] {
-  background: var(--life-ui);
-  color: var(--paper);
-}
-
-.life-title-button:active,
 .life-title-icon-button:active,
 .life-icon-button:active:not(:disabled) {
   transform: scale(0.94);
-}
-
-.life-info-panel {
-  width: 100%;
-  height: var(--life-toolbar-body-height, 39rem);
-  overflow: auto;
-  padding: 0.6rem 0.7rem 0.7rem;
-  border-radius: 0 0 var(--life-radius) var(--life-radius);
-  background: transparent;
-  color: var(--life-ui);
-  font-family: var(--font-text);
-  font-variant-numeric: tabular-nums;
-  font-size: 0.74rem;
-  line-height: 1.35;
-  letter-spacing: 0;
-  overscroll-behavior: contain;
-}
-
-.life-info-panel[hidden],
-.life-toolbar-body[hidden] {
-  display: none;
-}
-
-.life-info-panel p {
-  margin: 0 0 0.65rem;
-}
-
-.life-info-panel p:last-child {
-  margin-bottom: 0;
-}
-
-.life-toolbar.is-minimized .life-toolbar-title {
-  border-bottom-color: transparent;
-  border-radius: var(--life-radius);
 }
 
 .life-toolbar-body {
@@ -261,7 +251,6 @@
 }
 
 .life-icon-button:focus-visible,
-.life-title-button:focus-visible,
 .life-title-icon-button:focus-visible,
 .life-color-trigger:focus-visible,
 .life-field select:focus-visible,
@@ -543,7 +532,7 @@
 .life-readout {
   position: absolute;
   right: 0.85rem;
-  bottom: 0.85rem;
+  bottom: 3.9rem;
   z-index: 4;
   display: flex;
   gap: 0.8rem;
@@ -633,8 +622,18 @@
   }
 
   .life-readout {
-    right: 0.85rem;
-    bottom: 0.85rem;
+    display: none;
+  }
+}
+
+/* en pantallas táctiles estrechas solo se dibuja con el panel abierto; si no, estorbaría al deslizar */
+@media (max-width: 920px) {
+  .life-canvas {
+    pointer-events: none;
+  }
+
+  html[data-life-panel="open"] .life-canvas {
+    pointer-events: auto;
   }
 }
 
@@ -642,16 +641,16 @@
 @media (max-width: 560px) {
   .life-toolbar {
     width: auto;
-    top: 0.65rem;
+    top: auto;
     right: auto;
+    bottom: 0.65rem;
     left: 50%;
     transform: translateX(-50%);
     border-radius: 0;
     font-size: 0.7rem;
   }
 
-  .life-toolbar-title,
-  .life-info-panel {
+  .life-toolbar-title {
     display: none;
   }
 
@@ -696,7 +695,8 @@
 
   .life-color-picker {
     position: absolute;
-    top: calc(var(--life-control) + 0.85rem);
+    top: auto;
+    bottom: calc(var(--life-control) + 0.85rem);
     left: 50%;
     right: auto;
     width: min(17rem, calc(100vw - 2rem));
@@ -726,11 +726,6 @@ html[data-theme="neon"] body.life-page {
   --life-shadow:
     0 0 0 0.5px rgb(0 255 0 / 35%),
     0 12px 32px rgb(0 0 0 / 60%);
-}
-
-html[data-theme="neon"] .life-title-button[aria-expanded="true"] {
-  background: #00ff00;
-  color: #000000;
 }
 
 html[data-theme="neon"] .life-icon-button img {
