@@ -114,7 +114,7 @@
     { selector: ".life-population-label", text: "POP" },
     {
       selector: ".hero-wordmark",
-      attrs: { alt: "KDL. Reading groups, research and collective creation. Back to home" },
+      attrs: { alt: "KDL, Klub del Libre. Back to home" },
     },
     {
       selector: ".manifesto-unified",
