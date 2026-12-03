@@ -470,6 +470,11 @@ main {
   color: var(--paper);
 }
 
+/* manifiesto: desde «Asistimos al amanecer…» hasta el final, en cursiva (en los tres idiomas) */
+.manifesto-copy > p:nth-of-type(n + 3) {
+  font-style: italic;
+}
+
 .curation .prose strong {
   color: inherit;
   font-weight: 400;
