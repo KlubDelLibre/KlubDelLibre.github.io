@@ -1,20 +1,21 @@
 // Fichas de ayuda del panel del Juego de la Vida: al pasar el ratón (o enfocar con el teclado)
-// por cada opción aparece una explicación de muy pocas palabras al lado del panel. Textos en castellano e inglés.
+// por cada opción aparece una explicación de muy pocas palabras al lado del panel. Textos en castellano, inglés y catalán.
 const toolbar = document.querySelector("[data-life-toolbar]");
 
 if (toolbar) {
-  const en = () => document.documentElement.lang === "en";
+  // dónde empieza cada idioma dentro de una ficha
+  const columns = { es: 1, en: 3, ca: 5 };
 
-  // [selector, título ES, texto ES, título EN, texto EN]
+  // [selector, título ES, texto ES, título EN, texto EN, título CA, texto CA]
   const TIPS = [
-    ['[data-life-tool="pencil"]', "LÁPIZ", "Dibuja células.", "PENCIL", "Draws cells."],
-    ['[data-life-tool="eraser"]', "GOMA", "Borra células.", "ERASER", "Erases cells."],
-    ["[data-life-color-trigger]", "COLOR", "El color de las células.", "COLOUR", "The colour of the cells."],
-    ['[data-life-action="play"]', "INICIAR", "Lo pone en marcha.", "START", "Sets it going."],
-    ['[data-life-action="pause"]', "PAUSAR", "Lo para.", "PAUSE", "Stops it."],
-    ['[data-life-action="randomize"]', "ALEATORIO", "Llena de células al azar.", "RANDOM", "Fills with random cells."],
-    ['[data-life-action="reset"]', "REINICIAR", "Vuelve al principio.", "RESET", "Back to the start."],
-    ['[data-life-action="clear"]', "VACIAR", "Lo borra todo.", "CLEAR", "Erases everything."],
+    ['[data-life-tool="pencil"]', "LÁPIZ", "Dibuja células.", "PENCIL", "Draws cells.", "LLAPIS", "Dibuixa cèl·lules."],
+    ['[data-life-tool="eraser"]', "GOMA", "Borra células.", "ERASER", "Erases cells.", "GOMA", "Esborra cèl·lules."],
+    ["[data-life-color-trigger]", "COLOR", "El color de las células.", "COLOUR", "The colour of the cells.", "COLOR", "El color de les cèl·lules."],
+    ['[data-life-action="play"]', "INICIAR", "Lo pone en marcha.", "START", "Sets it going.", "INICIAR", "El posa en marxa."],
+    ['[data-life-action="pause"]', "PAUSAR", "Lo para.", "PAUSE", "Stops it.", "PAUSAR", "L'atura."],
+    ['[data-life-action="randomize"]', "ALEATORIO", "Llena de células al azar.", "RANDOM", "Fills with random cells.", "ALEATORI", "Omple de cèl·lules a l'atzar."],
+    ['[data-life-action="reset"]', "REINICIAR", "Vuelve al principio.", "RESET", "Back to the start.", "REINICIAR", "Torna al principi."],
+    ['[data-life-action="clear"]', "VACIAR", "Lo borra todo.", "CLEAR", "Erases everything.", "BUIDAR", "Ho esborra tot."],
   ];
 
   const tip = document.createElement("div");
@@ -36,10 +37,10 @@ if (toolbar) {
   };
 
   const fill = (entry) => {
-    const english = en();
+    const column = columns[document.documentElement.lang] || columns.es;
     tip.replaceChildren();
-    add(tip, "span", "life-tip-title", english ? entry[3] : entry[1]);
-    add(tip, "p", "", english ? entry[4] : entry[2]);
+    add(tip, "span", "life-tip-title", entry[column]);
+    add(tip, "p", "", entry[column + 1]);
   };
 
   const place = (target) => {

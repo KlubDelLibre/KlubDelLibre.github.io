@@ -212,7 +212,7 @@
     { selector: "#en-curso h2", text: "Open enrolment 2027" },
     {
       selector: "#en-curso .archive-intro .prose p",
-      html: 'These cycles are open for 2027. You can request a place directly through the call that interests you and <a class="inline-button" href="https://ig.me/m/klub.del.libre" target="_blank" rel="noopener noreferrer">propose a cycle</a>.',
+      html: 'These cycles are open for 2027. You can request a place in the call that interests you or <a class="inline-button is-last" href="https://ig.me/m/klub.del.libre" target="_blank" rel="noopener noreferrer">propose a cycle</a>.',
     },
     { selector: "#en-curso .cycle-register", attrs: { "aria-label": "Cycles currently open for enrolment" } },
     { selector: "#en-curso .cycle-register-row:nth-child(1) h3", text: "Solarpunk and common futures" },
@@ -254,7 +254,7 @@
     { selector: "#curaduria h2", text: "Curation - Connecting ideas, practices and infrastructures" },
     {
       selector: "#curaduria .archive-intro .prose p:nth-child(1)",
-      html: 'We understand curation as a practice of shared orientation. We select and connect tools, interventions, initiatives and experiments, and we use <a class="inline-button" href="https://www.are.na/klub-del-libre-research-creation" target="_blank" rel="noopener noreferrer">Are.na</a> as the public infrastructure for this memory.',
+      html: 'We understand curation as a practice of shared orientation. We select and connect tools, interventions, initiatives and experiments; and we use <a class="inline-button" href="https://www.are.na/klub-del-libre-research-creation" target="_blank" rel="noopener noreferrer">Are.na</a> as the public infrastructure for this memory.',
     },
     { selector: "[data-arena-strip]", attrs: { "aria-label": "KDL curation on Are.na" } },
     { selector: "[data-arena-status]", text: "Loading Are.na…" },
@@ -323,6 +323,92 @@
     { selector: ".jornadas-back", text: "← Back to the record" },
   ];
 
+  const cyclePhase = (number, title, summary, readings) => {
+    const base = `.cycle-phase:nth-child(${number})`;
+    return [
+      { selector: `${base} .card-label`, text: `Phase 0${number}` },
+      { selector: `${base} h3`, text: title },
+      { selector: `${base} .phase-body > p`, text: summary },
+      ...readings.flatMap(([name, source], index) => [
+        { selector: `${base} .cycle-reading-list li:nth-child(${index + 1}) span`, html: name },
+        { selector: `${base} .cycle-reading-list li:nth-child(${index + 1}) small`, text: source },
+      ]),
+    ];
+  };
+
+  const cycleEntries = [
+    {
+      selector: 'meta[name="description"]',
+      attrs: { content: "Archive of KLUB DEL LIBRE's inaugural cycle: accelerationism and common futures." },
+    },
+    { selector: "title", text: "Cycle 01 — Accelerationism and common futures — KLUB DEL LIBRE" },
+    { selector: ".skip-link", text: "Skip to content" },
+    { selector: ".cycle-page-header > a", text: "← Back to the cycle archive" },
+    { selector: ".cycle-detail-heading .card-label", text: "Cycle 01 · 2026" },
+    { selector: ".cycle-detail-heading h1", text: "Inaugural cycle: accelerationism and common futures" },
+    {
+      selector: ".cycle-detail-heading > p:nth-of-type(2)",
+      text: "An introductory journey to place the contemporary technopolitical mutation within an intelligible trajectory and to rehearse strategies capable of making the futures we desire more likely.",
+    },
+    { selector: ".cycle-foundation .card-label", text: "Core book" },
+    { selector: ".cycle-foundation h3", html: "<em>Accelerationism: Strategies for a Transition towards Post-Capitalism</em>" },
+    { selector: ".cycle-foundation > p:nth-of-type(2)", text: "Armen Avanessian and Mauro Reis (eds.), 2017." },
+    {
+      selector: ".cycle-foundation > p:nth-of-type(3)",
+      text: "The anthology brings together debates on capitalism and technics, the reorganisation of the economy, the crisis of political imagination and possible emancipatory paths through technological development.",
+    },
+    ...cyclePhase(
+      1,
+      "Folk archaeology",
+      "Tracing an exhausted present in popular culture alongside Fisher and Noys: there the first interruptions of late capitalism appear.",
+      [
+        ["A social and psychic revolution of almost inconceivable magnitude: popular culture's interrupted accelerationist dreams", "Mark Fisher · 2013 · 14 pp."],
+        ["Dance and die: obsolescence and acceleration", "Benjamin Noys · 2014 · 20 pp."],
+      ],
+    ),
+    ...cyclePhase(
+      2,
+      "Body and capital",
+      "A transversal reading of the state of things, inside and outside bodies, drawing on the accelerationist manifesto and Berardi's somatic critique.",
+      [
+        ["Manifesto for an accelerationist politics <em>(first half)</em>", "Alex Williams and Nick Srnicek · 2013 · 16 pp."],
+        ["Accelerationism questioned from the point of view of the body", "Franco “Bifo” Berardi · 2013 · 8 pp."],
+      ],
+    ),
+    ...cyclePhase(
+      3,
+      "Sketching the programme",
+      "Imagining the accelerationist programme and exploring its conflicts of subject, scale and composition alongside Negri, Terranova, Srnicek and Williams.",
+      [
+        ["Manifesto for an accelerationist politics <em>(second half)</em>", "Alex Williams and Nick Srnicek · 2013 · 16 pp."],
+        ["Reflections on the “Manifesto for an accelerationist politics”", "Antonio Negri · 2014 · 14 pp."],
+        ["Red Stack Attack! Algorithms, capital and the automation of the common", "Tiziana Terranova · 2014 · 20 pp."],
+      ],
+    ),
+    ...cyclePhase(
+      4,
+      "Futures",
+      "An imaginative turn towards post-industrialism and Promethean xenofeminism, turning bodies and identities into a terrain for political design.",
+      [
+        ["Postcapitalism will be postindustrial", "Nick Srnicek · 2014 · 6 pp."],
+        ["Xenofeminism: a politics for alienation", "Laboria Cuboniks · 2015 · 18 pp."],
+      ],
+    ),
+    ...cyclePhase(
+      5,
+      "Training and commitment",
+      "An open ending that confronts Prometheanism with its critiques and understands learning as a practice of elaborating, twisting and renouncing ideas.",
+      [
+        ["Prometheanism and its critics", "Ray Brassier · 2014 · 20 pp."],
+        ["The labor of the inhuman", "Reza Negarestani · 2014 · 46 pp."],
+      ],
+    ),
+    {
+      selector: ".cycle-page-footer p",
+      html: '<a href="../../#ciclos">Back to the cycle archive</a>. The content of this website is under the <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en" target="_blank" rel="noopener noreferrer">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International licence</a>.',
+    },
+  ];
+
   const dynamicEnglish = {
     "neon.enable": "Enable dark neon mode",
     "neon.disable": "Disable dark neon mode",
@@ -338,67 +424,69 @@
   const pageEntries = {
     main: mainEntries,
     jornadas: jornadasEntries,
+    cycle: cycleEntries,
   };
 
+  // el castellano es lo que ya está escrito en la página; el catalán viene de language-ca.js
+  const catalan = window.KDLCatalan || { pages: {}, dynamic: {} };
   const page = document.body.dataset.page || "main";
-  const entries = pageEntries[page] || [];
-  const records = [];
+  const translations = {
+    en: { name: "[ENGLISH]", label: "Switch the website to English", entries: pageEntries[page] || [], dynamic: dynamicEnglish },
+    ca: { name: "[CATALÀ]", label: "Canvia la web al català", entries: catalan.pages[page] || [], dynamic: catalan.dynamic },
+  };
+  const originals = new Map();
   let currentLanguage = "es";
 
-  entries.forEach((entry) => {
-    document.querySelectorAll(entry.selector).forEach((element) => {
-      const originalAttributes = {};
-      Object.keys(entry.attrs || {}).forEach((name) => {
-        originalAttributes[name] = element.getAttribute(name);
-      });
-
-      records.push({
-        element,
-        entry,
-        originalText: element.textContent,
-        originalHtml: element.innerHTML,
-        originalAttributes,
+  // se guarda el original de todo lo que algún idioma cambia y, de paso, qué elementos toca cada uno
+  Object.values(translations).forEach((translation) => {
+    translation.records = [];
+    translation.entries.forEach((entry) => {
+      document.querySelectorAll(entry.selector).forEach((element) => {
+        const original = originals.get(element) || { html: null, attrs: {} };
+        if (Object.hasOwn(entry, "html") || Object.hasOwn(entry, "text")) original.html = element.innerHTML;
+        Object.keys(entry.attrs || {}).forEach((name) => {
+          original.attrs[name] = element.getAttribute(name);
+        });
+        originals.set(element, original);
+        translation.records.push({ element, entry });
       });
     });
   });
 
-  const translate = (key, spanishFallback = "") => {
-    if (currentLanguage !== "en") return spanishFallback;
-    return dynamicEnglish[key] || spanishFallback;
-  };
+  const translate = (key, spanishFallback = "") =>
+    translations[currentLanguage]?.dynamic[key] || spanishFallback;
 
   const applyLanguage = (language, remember = true) => {
-    currentLanguage = language === "en" ? "en" : "es";
+    currentLanguage = Object.hasOwn(translations, language) ? language : "es";
     document.documentElement.lang = currentLanguage;
     document.body.classList.toggle("is-english", currentLanguage === "en");
+    document.body.classList.toggle("is-catalan", currentLanguage === "ca");
 
-    records.forEach(({ element, entry, originalText, originalHtml, originalAttributes }) => {
-      if (currentLanguage === "en") {
-        if (Object.hasOwn(entry, "html")) element.innerHTML = entry.html;
-        else if (Object.hasOwn(entry, "text")) element.textContent = entry.text;
-
-        Object.entries(entry.attrs || {}).forEach(([name, value]) => {
-          element.setAttribute(name, value);
-        });
-      } else {
-        if (Object.hasOwn(entry, "html")) element.innerHTML = originalHtml;
-        else if (Object.hasOwn(entry, "text")) element.textContent = originalText;
-
-        Object.entries(originalAttributes).forEach(([name, value]) => {
-          if (value === null) element.removeAttribute(name);
-          else element.setAttribute(name, value);
-        });
-      }
+    originals.forEach(({ html, attrs }, element) => {
+      if (html !== null) element.innerHTML = html;
+      Object.entries(attrs).forEach(([name, value]) => {
+        if (value === null) element.removeAttribute(name);
+        else element.setAttribute(name, value);
+      });
     });
 
+    (translations[currentLanguage]?.records || []).forEach(({ element, entry }) => {
+      if (Object.hasOwn(entry, "html")) element.innerHTML = entry.html;
+      else if (Object.hasOwn(entry, "text")) element.textContent = entry.text;
+
+      Object.entries(entry.attrs || {}).forEach(([name, value]) => {
+        element.setAttribute(name, value);
+      });
+    });
+
+    // cada botón ofrece su idioma; el del idioma que se está viendo devuelve al castellano
     document.querySelectorAll("[data-language-toggle]").forEach((button) => {
-      const englishActive = currentLanguage === "en";
-      button.textContent = englishActive ? "[ESPAÑOL]" : "[ENGLISH]";
-      button.setAttribute(
-        "aria-label",
-        englishActive ? "Cambiar la web a español" : "Switch the website to English",
-      );
-      button.setAttribute("aria-pressed", String(englishActive));
+      const translation = translations[button.dataset.languageToggle];
+      const active = button.dataset.languageToggle === currentLanguage;
+      button.textContent = active ? "[ESPAÑOL]" : translation.name;
+      button.setAttribute("aria-label", active ? "Cambiar la web a español" : translation.label);
+      button.lang = active ? "es" : button.dataset.languageToggle;
+      button.setAttribute("aria-pressed", String(active));
     });
 
     if (remember) {
@@ -433,7 +521,8 @@
 
   document.querySelectorAll("[data-language-toggle]").forEach((button) => {
     button.addEventListener("click", () => {
-      applyLanguage(currentLanguage === "en" ? "es" : "en");
+      const language = button.dataset.languageToggle;
+      applyLanguage(currentLanguage === language ? "es" : language);
     });
   });
 })();

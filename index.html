@@ -24,8 +24,8 @@
     />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
-    <link rel="stylesheet" href="style.css?v=20261203a" />
-    <link rel="stylesheet" href="life.css?v=20261202v" />
+    <link rel="stylesheet" href="style.css?v=20261203b" />
+    <link rel="stylesheet" href="life.css?v=20261203b" />
     <link rel="icon" type="image/png" href="assets/img/favicon/favicon-96x96.png" sizes="96x96" media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon/favicon.svg" media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon/favicon-dark.svg" media="(prefers-color-scheme: dark)" />
@@ -34,10 +34,11 @@
     <link rel="manifest" href="assets/img/favicon/site.webmanifest" />
     <title>KLUB DEL LIBRE — Lectura, Investigación y Creación Colectiva —</title>
     <script>document.documentElement.classList.add("has-views");</script>
-    <script src="language.js?v=20261203a" defer></script>
-    <script src="script.js?v=20261202s" defer></script>
+    <script src="language-ca.js?v=20261203b" defer></script>
+    <script src="language.js?v=20261203b" defer></script>
+    <script src="script.js?v=20261203b" defer></script>
     <script type="module" src="life.js?v=20261203a"></script>
-    <script src="life-tips.js?v=20261202v" defer></script>
+    <script src="life-tips.js?v=20261203b" defer></script>
   </head>
   <body class="life-page" data-page="main">
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -78,6 +79,9 @@
         <path d="M4 0h3v3H4zM8 4h3v3H8zM0 8h3v3H0zM4 8h3v3H4zM8 8h3v3H8z" />
       </svg>
     </button>
+
+    <!-- portada: «dibuja», hecho de casillas como el planeador del botón (lo pinta script.js) -->
+    <svg class="draw-hint" data-draw-hint role="img" shape-rendering="crispEdges"></svg>
 
     <main id="contenido">
       <section class="hero" id="inicio">
@@ -188,9 +192,9 @@
           </div>
           <div class="prose">
             <p>
-              Estos son los ciclos abiertos para 2027. Podéis solicitar la plaza directamente
-              desde la convocatoria que os interese y
-              <a class="inline-button" href="https://ig.me/m/klub.del.libre" target="_blank" rel="noopener noreferrer">proponer un ciclo</a>.
+              Estos son los ciclos abiertos para 2027. Podéis solicitar la plaza en la
+              convocatoria que os interese o
+              <a class="inline-button is-last" href="https://ig.me/m/klub.del.libre" target="_blank" rel="noopener noreferrer">proponer un ciclo</a>.
             </p>
           </div>
         </div>
@@ -304,7 +308,7 @@
           <div class="prose">
             <p>
               Entendemos la curaduría como una práctica de orientación compartida. Seleccionamos
-              y conectamos herramientas, intervenciones, iniciativas y experimentos, y usamos
+              y conectamos herramientas, intervenciones, iniciativas y experimentos; y usamos
               <a class="inline-button" href="https://www.are.na/klub-del-libre-research-creation" target="_blank" rel="noopener noreferrer">Are.na</a>
               como infraestructura pública de esa memoria.
             </p>
@@ -326,7 +330,10 @@
 
       <footer class="site-footer">
         <div class="footer-tools">
-          <button class="language-toggle" type="button" data-language-toggle aria-pressed="false">[ENGLISH]</button>
+          <div class="language-toggles">
+            <button class="language-toggle" type="button" data-language-toggle="ca" aria-pressed="false">[CATALÀ]</button>
+            <button class="language-toggle" type="button" data-language-toggle="en" aria-pressed="false">[ENGLISH]</button>
+          </div>
           <button
             class="neon-toggle"
             type="button"

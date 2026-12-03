@@ -74,6 +74,22 @@
   color: var(--link-blue);
 }
 
+/* portada: «dibuja», en medio de la mitad derecha; deja pasar los clics */
+.draw-hint {
+  position: fixed;
+  top: 50%;
+  left: 75%;
+  z-index: 4;
+  display: none;
+  transform: translate(-50%, -50%);
+  fill: var(--link-blue);
+  pointer-events: none;
+}
+
+html[data-view="home"] .draw-hint {
+  display: block;
+}
+
 /* el universo ocupa toda la pantalla y sigue vivo por debajo de cualquier sección */
 .life-canvas {
   position: fixed;

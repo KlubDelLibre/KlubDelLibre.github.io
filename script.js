@@ -1,7 +1,8 @@
 const i18nText = (key, spanishFallback) => window.KDLI18n?.t(key, spanishFallback) || spanishFallback;
-const englishActive = () => window.KDLI18n?.language === "en";
+const activeLanguage = () => window.KDLI18n?.language || "es";
 const titleTexts = {
   es: "KLUB DEL LIBRE — Lectura, Investigación y Creación Colectiva —",
+  ca: "KLUB DEL LIBRE — Lectura, Recerca i Creació Col·lectiva —",
   en: "KLUB DEL LIBRE — Reading, Research and Collective Creation —",
 };
 let titleText = titleTexts.es;
@@ -9,7 +10,7 @@ let titleTrack = `${titleText}${" ".repeat(24)}`;
 let titleOffset = 0;
 
 const setTitleLanguage = () => {
-  titleText = englishActive() ? titleTexts.en : titleTexts.es;
+  titleText = titleTexts[activeLanguage()];
   titleTrack = `${titleText}${" ".repeat(24)}`;
   titleOffset = 0;
   document.title = titleText;
@@ -173,9 +174,66 @@ document.querySelectorAll("[data-file-download]").forEach((link) => {
   });
 });
 
+// «dibuja» con casillas: cada letra es una rejilla, como en un reloj digital; las curvas son casillas que se tocan por la esquina
+const drawHint = document.querySelector("[data-draw-hint]");
+
+if (drawHint) {
+  const words = { es: "dibuja", ca: "dibuixa", en: "draw" };
+  // ocho filas por letra: dos de palo alto, cuatro de cuerpo y dos de palo bajo
+  const glyphs = {
+    a: ["....", "....", ".###", "#..#", "#..#", ".###", "....", "...."],
+    b: ["#...", "#...", "###.", "#..#", "#..#", "###.", "....", "...."],
+    d: ["...#", "...#", ".###", "#..#", "#..#", ".###", "....", "...."],
+    i: ["#", ".", "#", "#", "#", "#", ".", "."],
+    j: [".#", "..", ".#", ".#", ".#", ".#", ".#", "#."],
+    r: ["...", "...", "#.#", "##.", "#..", "#..", "...", "..."],
+    u: ["....", "....", "#..#", "#..#", "#..#", ".###", "....", "...."],
+    w: [".....", ".....", "#...#", "#.#.#", "#.#.#", ".#.#.", ".....", "....."],
+    x: ["....", "....", "#..#", ".##.", ".##.", "#..#", "....", "...."],
+  };
+  const pitch = 3;
+  const cell = 2;
+
+  const paintDrawHint = () => {
+    const word = words[window.KDLI18n?.language] || words.es;
+    let column = 0;
+    let path = "";
+
+    [...word].forEach((letter) => {
+      const grid = glyphs[letter];
+      grid.forEach((line, row) => {
+        [...line].forEach((mark, index) => {
+          if (mark === "#") path += `M${(column + index) * pitch} ${row * pitch}h${cell}v${cell}h-${cell}z`;
+        });
+      });
+      column += grid[0].length + 1;
+    });
+
+    const width = (column - 1) * pitch;
+    const height = 8 * pitch;
+    const shape = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    shape.setAttribute("d", path);
+    drawHint.setAttribute("viewBox", `0 0 ${width} ${height}`);
+    drawHint.setAttribute("width", width);
+    drawHint.setAttribute("height", height);
+    drawHint.setAttribute("aria-label", word);
+    drawHint.replaceChildren(shape);
+  };
+
+  paintDrawHint();
+  window.addEventListener("kdl:languagechange", paintDrawHint);
+}
+
 const arenaStrip = document.querySelector("[data-arena-strip]");
 
 if (arenaStrip) {
+  const arenaKind = (type) =>
+    type === "Attachment"
+      ? i18nText("arena.file", "Archivo")
+      : type === "Link"
+        ? i18nText("arena.link", "Enlace")
+        : type || i18nText("arena.block", "Bloque");
+
   const createArenaCard = (block) => {
     const card = document.createElement("a");
     const media = document.createElement("span");
@@ -183,12 +241,6 @@ if (arenaStrip) {
     const title = document.createElement("span");
     const blockTitle = block.title || block.source?.title || i18nText("arena.untitled", "Archivo sin título");
     const imageSource = block.image?.small?.src || block.image?.src;
-    const blockKind =
-      block.type === "Attachment"
-        ? i18nText("arena.file", "Archivo")
-        : block.type === "Link"
-          ? i18nText("arena.link", "Enlace")
-          : block.type || i18nText("arena.block", "Bloque");
 
     card.className = "arena-card";
     card.href = `https://www.are.na/block/${encodeURIComponent(block.id)}`;
@@ -209,11 +261,8 @@ if (arenaStrip) {
       image.draggable = false;
       media.append(image);
     } else {
-      media.textContent = blockKind;
-      media.dataset.arenaKindEs =
-        block.type === "Attachment" ? "Archivo" : block.type === "Link" ? "Enlace" : block.type || "Bloque";
-      media.dataset.arenaKindEn =
-        block.type === "Attachment" ? "File" : block.type === "Link" ? "Link" : block.type || "Block";
+      media.textContent = arenaKind(block.type);
+      media.dataset.arenaKind = block.type || "";
     }
 
     copy.className = "arena-card-copy";
@@ -460,8 +509,8 @@ if (arenaStrip) {
       );
     });
 
-    document.querySelectorAll("[data-arena-kind-es]").forEach((media) => {
-      media.textContent = englishActive() ? media.dataset.arenaKindEn : media.dataset.arenaKindEs;
+    document.querySelectorAll("[data-arena-kind]").forEach((media) => {
+      media.textContent = arenaKind(media.dataset.arenaKind);
     });
 
     document.querySelectorAll('[data-arena-status][data-arena-state="unavailable"]').forEach((status) => {

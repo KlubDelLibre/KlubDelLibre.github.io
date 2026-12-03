@@ -140,9 +140,16 @@ a:focus-visible {
 /* idioma y modo neón, justo encima del texto del pie */
 .footer-tools {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   gap: 0.6rem;
   padding-bottom: 0.6rem;
+}
+
+/* un idioma encima de otro */
+.language-toggles {
+  display: grid;
+  justify-items: start;
+  gap: 0.2rem;
 }
 
 .language-toggle {
@@ -435,6 +442,11 @@ main {
   white-space: nowrap;
 }
 
+/* cuando el botón cierra la frase, un poco de aire antes del punto */
+.inline-button.is-last {
+  margin-right: 0.2em;
+}
+
 /* el mismo botón dentro de una frase: más bajo, para no abrir el interlineado */
 .inline-button {
   margin-block: -0.3em;
@@ -592,7 +604,7 @@ main {
 }
 
 .publication-index-list > li {
-  width: min(11rem, 68vw);
+  width: min(9.25rem, 68vw);
   min-width: 0;
 }
 
@@ -664,7 +676,7 @@ main {
   color: var(--quiet);
 }
 
-.publication-card-action {
+.publication-card .publication-card-action {
   margin: 0;
 }
 
@@ -837,6 +849,10 @@ main {
 }
 
 .cycle-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
   width: 100%;
   padding: 0.85rem 1.7rem;
   border-bottom: 1px solid var(--ink);

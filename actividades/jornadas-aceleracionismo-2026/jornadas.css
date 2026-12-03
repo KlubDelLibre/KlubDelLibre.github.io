@@ -41,8 +41,11 @@
   padding: 2.75rem 0 1.5rem var(--pad-left);
 }
 
-.jornadas-language-toggle {
+.jornadas-language-toggles {
   margin-bottom: 1.6rem;
+}
+
+.jornadas-language-toggle {
   font-family: var(--font-text);
   font-size: 1rem;
 }
