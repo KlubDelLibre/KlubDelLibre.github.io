@@ -416,7 +416,8 @@ main {
 /* botones: línea y letra azul; al pasar el ratón se rellenan */
 .intro-actions a,
 .cycle-actions a,
-.cycle-register-action a {
+.cycle-register-action a,
+.inline-button {
   display: inline-block;
   padding: 0.2rem 0.4rem;
   border: 1px solid var(--link-blue);
@@ -434,15 +435,25 @@ main {
   white-space: nowrap;
 }
 
+/* el mismo botón dentro de una frase: más bajo, para no abrir el interlineado */
+.inline-button {
+  margin-block: -0.3em;
+  padding: 0.1em 0.35em;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
 .intro-actions a::after,
 .cycle-actions a::after,
-.cycle-register-action a::after {
+.cycle-register-action a::after,
+.inline-button::after {
   content: " \2197";
 }
 
 .intro-actions a:is(:hover, :focus-visible),
 .cycle-actions a:is(:hover, :focus-visible),
-.cycle-register-action a:is(:hover, :focus-visible) {
+.cycle-register-action a:is(:hover, :focus-visible),
+.inline-button:is(:hover, :focus-visible) {
   background: var(--link-blue);
   color: var(--paper);
 }

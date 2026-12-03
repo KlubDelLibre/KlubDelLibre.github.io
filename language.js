@@ -23,7 +23,7 @@
     { selector: ".site-nav", attrs: { "aria-label": "Sections" } },
     { selector: '.site-nav a[href="#manifiesto"]', text: "About KDL" },
     { selector: '.site-nav a[href="#en-curso"]', text: "Open enrolment" },
-    { selector: '.site-nav a[href="#ciclos"]', text: "Cycles and activities" },
+    { selector: '.site-nav a[href="#ciclos"]', text: "Record" },
     { selector: '.site-nav a[href="#publicaciones"]', text: "Publications" },
     { selector: '.site-nav a[href="#curaduria"]', text: "Curation" },
     {
@@ -210,10 +210,9 @@
       html: "We want to read and learn.<br>We want to play, explore, reclaim and subvert.<br>We want to help.<br>We want to open our time to cooperation, care and affection.<br>We want to have fun.",
     },
     { selector: "#en-curso h2", text: "Open enrolment 2027" },
-    { selector: "#en-curso .title-action a", text: "Propose a cycle" },
     {
       selector: "#en-curso .archive-intro .prose p",
-      text: "These cycles are open for 2027. You can request a place directly through the call that interests you.",
+      html: 'These cycles are open for 2027. You can request a place directly through the call that interests you and <a class="inline-button" href="https://ig.me/m/klub.del.libre" target="_blank" rel="noopener noreferrer">propose a cycle</a>.',
     },
     { selector: "#en-curso .cycle-register", attrs: { "aria-label": "Cycles currently open for enrolment" } },
     { selector: "#en-curso .cycle-register-row:nth-child(1) h3", text: "Solarpunk and common futures" },
@@ -221,7 +220,7 @@
     { selector: "#en-curso .cycle-register-row:nth-child(3) h3", text: "Speculative thought" },
     { selector: "#en-curso .cycle-register-period", text: "Spring 2027" },
     { selector: "#en-curso .cycle-register-action a", text: "Open enrolment" },
-    { selector: "#ciclos h2", text: "Cycles and activities" },
+    { selector: "#ciclos h2", text: "Record" },
     {
       selector: "#ciclos .archive-intro .prose p",
       text: "Below is a record of the cycles and activities organised by our study groups. Open each one to see the details.",
@@ -236,11 +235,7 @@
     { selector: "#publicaciones .title-action a", text: "Propose a publication", attrs: { href: "mailto:info.klubdellibre@gmail.com?subject=Publication%20proposal%20for%20KDL&body=Hi!%20%3A)%0D%0AThanks%20so%20much%20for%20wanting%20to%20send%20us%20your%20work%2C%20we%20can't%20wait%20to%20see%20it.%0D%0AWith%20this%20email%20we%20promise%3A%0D%0A-%20Your%20material%20stays%20between%20us.%0D%0A-%20We%20don't%20change%20anything%20without%20your%20OK.%0D%0A-%20We'll%20look%20at%20it%20as%20soon%20as%20we%20can%20and%20write%20to%20you%20if%20we%20need%20anything.%0D%0A-%20We%20only%20keep%20copies%20if%20we%20end%20up%20publishing%20it.%0D%0A%0D%0APlease%20fill%20in%20these%20details%20and%20attach%20your%20work.%0D%0A%0D%0A%0D%0ANAME%3A%0D%0A%0D%0A%0D%0ATITLE%3A%0D%0A%0D%0A%0D%0AWHAT%20IT'S%20ABOUT%20(tell%20us%20as%20much%20as%20you%20like)%3A%0D%0A%0D%0A%0D%0AFORMAT%20(text%2C%20video%2C%20images%2C%20audio%E2%80%A6)%3A%0D%0A%0D%0A%0D%0AEXTRAS%20(anything%20else%20you%20think%20matters)%3A%0D%0A%0D%0A" } },
     {
       selector: "#publicaciones .archive-intro .prose p:nth-child(1)",
-      text: "This archive brings together essays, fiction, videos, conversations, images and pieces created by club members and people close to the project.",
-    },
-    {
-      selector: "#publicaciones .archive-intro .prose p:nth-child(2)",
-      text: "Publications may respond to a cycle or open their own lines of inquiry. The collection will grow as a collaborative press and a public memory of the thinking circulating around KDL.",
+      text: "This archive brings together pieces born from our collective work. The collection will grow as a collaborative press and a public memory.",
     },
     { selector: "#publicaciones .publication-index-list", attrs: { "aria-label": "KDL publications" } },
     { selector: "#publicaciones .publication-index-list > li:nth-child(1) img", attrs: { alt: "Cover of KDL's inaugural-cycle zine" } },
@@ -257,10 +252,9 @@
     },
     { selector: "#publicaciones .publication-card-action a", text: "Download" },
     { selector: "#curaduria h2", text: "Curation - Connecting ideas, practices and infrastructures" },
-    { selector: "#curaduria .title-action a", text: "Open our Are.na" },
     {
       selector: "#curaduria .archive-intro .prose p:nth-child(1)",
-      html: 'We understand curation as a practice of shared orientation. We select and connect tools, interventions, initiatives and experiments, and we use <a href="https://www.are.na/about" target="_blank" rel="noopener noreferrer">Are.na</a> as the public infrastructure for this memory.',
+      html: 'We understand curation as a practice of shared orientation. We select and connect tools, interventions, initiatives and experiments, and we use <a class="inline-button" href="https://www.are.na/klub-del-libre-research-creation" target="_blank" rel="noopener noreferrer">Are.na</a> as the public infrastructure for this memory.',
     },
     { selector: "[data-arena-strip]", attrs: { "aria-label": "KDL curation on Are.na" } },
     { selector: "[data-arena-status]", text: "Loading Are.na…" },
@@ -326,7 +320,7 @@
       selector: ".jornadas-footer .footer-copy",
       html: 'This website is constantly evolving. This version was updated on 31 July 2026; you can also <a href="../../archive/2025-10-27/">view the previous version from 27 October 2025</a>. All its content is protected under the <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en" target="_blank" rel="noopener noreferrer">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International licence</a>. You do not need permission to use its content, but please remember to give appropriate credit to its authors.',
     },
-    { selector: ".jornadas-back", text: "← Back to cycles and activities" },
+    { selector: ".jornadas-back", text: "← Back to the record" },
   ];
 
   const dynamicEnglish = {
