@@ -30,6 +30,12 @@ if (stage && canvas) {
   const cellCss = 5;
   const stepsPerSecond = 20;
   const randomDensity = 0.55;
+  // colorines: lo que crece solo hereda el color de una célula vecina y, de vez en cuando, estrena otro
+  const birthPalette = [
+    0xff1a1a, 0xff7a00, 0xffc400, 0x8fd600, 0x00b84a, 0x00c8c8,
+    0x0090ff, 0x0000ff, 0x7a00ff, 0xc800ff, 0xff00a0, 0xff5a7a,
+  ];
+  const newColorChance = 0.12;
   const acorn = [
     [0, 0],
     [1, 0],
@@ -78,6 +84,8 @@ if (stage && canvas) {
   const neonCellColor = 0x00ff00;
 
   const neonThemeActive = () => document.documentElement.dataset.theme === "neon";
+
+  const randomBirthColor = () => birthPalette[Math.floor(Math.random() * birthPalette.length)];
 
   const colorToCss = (color) => {
     if (colorCssCache.has(color)) return colorCssCache.get(color);
@@ -355,10 +363,9 @@ if (stage && canvas) {
     return cells.map(([column, row]) => [width - 1 - column + offsetColumn, row + offsetRow]);
   };
 
-  const blendBirthColor = (column, row, previousColors) => {
-    let red = 0;
-    let green = 0;
-    let blue = 0;
+  const birthColor = (column, row, previousColors) => {
+    if (Math.random() < newColorChance) return randomBirthColor();
+    let inherited = 0;
     let count = 0;
 
     for (let rowOffset = -1; rowOffset <= 1; rowOffset += 1) {
@@ -371,20 +378,13 @@ if (stage && canvas) {
         const neighborIndex = neighborRow * columns + neighborColumn;
         if (!aliveSnapshot[neighborIndex]) continue;
 
-        const color = previousColors[neighborIndex];
-        red += (color >> 16) & 255;
-        green += (color >> 8) & 255;
-        blue += color & 255;
+        // todas las vecinas tienen la misma probabilidad de dar su color
         count += 1;
+        if (Math.random() * count < 1) inherited = previousColors[neighborIndex];
       }
     }
 
-    if (count === 0) return selectedCellColor;
-    return (
-      (Math.round(red / count) << 16) |
-      (Math.round(green / count) << 8) |
-      Math.round(blue / count)
-    );
+    return count === 0 ? randomBirthColor() : inherited;
   };
 
   const updateReadout = () => {
@@ -470,7 +470,7 @@ if (stage && canvas) {
     const coloredCells = cells.map(([column, row, color]) => [
       column,
       row,
-      color ?? selectedCellColor,
+      color ?? randomBirthColor(),
     ]);
     createEngine();
     applyCells(coloredCells);
@@ -511,7 +511,7 @@ if (stage && canvas) {
         if (!engine.cellSafe(row, column)) continue;
         nextCellColors[index] = aliveSnapshot[index]
           ? previousColors[index]
-          : blendBirthColor(column, row, previousColors);
+          : birthColor(column, row, previousColors);
       }
     }
 
