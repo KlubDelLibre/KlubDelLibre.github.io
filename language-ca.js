@@ -126,7 +126,7 @@
     },
     {
       selector: ".manifesto-copy > p:nth-of-type(8)",
-      html: `Tal com ho exposa el jurista i estrateg geoeconòmic, director del Consorci de Geoeconomia d'Hèlsinki, el ${link("https://www.geoeconomics.fi/jens-hillebrand-pohl/", "Dr. Jens Hillebrand Pohl")}, en el seu informe per a la revista 032c ${link("https://032c.com/magazine/issue-47-techno-feudalism-summer-2025", "Techno-Feudalism: I’m Sorry, But You Do Not Have Enough Coins for Democracy", "ref-link")}: <em>“mitjançant el control sobre la infraestructura digital, les dades i els algoritmes”</em>, el potencial alliberador de la innovació tecnològica queda reduït a una xarxa d'infraestructures posades al servei de l'acumulació de poder i influència d'una ínfima minoria capaç ara de doblegar el pensament i els desitjos dels pobles de la Terra.`,
+      html: `Tal com ho exposa el jurista i estrateg geoeconòmic, el ${link("https://www.geoeconomics.fi/jens-hillebrand-pohl/", "Dr. Jens Hillebrand Pohl")}, en el seu informe per a la revista 032c ${link("https://032c.com/magazine/issue-47-techno-feudalism-summer-2025", "Techno-Feudalism: I’m Sorry, But You Do Not Have Enough Coins for Democracy", "ref-link")}: és <em>“mitjançant el control sobre la infraestructura digital, les dades i els algoritmes”</em> que el potencial alliberador de la innovació tecnològica queda reduït a una xarxa d'infraestructures posades al servei de l'acumulació de poder i influència d'una ínfima minoria capaç ara de doblegar el pensament i els desitjos dels pobles de la Terra.`,
     },
     {
       selector: ".manifesto-copy > p:nth-of-type(9)",

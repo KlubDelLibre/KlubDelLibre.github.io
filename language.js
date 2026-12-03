@@ -147,7 +147,7 @@
     },
     {
       selector: ".manifesto-copy > p:nth-of-type(8)",
-      html: 'As legal scholar and geoeconomic strategist <a href="https://www.geoeconomics.fi/jens-hillebrand-pohl/" target="_blank" rel="noopener noreferrer">Dr Jens Hillebrand Pohl</a>, director of the Helsinki Geoeconomics Consortium, argues in his report for 032c, <a class="ref-link" href="https://032c.com/magazine/issue-47-techno-feudalism-summer-2025" target="_blank" rel="noopener noreferrer">Techno-Feudalism: I’m Sorry, But You Do Not Have Enough Coins for Democracy</a>, the liberating potential of technological innovation is reduced, <em>“through control over digital infrastructure, data and algorithms”</em>, to a network of infrastructures serving the accumulation of power and influence by a tiny minority now capable of bending the thoughts and desires of the peoples of the Earth.',
+      html: 'As legal scholar and geoeconomic strategist <a href="https://www.geoeconomics.fi/jens-hillebrand-pohl/" target="_blank" rel="noopener noreferrer">Dr Jens Hillebrand Pohl</a> argues in his report for 032c, <a class="ref-link" href="https://032c.com/magazine/issue-47-techno-feudalism-summer-2025" target="_blank" rel="noopener noreferrer">Techno-Feudalism: I’m Sorry, But You Do Not Have Enough Coins for Democracy</a>, it is <em>“through control over digital infrastructure, data and algorithms”</em> that the liberating potential of technological innovation is reduced to a network of infrastructures serving the accumulation of power and influence by a tiny minority now capable of bending the thoughts and desires of the peoples of the Earth.',
     },
     {
       selector: ".manifesto-copy > p:nth-of-type(9)",
