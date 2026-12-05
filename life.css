@@ -524,10 +524,21 @@ html[data-view="home"] .draw-hint {
   font: inherit;
 }
 
+/* interruptor del modo neón: en vertical, en la esquina inferior derecha de la web.
+   Apagado = círculo abajo; encendido = círculo arriba (el interruptor girado hacia la izquierda) */
 .neon-toggle {
-  width: 1.45rem;
+  --neon-w: 0.72rem;
+  --neon-h: 1.45rem;
+  --neon-edge: 0.85rem;
+  position: fixed;
+  right: var(--neon-edge);
+  bottom: var(--neon-edge);
+  z-index: 7;
+  flex: none;
+  width: var(--neon-w);
   min-width: 0;
-  height: 0.72rem;
+  height: var(--neon-h);
+  margin: 0;
   padding: 0;
   border: 1px solid rgb(0 0 0 / 14%);
   border-radius: 999px;
@@ -536,8 +547,8 @@ html[data-view="home"] .draw-hint {
     radial-gradient(circle closest-side, #ffffff 0 calc(100% - 1.1px), transparent calc(100% - 0.4px)),
     radial-gradient(circle closest-side, rgb(0 0 0 / 20%) 0 calc(100% - 0.5px), transparent 100%);
   background-repeat: no-repeat;
-  background-size: calc(0.72rem - 2px) 100%;
-  background-position: 0 50%;
+  background-size: 100% calc(var(--neon-w) - 2px);
+  background-position: 50% 100%;
   opacity: 1;
   cursor: pointer;
   box-shadow: inset 0 1px 1px rgb(0 0 0 / 8%);
@@ -547,8 +558,10 @@ html[data-view="home"] .draw-hint {
     background-position 140ms ease;
 }
 
-.neon-toggle {
-  flex: none;
+/* el pie deja sitio al interruptor a su derecha */
+.site-footer,
+.has-views .site-footer {
+  padding-right: calc(0.85rem + 0.72rem + 0.85rem);
 }
 
 .neon-toggle:hover,
@@ -565,7 +578,23 @@ html[data-view="home"] .draw-hint {
 .neon-toggle[aria-pressed="true"] {
   border-color: #85858a;
   background-color: #85858a;
-  background-position: 100% 50%;
+  background-position: 50% 0;
+}
+
+/* en móvil la web se recorre entera: el interruptor va al final, debajo del pie, a la derecha */
+@media (max-width: 920px) {
+  .neon-toggle {
+    position: absolute;
+    right: 1.2rem;
+    bottom: 1rem;
+  }
+
+  .site-footer,
+  .has-views .site-footer {
+    position: relative;
+    padding-right: 1.2rem;
+    padding-bottom: calc(1rem + 1.45rem + 0.6rem);
+  }
 }
 
 .life-page .hero-wordmark {
@@ -745,9 +774,10 @@ html[data-theme="neon"] .life-readout {
   color: rgb(0 255 0 / 62%);
 }
 
+/* encendido en modo neón: pista gris y el círculo blanco arriba, bien visible */
 html[data-theme="neon"] .neon-toggle[aria-pressed="true"] {
   border-color: #85858a;
-  background: #85858a;
+  background-color: #85858a;
   opacity: 1;
 }
 
