@@ -83,6 +83,13 @@ if (stage && canvas) {
   const colorCssCache = new Map();
   const neonCellColor = 0x00ff00;
 
+  // «dibuja» de la portada: son casillas de verdad del juego, pero ancladas. Entre ellas no se afectan,
+  // así la palabra no se deshace sola; lo que llega desde fuera sí choca con ellas, y la goma las borra
+  const drawHint = document.querySelector("[data-draw-hint]");
+  const wordColor = 0x0000ff;
+  let anchored = new Uint8Array();
+  let anchoredCells = [];
+
   const neonThemeActive = () => document.documentElement.dataset.theme === "neon";
 
   const randomBirthColor = () => birthPalette[Math.floor(Math.random() * birthPalette.length)];
@@ -293,12 +300,15 @@ if (stage && canvas) {
     nextCellColors = new Uint32Array(cellCount);
     aliveSnapshot = new Uint8Array(cellCount);
     trailColors = new Uint32Array(cellCount);
+    anchored = new Uint8Array(cellCount);
+    anchoredCells = [];
   };
 
   const setCell = (column, row, value = 1, color = selectedCellColor) => {
     if (column < 0 || column >= columns || row < 0 || row >= rows) return;
     const index = row * columns + column;
     engine.set(row + 1, column + 1, value);
+    anchored[index] = 0;
     trail[index] = value ? 255 : 0;
     cellColors[index] = value ? color : 0;
     trailColors[index] = value ? color : 0;
@@ -310,7 +320,7 @@ if (stage && canvas) {
     for (let row = 0; row < rows; row += 1) {
       for (let column = 0; column < columns; column += 1) {
         const index = row * columns + column;
-        if (engine.cellSafe(row, column)) cells.push([column, row, cellColors[index]]);
+        if (engine.cellSafe(row, column) && !anchored[index]) cells.push([column, row, cellColors[index]]);
       }
     }
 
@@ -361,6 +371,55 @@ if (stage && canvas) {
 
     // girada de lado: así la mayor parte de lo que nace va hacia la derecha
     return cells.map(([column, row]) => [width - 1 - column + offsetColumn, row + offsetRow]);
+  };
+
+  const wordOnScreen = () => document.documentElement.dataset.view !== "section" && drawHint?.getClientRects().length;
+
+  const removeWord = () => {
+    anchoredCells.forEach((index) => {
+      if (!anchored[index]) return;
+      setCell(index % columns, Math.floor(index / columns), 0);
+      trail[index] = 255;
+      trailColors[index] = wordColor;
+    });
+    anchoredCells = [];
+  };
+
+  // la palabra cae en la rejilla donde está el hueco del svg (centrada en él)
+  const placeWord = () => {
+    removeWord();
+    if (!window.KDLDrawWord || !wordOnScreen()) return;
+    const { cells, width, height } = window.KDLDrawWord();
+    const canvasRect = canvas.getBoundingClientRect();
+    const hintRect = drawHint.getBoundingClientRect();
+    const centerColumn = (hintRect.left + hintRect.width / 2 - canvasRect.left) / cellSize;
+    const centerRow = (hintRect.top + hintRect.height / 2 - canvasRect.top) / cellSize;
+    const offsetColumn = clamp(Math.round(centerColumn - width / 2), 0, Math.max(0, columns - width));
+    const offsetRow = clamp(Math.round(centerRow - height / 2), 0, Math.max(0, rows - height));
+
+    cells.forEach(([column, row]) => {
+      const x = column + offsetColumn;
+      const y = row + offsetRow;
+      if (x >= columns || y >= rows) return;
+      setCell(x, y, 1, wordColor);
+      const index = y * columns + x;
+      anchored[index] = 1;
+      anchoredCells.push(index);
+    });
+  };
+
+  // vecinas vivas que no son de la palabra (con la misma vuelta de bordes que el juego)
+  const freeNeighbors = (column, row) => {
+    let count = 0;
+    for (let rowOffset = -1; rowOffset <= 1; rowOffset += 1) {
+      for (let columnOffset = -1; columnOffset <= 1; columnOffset += 1) {
+        if (rowOffset === 0 && columnOffset === 0) continue;
+        const neighborIndex =
+          ((row + rowOffset + rows) % rows) * columns + ((column + columnOffset + columns) % columns);
+        if (aliveSnapshot[neighborIndex] && !anchored[neighborIndex]) count += 1;
+      }
+    }
+    return count;
   };
 
   const birthColor = (column, row, previousColors) => {
@@ -464,7 +523,7 @@ if (stage && canvas) {
     lastCanvasHeight = height;
   };
 
-  const seedUniverse = (cells = placeUnderMenu(acorn)) => {
+  const seedUniverse = (cells = placeUnderMenu(acorn), withWord = true) => {
     setRunning(false);
     generation = 0;
     const coloredCells = cells.map(([column, row, color]) => [
@@ -475,6 +534,7 @@ if (stage && canvas) {
     createEngine();
     applyCells(coloredCells);
     initialCells = coloredCells.map((cell) => [...cell]);
+    if (withWord) placeWord();
     render();
   };
 
@@ -485,10 +545,12 @@ if (stage && canvas) {
 
   const resizeUniverse = () => {
     const cells = getAliveCells();
+    const hadWord = anchoredCells.length > 0;
     const wasRunning = running;
     sizeCanvas();
     createEngine();
     applyCells(cells);
+    if (hadWord) placeWord();
     render();
     setRunning(wasRunning, wasRunning ? "VIVO" : "PAUSA");
   };
@@ -509,11 +571,30 @@ if (stage && canvas) {
       for (let column = 0; column < columns; column += 1) {
         const index = row * columns + column;
         if (!engine.cellSafe(row, column)) continue;
+        if (!aliveSnapshot[index] && !freeNeighbors(column, row)) {
+          engine.set(row + 1, column + 1, 0);
+          continue;
+        }
         nextCellColors[index] = aliveSnapshot[index]
           ? previousColors[index]
           : birthColor(column, row, previousColors);
       }
     }
+
+    // casillas de la palabra: si nada de fuera las toca, siguen igual; si las tocan, juegan como las demás
+    anchoredCells = anchoredCells.filter((index) => {
+      if (!anchored[index]) return false;
+      const column = index % columns;
+      const row = Math.floor(index / columns);
+      if (!freeNeighbors(column, row)) {
+        engine.set(row + 1, column + 1, 1);
+        nextCellColors[index] = previousColors[index];
+        return true;
+      }
+      if (engine.cellSafe(row, column)) return true;
+      anchored[index] = 0;
+      return false;
+    });
 
     cellColors = nextCellColors;
     nextCellColors = previousColors;
@@ -664,7 +745,7 @@ if (stage && canvas) {
         if (initialCells.length) seedUniverse(initialCells);
         else seedUniverse();
       } else if (action === "clear") {
-        seedUniverse([]);
+        seedUniverse([], false);
       }
     });
   });
@@ -772,6 +853,24 @@ if (stage && canvas) {
   window.addEventListener("kdl:themechange", () => {
     render();
   });
+
+  // otra lengua, otra palabra; fuera de la portada la palabra se va, y al volver se pone otra vez
+  let wordFrame = 0;
+  const refreshWord = () => {
+    window.cancelAnimationFrame(wordFrame);
+    wordFrame = window.requestAnimationFrame(() => {
+      placeWord();
+      render();
+    });
+  };
+  window.addEventListener("kdl:languagechange", refreshWord);
+  let lastView = document.documentElement.dataset.view;
+  new MutationObserver(() => {
+    const view = document.documentElement.dataset.view;
+    if (view === lastView) return;
+    lastView = view;
+    refreshWord();
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-view"] });
 
   syncSelectedColor();
   rebuildUniverse();

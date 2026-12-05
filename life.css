@@ -74,7 +74,7 @@
   color: var(--link-blue);
 }
 
-/* portada: «dibuja», en medio de la mitad derecha; deja pasar los clics */
+/* portada: el hueco de «dibuja», en medio de la mitad derecha; la palabra la pinta el juego con sus casillas */
 .draw-hint {
   position: fixed;
   top: 50%;
@@ -82,7 +82,7 @@
   z-index: 4;
   display: none;
   transform: translate(-50%, -50%);
-  fill: var(--link-blue);
+  opacity: 0;
   pointer-events: none;
 }
 

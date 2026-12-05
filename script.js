@@ -194,8 +194,26 @@ if (drawHint) {
   const pitch = 3;
   const cell = 2;
 
+  const currentWord = () => words[window.KDLI18n?.language] || words.es;
+
+  // las casillas de la palabra, en columnas y filas: el juego de la vida las pone en su rejilla
+  window.KDLDrawWord = () => {
+    const cells = [];
+    let column = 0;
+    [...currentWord()].forEach((letter) => {
+      const grid = glyphs[letter];
+      grid.forEach((line, row) => {
+        [...line].forEach((mark, index) => {
+          if (mark === "#") cells.push([column + index, row]);
+        });
+      });
+      column += grid[0].length + 1;
+    });
+    return { cells, width: column - 1, height: 8 };
+  };
+
   const paintDrawHint = () => {
-    const word = words[window.KDLI18n?.language] || words.es;
+    const word = currentWord();
     let column = 0;
     let path = "";
 
