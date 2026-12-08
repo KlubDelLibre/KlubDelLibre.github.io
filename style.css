@@ -1646,3 +1646,15 @@ html[data-theme="neon"] .publication-card-description {
 .cycle-register-action a[download]::after {
   content: " \2193";
 }
+
+/* en móvil, los títulos de sección sin el subrayado verde */
+@media (max-width: 680px) {
+  .section-heading h2,
+  .wide-heading h2,
+  .cycle-foundation h3,
+  .phase-heading h3,
+  .cycle-detail-heading h1 {
+    background: none;
+    color: var(--ink);
+  }
+}
