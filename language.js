@@ -227,9 +227,13 @@
     { selector: "#ciclos .cycle-register", attrs: { "aria-label": "Record of KDL cycles and activities" } },
     { selector: "#ciclos .cycle-register-row:nth-child(1) h3", text: "Inaugural cycle: accelerationism and common futures" },
     { selector: "#ciclos .cycle-register-row:nth-child(1) .cycle-register-period", text: "Winter 2025 - Summer 2026" },
-    { selector: "#ciclos .cycle-register-row:nth-child(2) h3", text: "Conference on accelerationism and speculative thought" },
-    { selector: "#ciclos .cycle-register-row:nth-child(2) .cycle-register-period", text: "2-3 October 2026" },
-    { selector: "#ciclos .cycle-register-action a", text: "View contents" },
+    { selector: "#ciclos .cycle-register-row:nth-child(1) .cycle-register-action a", text: "View contents" },
+    { selector: "#ciclos .cycle-register-row:nth-child(2) .cycle-register-period", text: "3 October 2026" },
+    { selector: "#ciclos .cycle-register-row:nth-child(2) .cycle-register-action a:nth-child(1)", text: "Download poster" },
+    { selector: "#ciclos .cycle-register-row:nth-child(2) .cycle-register-action a:nth-child(2)", text: "View on Instagram" },
+    { selector: "#ciclos .cycle-register-row:nth-child(3) h3", text: "Conference on accelerationism and speculative thought" },
+    { selector: "#ciclos .cycle-register-row:nth-child(3) .cycle-register-period", text: "20 November 2026" },
+    { selector: "#ciclos .cycle-register-row:nth-child(3) .cycle-register-action a", text: "Watch recordings" },
     { selector: "#publicaciones h2", text: "Publications" },
     { selector: "#publicaciones .title-action a", text: "Propose a publication", attrs: { href: "mailto:info.klubdellibre@gmail.com?subject=Publication%20proposal%20for%20KDL&body=Hi!%20%3A)%0D%0AThanks%20so%20much%20for%20wanting%20to%20send%20us%20your%20work%2C%20we%20can't%20wait%20to%20see%20it.%0D%0AWith%20this%20email%20we%20promise%3A%0D%0A-%20Your%20material%20stays%20between%20us.%0D%0A-%20We%20don't%20change%20anything%20without%20your%20OK.%0D%0A-%20We'll%20look%20at%20it%20as%20soon%20as%20we%20can%20and%20write%20to%20you%20if%20we%20need%20anything.%0D%0A-%20We%20only%20keep%20copies%20if%20we%20end%20up%20publishing%20it.%0D%0A%0D%0APlease%20fill%20in%20these%20details%20and%20attach%20your%20work.%0D%0A%0D%0A%0D%0ANAME%3A%0D%0A%0D%0A%0D%0ATITLE%3A%0D%0A%0D%0A%0D%0AWHAT%20IT'S%20ABOUT%20(tell%20us%20as%20much%20as%20you%20like)%3A%0D%0A%0D%0A%0D%0AFORMAT%20(text%2C%20video%2C%20images%2C%20audio%E2%80%A6)%3A%0D%0A%0D%0A%0D%0AEXTRAS%20(anything%20else%20you%20think%20matters)%3A%0D%0A%0D%0A" } },
     {
@@ -261,65 +265,6 @@
       selector: ".life-page .site-footer p",
       html: 'This website is constantly evolving. This version was updated on 31 July 2026; you can also <a href="archive/2025-10-27/">view the previous version from 27 October 2025</a>. All its content is protected under the <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en" target="_blank" rel="noopener noreferrer">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International licence</a>. You do not need permission to use its content, but please remember to give appropriate credit to its authors. For more information, you can write to us at <a href="mailto:info.klubdellibre@gmail.com">info.klubdellibre@gmail.com</a>.',
     },
-  ];
-
-  const jornadasEntries = [
-    {
-      selector: 'meta[name="description"]',
-      attrs: {
-        content: "Programme for the 1st Conference on Accelerationism and Speculative Thought organised by KLUB DEL LIBRE, 2 and 3 October 2026.",
-      },
-    },
-    { selector: "title", text: "1st Conference on Accelerationism and Speculative Thought — KLUB DEL LIBRE" },
-    { selector: ".skip-link", text: "Skip to content" },
-    {
-      selector: ".j-actividades",
-      html: 'talks, symposia, open mic,<br>dj set &amp; performance',
-    },
-    {
-      selector: ".j-titulo",
-      html: '<span class="j-l1">conference on</span> <span class="j-l2">accelerationism</span> <span class="j-l3"><span class="j-y">and</span> speculative</span> <span class="j-l4">thought</span>',
-    },
-    {
-      selector: ".jornadas-lead p:nth-child(1)",
-      text: "The conference emerges as an urgent laboratory for theoretical inquiry: a space for radical creativity designed to speculate on the contingent futures already operating in our present.",
-    },
-    {
-      selector: ".jornadas-lead p:nth-child(2)",
-      text: "Its aim is to move beyond the formal constraints of academicism and make room for nomadic, dispersed and avant-garde thinking from every field of knowledge.",
-    },
-    { selector: ".j-propuesta a", text: "Submit a proposal" },
-    {
-      selector: ".j-dia-1 .j-cab",
-      html: 'FRI 02.10.26 · 17-21 H @',
-    },
-    { selector: ".j-entrada", html: 'free entry' },
-    { selector: ".j-ponencias li:nth-child(1) .talk-title", text: "Intelligence, spirit and anonymity: pedagogical implications" },
-    { selector: ".j-ponencias li:nth-child(2) .talk-title", text: "Technocapitalism as the matrix for configuring the Real" },
-    { selector: ".j-ponencias li:nth-child(3) .talk-title", text: "Ascetic accelerationism" },
-    { selector: ".j-ponencias li:nth-child(4) .talk-title", text: "Acceleration movement for a lost cause" },
-    { selector: ".j-ponencias li:nth-child(5) .talk-title", text: "Robotina will be a whore too" },
-    { selector: ".j-ponencias li:nth-child(6) .talk-title", text: "Manifesto for a disintegrationist aesthetics" },
-    {
-      selector: ".j-dia-2 .j-cab",
-      html: 'SAT 03.10.26 · 10-13 / 18-22 H @',
-    },
-    {
-      selector: ".j-franjas p:nth-child(1)",
-      html: '<span class="j-hora">10-13 H</span> Presentation of the proposals received and an open mic for anyone who wishes to take part, with no formal, academic or structural requirements.',
-    },
-    {
-      selector: ".j-franjas p:nth-child(2)",
-      html: '<span class="j-hora">18-22 H · closing session</span> Because speculative thought cannot be separated from sensitive, embodied experience, the conference closes by crossing the line between theory and flesh through bodily dispersion and sonic excess: an afternoon session with DJ set and performance.',
-    },
-    { selector: ".jornadas-partners", attrs: { "aria-label": "Collaborating institutions" } },
-    { selector: ".jornadas-partners a:nth-child(1)", attrs: { "aria-label": "Universitat de València" } },
-    { selector: ".jornadas-partners a:nth-child(2)", attrs: { "aria-label": "Centro Cultural Proyecto Juby" } },
-    {
-      selector: ".jornadas-footer .footer-copy",
-      html: 'This website is constantly evolving. This version was updated on 31 July 2026; you can also <a href="../../archive/2025-10-27/">view the previous version from 27 October 2025</a>. All its content is protected under the <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en" target="_blank" rel="noopener noreferrer">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International licence</a>. You do not need permission to use its content, but please remember to give appropriate credit to its authors.',
-    },
-    { selector: ".jornadas-back", text: "← Back to the record" },
   ];
 
   const cyclePhase = (number, title, summary, readings) => {
@@ -422,7 +367,6 @@
 
   const pageEntries = {
     main: mainEntries,
-    jornadas: jornadasEntries,
     cycle: cycleEntries,
   };
 

@@ -1628,3 +1628,21 @@ html[data-theme="neon"] .publication-card-description {
     scroll-behavior: auto !important;
   }
 }
+
+/* registro: si hay dos botones, uno encima del otro; el de descarga lleva flecha hacia abajo */
+.cycle-register-action:has(a + a) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+}
+
+@media (max-width: 680px) {
+  .cycle-register-action:has(a + a) {
+    align-items: flex-start;
+  }
+}
+
+.cycle-register-action a[download]::after {
+  content: " \2193";
+}

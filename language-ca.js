@@ -206,9 +206,13 @@
     { selector: "#ciclos .cycle-register", attrs: { "aria-label": "Registre de cicles i activitats de KDL" } },
     { selector: "#ciclos .cycle-register-row:nth-child(1) h3", text: "Cicle inaugural: acceleracionisme i futurs comuns" },
     { selector: "#ciclos .cycle-register-row:nth-child(1) .cycle-register-period", text: "Hivern 2025 - Estiu 2026" },
-    { selector: "#ciclos .cycle-register-row:nth-child(2) h3", text: "Jornades d'acceleracionisme i pensament especulatiu" },
-    { selector: "#ciclos .cycle-register-row:nth-child(2) .cycle-register-period", text: "2-3 octubre 2026" },
-    { selector: "#ciclos .cycle-register-action a", text: "Veure els continguts" },
+    { selector: "#ciclos .cycle-register-row:nth-child(1) .cycle-register-action a", text: "Veure els continguts" },
+    { selector: "#ciclos .cycle-register-row:nth-child(2) .cycle-register-period", text: "3 octubre 2026" },
+    { selector: "#ciclos .cycle-register-row:nth-child(2) .cycle-register-action a:nth-child(1)", text: "Descarregar el cartell", attrs: { href: "assets/docs/cartel_jornadas_KDL_valencia.jpg" } },
+    { selector: "#ciclos .cycle-register-row:nth-child(2) .cycle-register-action a:nth-child(2)", text: "Veure a Instagram" },
+    { selector: "#ciclos .cycle-register-row:nth-child(3) h3", text: "Jornades d'acceleracionisme i pensament especulatiu" },
+    { selector: "#ciclos .cycle-register-row:nth-child(3) .cycle-register-period", text: "20 novembre 2026" },
+    { selector: "#ciclos .cycle-register-row:nth-child(3) .cycle-register-action a", text: "Veure les gravacions" },
     { selector: "#publicaciones h2", text: "Publicacions" },
     { selector: "#publicaciones .title-action a", text: "Proposar una publicació", attrs: { href: proposalMail } },
     {
@@ -240,52 +244,6 @@
       selector: ".life-page .site-footer p",
       html: `Aquesta web està en constant evolució. Aquesta versió es va actualitzar el 31 de juliol de 2026; també pots <a href="archive/2025-10-27/">veure la versió anterior del 27 d'octubre de 2025</a>. Tot el seu contingut està protegit sota la ${license}. No cal demanar permís per utilitzar-ne el contingut, però, sisplau, recorda donar el crèdit corresponent a lxs seus autorxs. Per a més informació, pots escriure'ns a <a href="mailto:${mail}">${mail}</a>.`,
     },
-  ];
-
-  const jornadas = [
-    {
-      selector: 'meta[name="description"]',
-      attrs: { content: "Programa de les I Jornades d'Acceleracionisme i Pensament Especulatiu de KLUB DEL LIBRE, 2 i 3 d'octubre de 2026." },
-    },
-    { selector: "title", text: "I Jornades d'Acceleracionisme i Pensament Especulatiu — KLUB DEL LIBRE" },
-    { selector: ".skip-link", text: "Salta al contingut" },
-    { selector: ".j-actividades", html: "ponències, simposis, micro obert,<br>dj set &amp; performance" },
-    {
-      selector: ".j-titulo",
-      html: '<span class="j-l1">jornades d’</span> <span class="j-l2">acceleracionisme</span> <span class="j-l3"><span class="j-y">i</span> pensament</span> <span class="j-l4">especulatiu</span>',
-    },
-    {
-      selector: ".jornadas-lead p:nth-child(1)",
-      text: "Les jornades sorgeixen com un laboratori d'urgència teòrica: un espai de creativitat radical dissenyat per especular sobre els futurs contingents que ja estan operant en el nostre present.",
-    },
-    {
-      selector: ".jornadas-lead p:nth-child(2)",
-      text: "L'objectiu és superar les restriccions formals de l'academicisme per donar pas a un pensament nòmada, dispers i d'avantguarda des de qualsevol àmbit del coneixement.",
-    },
-    { selector: ".j-propuesta a", text: "Enviar una proposta" },
-    { selector: ".j-dia-1 .j-cab", html: "DIV 02.10.26 · 17-21 H @" },
-    { selector: ".j-entrada", html: "entrada lliure" },
-    { selector: ".j-ponencias li:nth-child(1) .talk-title", text: "Intel·ligència, esperit i anonimat: implicacions pedagògiques" },
-    { selector: ".j-ponencias li:nth-child(2) .talk-title", text: "El tecnocapitalisme com a matriu de configuració del Real" },
-    { selector: ".j-ponencias li:nth-child(3) .talk-title", text: "Acceleracionisme ascètic" },
-    { selector: ".j-ponencias li:nth-child(4) .talk-title", text: "Moviment d'acceleració per una causa perduda" },
-    { selector: ".j-ponencias li:nth-child(5) .talk-title", text: "Robotina també serà puta" },
-    { selector: ".j-ponencias li:nth-child(6) .talk-title", text: "Manifest per a una estètica desintegracionista" },
-    { selector: ".j-dia-2 .j-cab", html: "DIS 03.10.26 · 10-13 / 18-22 H @" },
-    {
-      selector: ".j-franjas p:nth-child(1)",
-      html: '<span class="j-hora">10-13 H</span> Presentació de les propostes rebudes i micro obert per a qualsevol persona que vulgui participar-hi, sense requisits de forma, titulació o estructura prèvia.',
-    },
-    {
-      selector: ".j-franjas p:nth-child(2)",
-      html: '<span class="j-hora">18-22 H · tancament de les jornades</span> Com que el pensament especulatiu no es pot dissociar de l\'experiència sensible i corpòria, les jornades tanquen creuant la línia entre la teoria i la carn mitjançant la dispersió corporal i l\'excés sonor: tardeig amb sessió de DJ i performance.',
-    },
-    { selector: ".jornadas-partners", attrs: { "aria-label": "Institucions col·laboradores" } },
-    {
-      selector: ".jornadas-footer .footer-copy",
-      html: `Aquesta web està en constant evolució. Aquesta versió es va actualitzar el 31 de juliol de 2026; també pots <a href="../../archive/2025-10-27/">veure la versió anterior del 27 d'octubre de 2025</a>. Tot el seu contingut està protegit sota la ${license}. No cal demanar permís per utilitzar-ne el contingut, però, sisplau, recorda donar el crèdit corresponent a lxs seus autorxs.`,
-    },
-    { selector: ".jornadas-back", text: "← Tornar al registre" },
   ];
 
   const phase = (number, title, summary, readings) => {
@@ -372,7 +330,7 @@
   ];
 
   window.KDLCatalan = {
-    pages: { main, jornadas, cycle },
+    pages: { main, cycle },
     dynamic: {
       "neon.enable": "Activa el mode neó fosc",
       "neon.disable": "Desactiva el mode neó fosc",
